@@ -1,0 +1,8 @@
+create table auction_house.bid (
+	bid_id int4 not null,
+	amount int4 null,
+	datePalced date not null,
+	constraint buyer_id foreign key (bid_id) references auction_house.buyer(buyer_id),
+	constraint seller_id foreign key (bid_id) references auction_house.sellers(seller_id)
+	
+);
