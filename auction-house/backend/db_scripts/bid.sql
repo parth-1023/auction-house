@@ -6,3 +6,7 @@ create table auction_house.bid (
 	constraint seller_id foreign key (bid_id) references auction_house.sellers(seller_id)
 	
 );
+
+
+CREATE SEQUENCE bid_id_seq; 
+ALTER TABLE auction_house.bid ALTER COLUMN bid_id SET DEFAULT nextval('bid_id_seq');

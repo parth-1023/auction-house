@@ -12,3 +12,8 @@ CREATE TABLE auction_house.item (
 	CONSTRAINT item_pkey PRIMARY KEY (item_id),
 	CONSTRAINT buyer_id FOREIGN KEY (item_id) REFERENCES auction_house.buyer(buyer_id)
 );
+
+
+CREATE SEQUENCE item_id_seq; 
+ALTER TABLE auction_house.item ALTER COLUMN item_id SET DEFAULT nextval('item_id_seq');
+

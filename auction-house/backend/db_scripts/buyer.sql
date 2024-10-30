@@ -9,3 +9,6 @@ create table auction_house.buyer (
 	CONSTRAINT unique_email_buyer UNIQUE (email)
 );
 
+CREATE SEQUENCE buyer_id_seq; 
+ALTER TABLE auction_house.buyer ALTER COLUMN buyer_id SET DEFAULT nextval('buyer_id_seq');
+

@@ -5,3 +5,7 @@ create table auction_house.admin (
 	constraint admin_pkey primary key (admin_id),
 	constraint unique_email_admin unique (email)
 );
+
+CREATE SEQUENCE admin_id_seq 
+ALTER TABLE auction_house.admin ALTER COLUMN admin_id SET DEFAULT nextval('admin_id_seq');
+
