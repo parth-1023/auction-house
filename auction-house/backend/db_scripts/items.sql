@@ -1,4 +1,4 @@
-CREATE TABLE auction_house.item (
+CREATE TABLE auction_house.items (
 	item_id int4 NOT NULL,
 	"name" varchar(20) NULL,
 	description varchar(20) NOT NULL,

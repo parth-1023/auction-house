@@ -1,4 +1,4 @@
-create table auction_house.bid (
+create table auction_house.bids (
 	bid_id int4 not null,
 	amount int4 null,
 	datePalced date not null,

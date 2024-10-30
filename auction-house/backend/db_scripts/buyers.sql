@@ -1,4 +1,4 @@
-create table auction_house.buyer (
+create table auction_house.buyers (
 	buyer_id int4 not null,
 	name varchar(20) null,
 	email varchar(20) not null,

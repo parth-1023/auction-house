@@ -1,4 +1,4 @@
-CREATE TABLE auction_house."transaction" (
+CREATE TABLE auction_house."transactions" (
 	transaction_id int4 NOT NULL,
 	amount int4 NULL,
 	"date" date NOT NULL,
