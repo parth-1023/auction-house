@@ -1,6 +1,6 @@
 import pg from 'pg';
 import jwt from 'jsonwebtoken';
-
+import fetchAndCategorizeItems from './get_items.mjs';
 const { Pool } = pg;
 
 const dbConfig = {
@@ -14,10 +14,12 @@ const dbConfig = {
 
 const pool = new Pool(dbConfig);
 
+
 export const handler = async (event, context) => {
     const email = JSON.parse(event.body).email
     const password = JSON.parse(event.body).password
-
+    // const email = event.email
+    // const password = event.password
     try {
         const result = await pool.query(
             'SELECT email, password FROM auction_house.sellers WHERE email = $1;',
@@ -47,12 +49,18 @@ export const handler = async (event, context) => {
         }
 
         const token = jwt.sign({ email: user.email }, process.env.SECRET_KEY);
-
+        const items = await fetchAndCategorizeItems(pool);
+        console.log(items)
         return {
             statusCode: 200,
+            headers: {
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Access-Control-Allow-Origin": "*",
+            },
             body: JSON.stringify({
                 msg: 'Login successful',
-                token: "Bearer " + token
+                token: "Bearer " + token,
+                items: items
             }),
         };
     } catch (error) {
