@@ -15,12 +15,12 @@ const dbConfig = {
 const pool = new Pool(dbConfig);
 
 export const handler = async (event, context) => {
-    const email = event.email
-    const password = event.password
+    const email = JSON.parse(event.body).email
+    const password = JSON.parse(event.body).password
 
     try {
         const result = await pool.query(
-            'SELECT email, password FROM auction_house.sellers WHERE email = $1',
+            'SELECT email, password FROM auction_house.sellers WHERE email = $1;',
             [email]
         );
 
@@ -28,7 +28,7 @@ export const handler = async (event, context) => {
             return {
                 statusCode: 400,
                 body: JSON.stringify({
-                    msg: 'Invalid email or password'
+                    msg: 'User Not Found'
                 }),
             };
         }
@@ -52,7 +52,7 @@ export const handler = async (event, context) => {
             statusCode: 200,
             body: JSON.stringify({
                 msg: 'Login successful',
-                token: token
+                token: "Bearer " + token
             }),
         };
     } catch (error) {
