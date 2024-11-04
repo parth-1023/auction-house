@@ -76,7 +76,7 @@ export const baseHandler = async (event) => {
         };
     } finally {
         // Ensure the client is closed
-        await client.end();
+        await pool.end();
     }
 
     return response;
