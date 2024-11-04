@@ -1,2 +1,3 @@
 /auction-house/node_modules
 /.idea
+auction-house/backend/lambdaFunctions/buyer_seller_signup/node_modules
