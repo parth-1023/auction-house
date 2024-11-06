@@ -1,0 +1,88 @@
+'use client';
+import React, { useState } from 'react';
+import axios from 'axios';
+import { useRouter } from 'next/navigation';
+import './signIn.css';
+
+const instance = axios.create({
+    baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',
+});
+
+const SignUp: React.FC = () => {
+    const [email, setEmail] = useState<string>('');
+    const [password, setPassword] = useState<string>('');
+    const [role, setRole] = useState<string>('');
+    const router = useRouter();
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
+        e.preventDefault();
+        console.log('Signing up:', email, password, role);
+        try {
+            const response = await instance.post(`/${role}/login`, {
+                email: email,
+                password: password
+            });
+            alert('Sign In successful!');
+            console.log('Sign In response:', response);
+            router.push('/pages/signUp'); // Replace '/newPage' with the path you want to redirect to
+        } catch (error) {
+            console.error('Error signing In:', error);
+        }
+    };
+
+    return (
+        <div className="signup-container">
+            <form onSubmit={handleSubmit} className="signup-form">
+                <div className="form-header">
+                    <h2 className="welcome-text">Welcome to Abey!</h2>
+                    <h1 className="signup-title">Sign In</h1>
+                    <p className="email-instruction">Enter your email address</p>
+                </div>
+
+                <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Username or email address"
+                    required
+                />
+
+                <label htmlFor="password">Enter your Password</label>
+                <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Password"
+                    required
+                />
+
+                <div className="radio-group">
+                    <label>
+                        <input
+                            type="radio"
+                            value="buyer"
+                            name="role"
+                            onChange={(e) => setRole(e.target.value)}
+                            required
+                        />
+                        Buyer
+                    </label>
+                    <label>
+                        <input
+                            type="radio"
+                            value="seller"
+                            name="role"
+                            onChange={(e) => setRole(e.target.value)}
+                            required
+                        />
+                        Seller
+                    </label>
+                </div>
+
+                <button type="submit">Sign In</button>
+            </form>
+        </div>
+    );
+};
+
+export default SignUp;
