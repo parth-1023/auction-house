@@ -6,7 +6,6 @@ import fetchAndCategorizeItems from './get_items.mjs';
 
 const { Pool } = pg;
 
-// Database configuration using environment variables
 const dbConfig = {
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
@@ -25,7 +24,7 @@ export const baseHandler = async (event) => {
     try {
         //const item_id = event.item_id;
         const item_id = JSON.parse(event.body).item_id;
-       
+
 
         if (!item_id) {
             return {
@@ -44,7 +43,7 @@ export const baseHandler = async (event) => {
             'SELECT * FROM auction_house.items WHERE item_id = $1;',
             [item_id]
         );
-        console.log (checkResult)
+        console.log(checkResult)
 
         if (checkResult.rowCount === 0) {
             return {
