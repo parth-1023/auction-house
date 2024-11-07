@@ -7,14 +7,13 @@ const FailedItems = () => {
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Failed Items Data:", response.items.failed_items); // Log to confirm structure
+      console.log("Failed Items Data:", response.items.failed_items);
 
-      // Map `failed_items` to include `id` (or `item_id`)
       const items = response.items.failed_items.map(item => ({
-        id: item.id,                // Use `item_id` as `id`
-        name: item.name,            // Assuming `name` is a direct property
-        image_url: item.image_url,  // Assuming `image_url` is a direct property
-        description: item.description // Assuming `description` is a direct property
+        id: item.id,
+        name: item.name,
+        image_url: item.image_url,
+        description: item.description
       }));
       setFailedItems(items);
     }).catch(error => {
@@ -22,7 +21,6 @@ const FailedItems = () => {
     });
   }, []);
 
-  // Define actions for failed items
   const actions = [
     { type: 'edit', text: 'Edit' },
     { type: 'remove', text: 'Remove' },
@@ -30,7 +28,6 @@ const FailedItems = () => {
     { type: 'archive', text: 'Archive' },
   ];
 
-  // Action handler for failed items
   const handleAction = async (itemId, actionType) => {
     let endpoint = "";
     let successMessage = "";
@@ -45,7 +42,8 @@ const FailedItems = () => {
         successMessage = "Item archived successfully";
         break;
       case "remove":
-        alert("Edit functionality not yet implemented");
+        endpoint = "/seller/itemRemove";  
+        successMessage = "Item removed successfully";
         break;
       case "edit":
         alert("Edit functionality not yet implemented");
@@ -57,9 +55,16 @@ const FailedItems = () => {
     try {
       console.log(`Performing ${actionType} action for item with id:`, itemId);
 
-      await apiService.post(endpoint, { item_id: itemId });
+      if (actionType === "remove") {
+        await apiService.delete(endpoint);  
+      } else {
+        await apiService.post(endpoint, { item_id: itemId });
+      }
+
       alert(successMessage);
-      setFailedItems(failedItems.filter(item => item.id !== itemId));
+      if (actionType === "remove") {
+        setFailedItems(failedItems.filter(item => item.id !== itemId));
+      }
     } catch (error) {
       console.error(`Error performing ${actionType} action on item:`, error);
       alert(`Failed to ${actionType} item`);

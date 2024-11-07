@@ -7,14 +7,13 @@ const CompleteItems = () => {
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Complete Items Data:", response.items.completed_items); // Log to confirm structure
-
-      // Map `completed_items` to include `id` (or `item_id`)
+      console.log("Complete Items Data:", response.items.completed_items); 
+      
       const items = response.items.completed_items.map(item => ({
-        id: item.id,                // Use `item_id` as `id`
-        name: item.name,            // Assuming `name` is a direct property
-        image_url: item.image_url,  // Assuming `image_url` is a direct property
-        description: item.description // Assuming `description` is a direct property
+        id: item.id,               
+        name: item.name,            
+        image_url: item.image_url,  
+        description: item.description 
       }));
       setCompleteItems(items);
     }).catch(error => {
@@ -22,12 +21,11 @@ const CompleteItems = () => {
     });
   }, []);
 
-  // Define actions specific to complete items
+  
   const actions = [
     { type: 'fulfill', text: 'Fulfill' },
   ];
 
-  // Action handler for fulfilling an order
   const handleAction = async (itemId, actionType) => {
     if (actionType === 'fulfill') {
       try {

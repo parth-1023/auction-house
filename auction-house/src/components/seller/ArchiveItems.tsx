@@ -7,14 +7,14 @@ const ArchiveItems = () => {
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Archived Items Data:", response.items.archive_items); // Log to confirm structure
+      console.log("Archived Items Data:", response.items.archive_items); 
 
-      // Map `archive_items` to include `id` (or `item_id`), if provided by backend
+      /
       const items = (response.items.archive_items || []).map(item => ({
-        id: item.id,               // Assuming `id` or `item_id` is present
-        name: item.name,           // Assuming `name` is a direct property
-        image_url: item.image_url, // Assuming `image_url` is a direct property
-        description: item.description // Assuming `description` is a direct property
+        id: item.id,               
+        name: item.name,           
+        image_url: item.image_url, 
+        description: item.description 
       }));
       setArchiveItems(items);
     }).catch(error => {

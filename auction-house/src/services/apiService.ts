@@ -17,9 +17,10 @@ apiService.interceptors.request.use(
 
 export const get = (url: string) => apiService.get(url).then((res) => res.data);
 export const post = (url: string, data: any) => apiService.post(url, data).then((res) => res.data);
+export const deleteRequest = (url: string) => apiService.delete(url).then((res) => res.data);  // Add delete method
 
 export default {
     get,
     post,
+    delete: deleteRequest,  // Export the delete function as delete
 };
-

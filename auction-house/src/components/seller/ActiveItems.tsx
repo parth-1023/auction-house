@@ -24,12 +24,10 @@ const ActiveItems = () => {
     });
   }, []);
 
-  // Define actions specific to active items
   const actions = [
     { type: 'unpublish', text: 'Unpublish' },
   ];
 
-  // Action handler for unpublishing an item
   const handleAction = async (itemId, actionType) => {
     if (actionType === 'unpublish') {
       try {
@@ -40,20 +38,11 @@ const ActiveItems = () => {
         setActiveItems(activeItems.filter(item => item.id !== itemId));
       } catch (error) {
         console.error("Error unpublishing item:", error);
-        alert("Failed to unpublish item");
+        alert("Cannot Unpublish Item, Active bids present");
       }
     }
   };
 
-  // return (
-  //   <div className='flex justify-center'>
-  //     {loading ? (
-  //       <CircularWithValueLabel />
-  //     ) : (
-  //       <ItemsList title="Active Items" items={activeItems} actions={actions} onAction={handleAction} />
-  //     )}
-  //   </div>
-  // );
   return (<ItemsList title="Active Items" items={activeItems} actions={actions} onAction={handleAction} />);
 };
 

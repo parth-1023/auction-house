@@ -7,14 +7,13 @@ const FrozenItems = () => {
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Frozen Items Data:", response.items.frozen_items); // Log to confirm structure
+      console.log("Frozen Items Data:", response.items.frozen_items); 
 
-      // Map `frozen_items` to include `id` (or `item_id`)
       const items = response.items.frozen_items.map(item => ({
-        id: item.id,                 // Use item_id as `id`
-        name: item.name,             // Assuming the backend sends `name` directly
-        image_url: item.image_url,   // Assuming `image_url` is a direct property
-        description: item.description // Assuming `description` is a direct property
+        id: item.id,                
+        name: item.name,             
+        image_url: item.image_url,   
+        description: item.description 
       }));
       setFrozenItems(items);
     }).catch(error => {
@@ -22,12 +21,10 @@ const FrozenItems = () => {
     });
   }, []);
 
-  // Define actions specific to frozen items
   const actions = [
     { type: 'unfreeze', text: 'Request Unfreeze' },
   ];
 
-  // Action handler for requesting unfreeze
   const handleAction = async (itemId, actionType) => {
     if (actionType === 'unfreeze') {
       try {
