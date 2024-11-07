@@ -8,8 +8,6 @@ const ArchiveItems = () => {
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
       console.log("Archived Items Data:", response.items.archive_items); 
-
-      /
       const items = (response.items.archive_items || []).map(item => ({
         id: item.id,               
         name: item.name,           
