@@ -22,9 +22,11 @@ const SignUp: React.FC = () => {
                 email: email,
                 password: password
             });
-            alert('Sign In successful!');
+            const token = response.data.token.split(' ').pop();
+            localStorage.setItem('token', token);
+            // alert('Sign In successful!');
             console.log('Sign In response:', response);
-            router.push('/pages/signUp'); // Replace '/newPage' with the path you want to redirect to
+            router.push('/pages/sellerPage'); // Replace '/newPage' with the path you want to redirect to
         } catch (error) {
             console.error('Error signing In:', error);
         }

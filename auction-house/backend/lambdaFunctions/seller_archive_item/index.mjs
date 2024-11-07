@@ -29,6 +29,11 @@ export const baseHandler = async (event) => {
         if (!item_id) {
             return {
                 statusCode: 400,
+                headers: {
+                    "Access-Control-Allow-Headers": "Content-Type",
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+                },
                 body: JSON.stringify({
                     success: false,
                     message: 'Item ID is missing',
@@ -48,6 +53,11 @@ export const baseHandler = async (event) => {
         if (checkResult.rowCount === 0) {
             return {
                 statusCode: 400,
+                headers: {
+                    "Access-Control-Allow-Headers": "Content-Type",
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+                },
                 body: JSON.stringify({
                     success: false,
                     message: 'Item not found',
@@ -58,7 +68,7 @@ export const baseHandler = async (event) => {
         // Update item status
         await pool.query(
             'UPDATE auction_house.items SET status = $1 WHERE item_id = $2;',
-            ['archived', item_id]
+            ['archive', item_id]
         );
 
         // Fetch updated items list
@@ -73,13 +83,18 @@ export const baseHandler = async (event) => {
             body: JSON.stringify({
                 success: true,
                 items,
-                message: 'Item archived successfully',
+                message: 'Item archive successfully',
             }),
         };
     } catch (error) {
         console.error('Error querying database:', error);
         response = {
             statusCode: 500,
+            headers: {
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+            },
             body: JSON.stringify({
                 success: false,
                 message: 'An error occurred while updating data to the table',
