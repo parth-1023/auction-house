@@ -1,6 +1,7 @@
 import pg from 'pg';
 import jwt from 'jsonwebtoken';
 import middy from '@middy/core';
+import fetchAndCategorizeItems from './get_items.mjs';
 import sellerAuthMiddleware from './sellerMiddleware.mjs';
 
 const { Pool } = pg;
@@ -17,48 +18,65 @@ const dbConfig = {
 const pool = new Pool(dbConfig);
 
 export const baseHandler = async (event) => {
-    let response = {}
+    let response = {};
+
     try {
-        const result = await pool.query(
-            'SELECT item_id, name, image_url, description, status FROM auction_house.items;');
+        // const item_id = event.item_id;
+        const item_id = JSON.parse(event.body).item_id;
 
-        const items = {
-            active_items: [],
-            inactive_items: [],
-            completed_items: [],
-            failed_items: [],
-            frozen_items: [],
-            archive_items: [],
-        };
+        if (!item_id) {
+            return {
+                statusCode: 400,
+                headers: {
+                    "Access-Control-Allow-Headers": "Content-Type",
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+                },
+                body: JSON.stringify({
+                    success: false,
+                    message: 'Item ID is missing',
+                }),
+            };
+        }
 
-        result.rows.forEach((row) => {
-            const item = [row.name, row.image_url, row.description];
-            switch (row.status) {
-                case 'active':
-                    items.active_items.push(item);
-                    break;
-                case 'inactive':
-                    items.inactive_items.push(item);
-                    break;
-                case 'completed':
-                    items.completed_items.push(item);
-                    break;
-                case 'failed':
-                    items.failed_items.push(item);
-                    break;
-                case 'frozen':
-                    items.frozen_items.push(item);
-                    break;
-                case 'archive':
-                    items.archive_items.push(item);
-                    break;
-                default:
-                    break;
-            }
-        });
+        console.log(`Item ID received: ${item_id}`);
 
+        // Use parameterized query to prevent SQL injection
+        const checkResult = await pool.query(
+            'SELECT 1 FROM auction_house.items WHERE item_id = $1;',
+            [item_id]
+        );
+
+        if (checkResult.rowCount === 0) {
+            return {
+                statusCode: 400,
+                headers: {
+                    "Access-Control-Allow-Headers": "Content-Type",
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+                },
+                body: JSON.stringify({
+                    success: false,
+                    message: 'Item not found',
+                }),
+            };
+        }
+
+        // Update item status
+        await pool.query(
+            'UPDATE auction_house.items SET status = $1 WHERE item_id = $2;',
+            ['active', item_id]
+        );
+
+        // Fetch updated items list
+        const items = await fetchAndCategorizeItems(pool);
         response = {
             statusCode: 200,
+            headers: {
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+            },
             body: JSON.stringify({
                 success: true,
                 headers: {
@@ -69,19 +87,21 @@ export const baseHandler = async (event) => {
                 items,
             }),
         };
-
     } catch (error) {
         console.error('Error querying database:', error);
         response = {
             statusCode: 500,
+            headers: {
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+            },
             body: JSON.stringify({
                 success: false,
-                message: 'An error occurred while fetching data from the database',
+                message: 'An error occurred while updating data to the table',
                 error: error.message,
             }),
         };
-    } finally {
-        await pool.end(); // Ensure the client disconnects to prevent open connections
     }
 
     return response;

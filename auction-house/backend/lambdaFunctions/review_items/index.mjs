@@ -1,6 +1,7 @@
 import pg from 'pg';
 import jwt from 'jsonwebtoken';
 import middy from '@middy/core';
+import sellerAuthMiddleware from './sellerMiddleware.mjs';
 
 const { Pool } = pg;
 
@@ -16,12 +17,11 @@ const dbConfig = {
 const pool = new Pool(dbConfig);
 
 export const baseHandler = async (event) => {
-
+    let response = {}
     try {
         const result = await pool.query(
-            `SELECT name, image_url, description, status 
-      FROM items;`);
-
+            'SELECT item_id, name, image_url, description, status FROM auction_house.items;');
+        
         const items = {
             active_items: [],
             inactive_items: [],
@@ -32,7 +32,12 @@ export const baseHandler = async (event) => {
         };
 
         result.rows.forEach((row) => {
-            const item = [row.name, row.image_url, row.description];
+            const item = {
+                id: row.item_id,       
+                name: row.name,
+                image_url: row.image_url,
+                description: row.description
+            };
             switch (row.status) {
                 case 'active':
                     items.active_items.push(item);
@@ -59,6 +64,11 @@ export const baseHandler = async (event) => {
 
         response = {
             statusCode: 200,
+            headers: {
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+            },
             body: JSON.stringify({
                 success: true,
                 headers: {
@@ -69,21 +79,24 @@ export const baseHandler = async (event) => {
                 items,
             }),
         };
+        
     } catch (error) {
         console.error('Error querying database:', error);
         response = {
             statusCode: 500,
+            headers: {
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+            },
             body: JSON.stringify({
                 success: false,
                 message: 'An error occurred while fetching data from the database',
                 error: error.message,
             }),
         };
-    } finally {
-        // Ensure the client is closed
-        await pool.end();
     }
-
+    
     return response;
 };
 

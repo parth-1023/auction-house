@@ -9,7 +9,7 @@ const dbConfig = {
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     port: 5432,
-    ssl: true
+    ssl:true
 };
 
 const pool = new Pool(dbConfig);
@@ -25,23 +25,33 @@ export const handler = async (event, context) => {
             'SELECT email, password FROM auction_house.sellers WHERE email = $1;',
             [email]
         );
-
+        
         if (result.rows.length === 0) {
             return {
                 statusCode: 400,
+                headers: {
+                    "Access-Control-Allow-Headers": "Content-Type",
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+                },
                 body: JSON.stringify({
                     msg: 'User Not Found'
                 }),
             };
         }
 
-
+        
         const user = result.rows[0];
         const passwordMatch = password === user.password;
-
+        
         if (!passwordMatch) {
             return {
                 statusCode: 400,
+                headers: {
+                    "Access-Control-Allow-Headers": "Content-Type",
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+                },
                 body: JSON.stringify({
                     msg: 'Invalid email or password'
                 }),
