@@ -24,7 +24,7 @@ const SignUp: React.FC = () => {
             });
             const token = response.data.token.split(' ').pop();
             localStorage.setItem('token', token);
-            alert('Sign In successful!');
+            // alert('Sign In successful!');
             console.log('Sign In response:', response);
             router.push('/pages/sellerPage'); // Replace '/newPage' with the path you want to redirect to
         } catch (error) {

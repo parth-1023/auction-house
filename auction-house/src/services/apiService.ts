@@ -6,7 +6,7 @@ const apiService = axios.create({ baseURL });
 
 apiService.interceptors.request.use(
     (config) => {
-        const authToken = process.env.NEXT_PUBLIC_AUTH_TOKEN;
+        const authToken = localStorage.getItem('token');
         if (authToken) {
             config.headers.Authorization = `Bearer ${authToken}`;
         }
@@ -19,7 +19,7 @@ export const get = (url: string) => apiService.get(url).then((res) => res.data);
 export const post = (url: string, data: any) => apiService.post(url, data).then((res) => res.data);
 
 export default {
-  get,
-  post,
+    get,
+    post,
 };
 

@@ -1,3 +1,11 @@
 /auction-house/node_modules
 /.idea
+
+/auction-house/backend/lambdaFunctions/buyer_seller_signup/node_modules
+/auction-house/backend/lambdaFunctions/seller_signin/node_modules
+/auction-house/backend/lambdaFunctions/seller_signup/seller_signup.zip
 auction-house/backend/lambdaFunctions/buyer_seller_signup/node_modules
+/auction-house/backend/lambdaFunctions/review_items/node_modules
+/auction-house/backend/lambdaFunctions/seller_publish_items/node_modules
+/auction-house/backend/lambdaFunctions/seller_edit/node_modules
+/auction-house/backend/lambdaFunctions/seller_archive_item/node_modules
