@@ -1,29 +1,30 @@
-// ItemTabs.tsx
-import React from 'react';
+import React, { useState } from 'react';
 
-interface ItemTabsProps {
-    selectedTab: string;
-    onSelectTab: (tab: string) => void;
-}
+const ItemTabs = ({ categories, onSelectCategory }) => {
+  const [activeTab, setActiveTab] = useState(categories[0]);
 
-const ItemTabs: React.FC<ItemTabsProps> = ({ selectedTab, onSelectTab }) => {
-    const tabs = ['active', 'inactive', 'frozen', 'archived', 'complete', 'fail'];
+  const handleTabClick = (category) => {
+    setActiveTab(category);
+    onSelectCategory(category);
+  };
 
-    return (
-        <div className="flex justify-center space-x-4 mb-6">
-            {tabs.map((tab) => (
-                <button
-                    key={tab}
-                    onClick={() => onSelectTab(tab)}
-                    className={`px-4 py-2 rounded ${
-                        selectedTab === tab ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'
-                    }`}
-                >
-                    {tab.charAt(0).toUpperCase() + tab.slice(1)}
-                </button>
-            ))}
-        </div>
-    );
+  return (
+    <div className="flex space-x-4 border-b pb-2 mb-8">
+      {categories.map((category) => (
+        <button
+          key={category}
+          onClick={() => handleTabClick(category)}
+          className={` px-16 ${
+            activeTab === category
+              ? 'text-blue-500 border-b-2 border-blue-500'
+              : 'text-gray-500'
+          }`}
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+  );
 };
 
 export default ItemTabs;

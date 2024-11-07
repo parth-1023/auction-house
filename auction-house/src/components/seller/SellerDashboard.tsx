@@ -1,98 +1,74 @@
-'use client';
-import React, { useState, useEffect } from 'react';
-import ItemTabs from './ItemTabs';
-import ActiveItems from './ActiveItems';
-import InactiveItems from './InactiveItems';
-import ArchivedItems from './ArchivedItems';
-import CompletedItems from './CompletedItems';
-import FailedItems from './FailedItems';
-import { fetchAllItems } from '../../services/apiService';
-import FrozenItems from './FrozenItem';
+"use client";
+import React, { useState } from "react";
+import ActiveItems from "./ActiveItems";
+import InactiveItems from "./InactiveItems";
+import FailedItems from "./FailedItems";
+import ItemTabs from "./ItemTabs";
+import FrozenItems from "./FrozenItem";
+import ArchiveItems from "./ArchiveItems";
+import CompletedItems from "./CompletedItems";
+import PersonIcon from "@mui/icons-material/Person";
 
-const SellerDashboard: React.FC = () => {
-    const [items, setItems] = useState<any>({
-        active: [],
-        inactive: [],
-        frozen: [],
-        archived: [],
-        complete: [],
-        fail: [],
-    });
-    const [selectedTab, setSelectedTab] = useState<string>('active');
+const SellerDashboard = () => {
+  const [currentTab, setCurrentTab] = useState("Active Items");
 
-    // Function to fetch and categorize items
-    const loadItems = async () => {
-        try {
-            console.log('Start fetching');
-            const response = await fetchAllItems();
-            console.log('Full response:', response);
+  const renderTabContent = () => {
+    switch (currentTab) {
+      case "Active Items":
+        return <ActiveItems />;
+      case "Inactive Items":
+        return <InactiveItems />;
+      case "Frozen Items":
+        return <FrozenItems />;
+      case "Archive":
+        return <ArchiveItems />;
+      case "Complete":
+        return <CompletedItems />;
+      case "Failed":
+        return <FailedItems />;
+      default:
+        return null;
+    }
+  };
 
-            if (response.success && response.items) {
-                const categorizedItems = {
-                    active: response.items.active_items || [],
-                    inactive: response.items.inactive_items || [],
-                    frozen: response.items.frozen_items || [],
-                    archived: response.items.archived_items || [],
-                    complete: response.items.completed_items || [],
-                    fail: response.items.failed_items || [],
-                };
-                setItems(categorizedItems);
-            } else {
-                // Reset if no data found
-                setItems({
-                    active: [],
-                    inactive: [],
-                    frozen: [],
-                    archived: [],
-                    complete: [],
-                    fail: [],
-                });
-            }
-        } catch (error) {
-            console.error('Error loading items:', error);
-        }
-    };
-
-    useEffect(() => {
-        loadItems();
-    }, []);
-
-    // Render content based on selected tab
-    const renderTabContent = () => {
-        switch (selectedTab) {
-            case 'active':
-                return <ActiveItems items={items.active} />;
-            case 'inactive':
-                return <InactiveItems items={items.inactive} />;
-            case 'frozen':
-                return <FrozenItems items={items.frozen} />;
-            case 'archived':
-                return <ArchivedItems items={items.archived} />;
-            case 'complete':
-                return <CompletedItems items={items.complete} />;
-            case 'fail':
-                return <FailedItems items={items.fail} />;
-            default:
-                return <p className="text-gray-500">No items found for this category.</p>;
-        }
-    };
-
-    return (
-        <div className="p-8 bg-gray-100 min-h-screen">
-            <h1 className="text-3xl font-bold mb-6">Hello, Seller</h1>
-            <div className="flex justify-center mb-6">
-                <input
-                    type="text"
-                    placeholder="Search"
-                    className="p-2 border rounded-md w-1/3 shadow-sm"
-                />
-            </div>
-            <ItemTabs selectedTab={selectedTab} onSelectTab={setSelectedTab} />
-            <div className="item-list mt-4">
-                {renderTabContent()}
-            </div>
+  return (
+    <div className="p-8 bg-gray-100 min-h-screen">
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-3xl font-bold">Hello, Seller</h1>
+        <div className="pr-5 flex items-center space-x-4">
+          <button className=" bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">
+            Add Item
+          </button>
+          <div className="flex items-center justify-center bg-blue-500 text-white rounded-full overflow-hidden w-10 h-10 hover:bg-blue-600 cursor-pointer">
+            <PersonIcon className="text-2xl" />
+          </div>
         </div>
-    );
+      </div>
+
+      <div className="flex justify-center items-center mb-8">
+  <input
+    type="text"
+    placeholder="Search"
+    className="w-1/2 px-6 py-3 border focus:outline-none focus:ring-2 focus:ring-blue-500"
+  />
+</div>
+
+      <div className="flex justify-center space-x-4 pb-2 mb-8 ">
+        <ItemTabs
+          categories={[
+            "Active Items",
+            "Inactive Items",
+            "Frozen Items",
+            "Archive",
+            "Complete",
+            "Failed",
+          ]}
+          onSelectCategory={setCurrentTab}
+        />
+      </div>
+      {renderTabContent()}
+    </div>
+  );
 };
 
 export default SellerDashboard;

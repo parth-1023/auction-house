@@ -1,27 +1,48 @@
-// CompletedItems.tsx
-import React from 'react';
-import ItemCard from './ItemCard';
+import React, { useEffect, useState } from 'react';
+import ItemsList from './ItemsList';
+import apiService from '../../services/apiService';
 
-interface CompletedItemsProps {
-    items: any[];
-}
+const CompleteItems = () => {
+  const [completeItems, setCompleteItems] = useState([]);
 
-const CompletedItems: React.FC<CompletedItemsProps> = ({ items }) => {
-    return (
-        <div>
-            {items.length > 0 ? (
-                items.map((item) => (
-                    <ItemCard key={item.id} item={item}>
-                        {/* Add any specific actions or info related to Completed items here */}
-                        <p className="text-green-500">Sold for: ${item.soldPrice || 'N/A'}</p>
-                        <p className="text-gray-500">Buyer: {item.buyerName || 'N/A'}</p>
-                    </ItemCard>
-                ))
-            ) : (
-                <p className="text-gray-500">No completed items found.</p>
-            )}
-        </div>
-    );
+  useEffect(() => {
+    apiService.get('/seller/reviewItems').then((response) => {
+      console.log("Complete Items Data:", response.items.completed_items); // Log to confirm structure
+
+      // Map `completed_items` to include `id` (or `item_id`)
+      const items = response.items.completed_items.map(item => ({
+        id: item.id,                // Use `item_id` as `id`
+        name: item.name,            // Assuming `name` is a direct property
+        image_url: item.image_url,  // Assuming `image_url` is a direct property
+        description: item.description // Assuming `description` is a direct property
+      }));
+      setCompleteItems(items);
+    }).catch(error => {
+      console.error("Error fetching completed items:", error);
+    });
+  }, []);
+
+  // Define actions specific to complete items
+  const actions = [
+    { type: 'fulfill', text: 'Fulfill' },
+  ];
+
+  // Action handler for fulfilling an order
+  const handleAction = async (itemId, actionType) => {
+    if (actionType === 'fulfill') {
+      try {
+        console.log("Fulfilling order for item with id:", itemId);
+        
+        await apiService.post('/seller/fulfillOrder', { item_id: itemId });
+        alert("Order fulfilled successfully");
+      } catch (error) {
+        console.error("Error fulfilling order:", error);
+        alert("Failed to fulfill order");
+      }
+    }
+  };
+
+  return <ItemsList title="Complete Items" items={completeItems} actions={actions} onAction={handleAction} />;
 };
 
-export default CompletedItems;
+export default CompleteItems;
