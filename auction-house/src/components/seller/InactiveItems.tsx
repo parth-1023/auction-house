@@ -1,0 +1,70 @@
+import React, { useEffect, useState } from 'react';
+import ItemsList from './ItemsList';
+import apiService from '../../services/apiService';
+
+const InactiveItems = () => {
+  const [inactiveItems, setInactiveItems] = useState([]);
+
+  useEffect(() => {
+    apiService.get('/seller/reviewItems').then((response) => {
+      console.log("Updated Inactive Items Data:", response.items.inactive_items); // Log to confirm structure
+
+      const items = response.items.inactive_items.map(item => ({
+        id: item.id,               // Use `id` as the unique identifier
+        name: item.name,
+        image_url: item.image_url,
+        description: item.description
+      }));
+      setInactiveItems(items);
+    }).catch(error => {
+      console.error("Error fetching inactive items:", error);
+    });
+  }, []);
+
+  const actions = [
+    { type: 'edit', text: 'Edit' },
+    { type: 'remove', text: 'Remove' },
+    { type: 'publish', text: 'Publish' },
+    { type: 'archive', text: 'Archive' },
+  ];
+
+  const handleAction = async (itemId, actionType) => {
+    let endpoint = "";
+    let successMessage = "";
+
+    switch(actionType) {
+      case "publish":
+        endpoint = "/seller/publishItem";
+        successMessage = "Item published successfully";
+        break;
+      case "archive":
+        endpoint = "/seller/archiveItem";
+        successMessage = "Item archived successfully";
+        break;
+      case "remove":
+        endpoint = "/seller/removeItem";
+        successMessage = "Item removed successfully";
+        break;
+      case "edit":
+        alert("Edit functionality not yet implemented");
+        return;
+      default:
+        return;
+    }
+
+    try {
+      console.log("Sending payload:", { item_id: itemId }); // Verify payload
+
+      await apiService.post(endpoint, { item_id: itemId });
+      alert(successMessage);
+      setInactiveItems(inactiveItems.filter(item => item.id !== itemId));
+    } catch (error) {
+      console.error(`Error performing ${actionType} action on item:`, error);
+      alert(`Failed to ${actionType} item`);
+    }
+  };
+
+  return <ItemsList title="Inactive Items" items={inactiveItems} actions={actions} onAction={handleAction} />;
+};
+
+export default InactiveItems;
