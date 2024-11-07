@@ -30,6 +30,9 @@
 5. Install Material UI icons :
     ```
     npm install @mui/icons-material @mui/material @emotion/styled @emotion/react
+
+    npm install @mui/material @emotion/react @emotion/styled
+
     ```
 
 6. S3 client connection :
