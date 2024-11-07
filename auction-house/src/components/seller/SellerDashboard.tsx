@@ -36,8 +36,11 @@ const SellerDashboard = () => {
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-3xl font-bold">Hello, Seller</h1>
         <div className="pr-5 flex items-center space-x-4">
-        
-          <button className=" bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">
+
+          <button
+            className="bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded"
+            onClick={() => window.location.href = "/pages/addItem"}
+          >
             Add Item
           </button>
           <button className=" bg-transparent hover:bg-red-500 text-red-700 font-semibold hover:text-white py-2 px-4 border border-red-500 hover:border-transparent rounded">
@@ -50,12 +53,12 @@ const SellerDashboard = () => {
       </div>
 
       <div className="flex justify-center items-center mb-8">
-  <input
-    type="text"
-    placeholder="Search"
-    className="w-1/2 px-6 py-3 border focus:outline-none focus:ring-2 focus:ring-blue-500"
-  />
-</div>
+        <input
+          type="text"
+          placeholder="Search"
+          className="w-1/2 px-6 py-3 border focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
 
       <div className="flex justify-center space-x-4 pb-2 mb-8 ">
         <ItemTabs

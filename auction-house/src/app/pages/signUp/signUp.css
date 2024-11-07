@@ -1,6 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
+html,
 body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
     font-family: 'Inter', sans-serif;
 }
 
@@ -10,10 +14,11 @@ body {
     align-items: center;
     justify-content: flex-end;
     height: 100vh;
-    background-image: url('../../media/signup_background.png');
+    background-image: url('https://testingcalcbucket24.s3.us-east-2.amazonaws.com/signup_background.png');
     background-size: cover;
     background-position: center;
     padding-right: 50px;
+    box-sizing: border-box;
 }
 
 /* Form styling */
@@ -26,7 +31,6 @@ body {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     margin-right: 20px;
-    /* Add right margin */
 }
 
 /* Header styling */
