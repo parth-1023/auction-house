@@ -1,27 +1,29 @@
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { v4 as uuidv4 } from 'uuid';
 
 const s3 = new S3Client();
 
 export const handler = async (event) => {
     try {
-        const { imageBase64, fileName } = JSON.parse(event.body);
+        const { imageBase64 } = JSON.parse(event.body);
 
-        const bucketName = 'YOUR_BUCKET_NAME';
+        const bucketName = 'auction-house-abey';
+        const uniqueFileName = `${uuidv4()}.jpeg`;  // Generate a unique file name
         const buffer = Buffer.from(imageBase64, 'base64');
 
         const params = {
             Bucket: bucketName,
-            Key: `images/${fileName}`,  // Path within the bucket
+            Key: `item_images/${uniqueFileName}`,  // Path within the bucket with a unique file name
             Body: buffer,
             ContentEncoding: 'base64',  // Required for base64 encoding
             ContentType: 'image/jpeg'   // Adjust MIME type as needed
         };
 
-        // Use AWS SDK v3's PutObjectCommand to upload the image
+        // Upload to S3
         const command = new PutObjectCommand(params);
         await s3.send(command);
 
-        const imageUrl = `https://${bucketName}.s3.amazonaws.com/images/${fileName}`;
+        const imageUrl = `https://${bucketName}.s3.amazonaws.com/item_images/${uniqueFileName}`;
 
         return {
             statusCode: 200,
