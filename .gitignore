@@ -11,3 +11,7 @@ auction-house/backend/lambdaFunctions/buyer_seller_signup/node_modules
 /auction-house/backend/lambdaFunctions/seller_archive_item/node_modules
 /auction-house/backend/lambdaFunctions/upload_item_image/node_modules
 /auction-house/backend/lambdaFunctions/seller_remove_items/node_modules
+auction-house/backend/lambdaFunctions/seller_unpublishitem/node_modules
+auction-house/backend/lambdaFunctions/seller_closeaccount/node_modules
+auction-house/backend/lambdaFunctions/buyer_closeaccount/node_modules
+auction-house/backend/lambdaFunctions/buyer_signin/node_modules
