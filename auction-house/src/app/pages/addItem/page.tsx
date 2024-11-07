@@ -55,7 +55,6 @@ const AddItem: React.FC = () => {
         setName('');
         setDesc('');
         setInitialPrice('');
-        setImage('');
         setExpiryDate('');
         setImageUrl('');
     };
