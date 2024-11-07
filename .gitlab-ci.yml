@@ -1,0 +1,30 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  image: node:18  # Use the Node.js version your project needs
+  script:
+    - echo "Installing dependencies"
+    - npm init -y
+    - npm install  # Or `npm install`, depending on your package manager
+    - echo "Building the project"
+    - npm run build    # Or `npm run build`
+  artifacts:
+    when: on_success
+    paths:
+      - build/      # The output directory for your build (for React, it's often `build`; for Next.js, it’s `.next`)
+    expire_in: 20 mins
+
+deploy:
+  stage: deploy
+  needs:
+    - build
+  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'  # Run this job only on the main branch
+  script:
+    - echo "Running deploy"
+    - aws s3 cp ./build s3://$S3_BUCKET/Abey/ --recursive
+    - echo "Deployment successful"
