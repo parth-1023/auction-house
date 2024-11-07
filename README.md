@@ -26,3 +26,13 @@
     ```
     npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom
     ```
+
+5. Install Material UI icons :
+    ```
+    npm install @mui/icons-material @mui/material @emotion/styled @emotion/react
+    ```
+
+6. S3 client connection :
+    ```
+    npm install @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
+    ```
