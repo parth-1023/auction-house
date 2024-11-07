@@ -30,6 +30,11 @@ export const baseHandler = async (event) => {
          if (sellerResult.rows.length === 0) {
             return {
                 statusCode: 404,
+                headers: { 
+                "Access-Control-Allow-Headers": "Content-Type,Authorization", 
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET" 
+                },
                 body: JSON.stringify({
                     msg: 'Seller not found'
                 }),
@@ -42,6 +47,11 @@ export const baseHandler = async (event) => {
         if (isNaN(sellerId)) {
             return {
                 statusCode: 400,
+                headers: { 
+                "Access-Control-Allow-Headers": "Content-Type,Authorization", 
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET" 
+                },
                 body: JSON.stringify({
                     msg: 'Invalid seller_id'
                 }),
@@ -60,6 +70,11 @@ export const baseHandler = async (event) => {
         if (activeItemCount > 0) {
             return {
                 statusCode: 400,
+                headers: { 
+                "Access-Control-Allow-Headers": "Content-Type,Authorization", 
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET" 
+                },
                 body: JSON.stringify({
                     msg: 'Cannot delete seller. Active items are present.'
                 }),
@@ -72,9 +87,14 @@ export const baseHandler = async (event) => {
         );
          
      } catch (error) {
-         console.error("Error deleting items:", error);
+         console.error("Error deleting seller:", error);
         return {
             statusCode: 500,
+            headers: { 
+                "Access-Control-Allow-Headers": "Content-Type,Authorization", 
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET" 
+                },
             body: JSON.stringify({
                 msg: 'Internal server error',
                 error: error.message

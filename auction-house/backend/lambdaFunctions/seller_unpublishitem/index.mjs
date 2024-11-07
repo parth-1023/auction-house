@@ -19,7 +19,7 @@ const dbConfig = {
 const pool = new Pool(dbConfig);
 
 export const baseHandler = async (event) => {
-    
+    let response = {}
      try{
          const item_id = JSON.parse(event.body).item_id;
          
@@ -71,6 +71,11 @@ export const baseHandler = async (event) => {
         if (activeBidsCount > 0) {
             return {
                 statusCode: 400,
+                headers: {
+                    "Access-Control-Allow-Headers": "Content-Type",
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+                },
                 body: JSON.stringify({
                     msg: 'Cannot unpublish item. Active bids are present.'
                 }),
@@ -81,6 +86,44 @@ export const baseHandler = async (event) => {
             'UPDATE auction_house.items SET status = $1 WHERE item_id = $2;',
             ['inactive', item_id]
         );
+        
+        // const result = await pool.query(
+        //     'SELECT item_id, name, image_url, description, status FROM auction_house.items;');
+        
+        // const items = {
+        //     active_items: [],
+        //     inactive_items: [],
+        // }
+        // result.rows.forEach((row) => {
+        //     const item = {
+        //         id: row.item_id,       
+        //         name: row.name,
+        //         image_url: row.image_url,
+        //         description: row.description
+        //     };
+        //     switch (row.status) {
+        //         case 'active':
+        //             items.active_items.push(item);
+        //             break;
+        //         case 'inactive':
+        //     }
+        // });
+        
+        const items = await fetchAndCategorizeItems(pool);
+        
+        response = {
+            statusCode: 200,
+            headers: { 
+            "Access-Control-Allow-Headers": "Content-Type,Authorization", 
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "OPTIONS,POST,GET" 
+            },
+            body: JSON.stringify({
+                msg: 'Successfully unpublished item',
+                success: true,
+                items,
+            }),
+            };
 
 
      } catch (error) {
@@ -96,18 +139,7 @@ export const baseHandler = async (event) => {
     
     
     
-    return {
-    statusCode: 200,
-    headers: { 
-    "Access-Control-Allow-Headers": "Content-Type,Authorization", 
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "OPTIONS,POST,GET" 
-    },
-    body: JSON.stringify({
-        msg: 'Successfully unpublished item',
-        success: true
-    }),
-    };
+    return response
     
 };
 
