@@ -8,6 +8,7 @@ import FrozenItems from "./FrozenItem";
 import ArchiveItems from "./ArchiveItems";
 import CompletedItems from "./CompletedItems";
 import PersonIcon from "@mui/icons-material/Person";
+import apiService from "../../services/apiService";
 
 const SellerDashboard = () => {
   const [currentTab, setCurrentTab] = useState("Active Items");
@@ -36,16 +37,35 @@ const SellerDashboard = () => {
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-3xl font-bold">Hello, Seller</h1>
         <div className="pr-5 flex items-center space-x-4">
-
           <button
             className="bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded"
-            onClick={() => window.location.href = "/pages/addItem"}
+            onClick={() => (window.location.href = "/pages/addItem")}
           >
             Add Item
           </button>
-          <button className=" bg-transparent hover:bg-red-500 text-red-700 font-semibold hover:text-white py-2 px-4 border border-red-500 hover:border-transparent rounded">
+          <button
+            className="bg-transparent hover:bg-red-500 text-red-700 font-semibold hover:text-white py-2 px-4 border border-red-500 hover:border-transparent rounded"
+            onClick={async () => {
+              try {
+                
+                const response = await apiService.post(
+                  "/seller/closeAccount",
+                  {}
+                );
+                if (response && response.success) {
+                  alert("Account closed successfully");
+                  window.location.href = "/pages/signUp";
+                } else {
+                  console.error("Failed to close account:", response);
+                }
+              } catch (error) {
+                console.error("Error closing account:", error);
+              }
+            }}
+          >
             Close Account
           </button>
+
           <div className="flex items-center justify-center bg-blue-500 text-white rounded-full overflow-hidden w-10 h-10 hover:bg-blue-600 cursor-pointer">
             <PersonIcon className="text-2xl" />
           </div>
