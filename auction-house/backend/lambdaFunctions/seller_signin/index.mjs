@@ -11,7 +11,6 @@ const dbConfig = {
     port: 5432,
     ssl:true
 };
-
 const pool = new Pool(dbConfig);
 
 
@@ -22,8 +21,8 @@ export const handler = async (event, context) => {
     // const password = event.password
     try {
         const result = await pool.query(
-            'SELECT email, password FROM auction_house.sellers WHERE email = $1;',
-            [email]
+            'SELECT email, password FROM auction_house.sellers WHERE email = $1 AND account_status = $2;',
+            [email,'active']
         );
         
         if (result.rows.length === 0) {
@@ -77,6 +76,11 @@ export const handler = async (event, context) => {
     } catch (error) {
         return {
             statusCode: 400,
+            headers: {
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+            },
             body: JSON.stringify({
                 msg: 'Error retrieving data',
                 error: error.message,
