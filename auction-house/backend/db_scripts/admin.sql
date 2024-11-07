@@ -1,11 +1,7 @@
-create table auction_house.admin (
-	admin_id int4 not null,
-	name varchar(20) null,
-	email varchar(20) not null,
-	constraint admin_pkey primary key (admin_id),
-	constraint unique_email_admin unique (email)
+CREATE TABLE auction_house."admin" (
+	admin_id int4 DEFAULT nextval('auction_house.admin_id_seq1'::regclass) NOT NULL,
+	"name" varchar(200) NULL,
+	email varchar(200) NOT NULL,
+	CONSTRAINT admin_pkey PRIMARY KEY (admin_id),
+	CONSTRAINT unique_email_admin UNIQUE (email)
 );
-
-CREATE SEQUENCE admin_id_seq 
-ALTER TABLE auction_house.admin ALTER COLUMN admin_id SET DEFAULT nextval('admin_id_seq');
-

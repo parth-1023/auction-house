@@ -1,12 +1,10 @@
-create table auction_house.bids (
-	bid_id int4 not null,
-	amount int4 null,
-	datePalced date not null,
-	constraint buyer_id foreign key (bid_id) references auction_house.buyer(buyer_id),
-	constraint seller_id foreign key (bid_id) references auction_house.sellers(seller_id)
-	
+CREATE TABLE auction_house.bids (
+	bid_id int4 DEFAULT nextval('bid_id_seq'::regclass) NOT NULL,
+	amount int4 NULL,
+	datepalced date NOT NULL
 );
 
 
-CREATE SEQUENCE bid_id_seq; 
-ALTER TABLE auction_house.bid ALTER COLUMN bid_id SET DEFAULT nextval('bid_id_seq');
+
+ALTER TABLE auction_house.bids ADD CONSTRAINT buyer_id FOREIGN KEY (bid_id) REFERENCES auction_house.buyers(buyer_id);
+ALTER TABLE auction_house.bids ADD CONSTRAINT seller_id FOREIGN KEY (bid_id) REFERENCES auction_house.sellers(seller_id);

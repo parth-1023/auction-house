@@ -1,13 +1,11 @@
-CREATE TABLE auction_house.sellers (
-	seller_id int4 NOT NULL,
-	"name" varchar(20) NULL,
-	email varchar(20) NOT NULL,
-	"password" varchar NOT NULL,
-	account_status varchar(20) NULL,
-	funds int4 NULL,
-	CONSTRAINT sellers_pkey PRIMARY KEY (seller_id),
-	CONSTRAINT unique_email UNIQUE (email)
+CREATE TABLE auction_house.transactions (
+	transaction_id int4 NOT NULL,
+	amount int4 NULL,
+	"date" timestamp NOT NULL,
+	CONSTRAINT transaction_pkey PRIMARY KEY (transaction_id)
 );
 
-CREATE SEQUENCE seller_id_seq OWNED BY auction_house.sellers.seller_id;
-ALTER TABLE auction_house.sellers ALTER COLUMN seller_id SET DEFAULT nextval('seller_id_seq');
+
+ALTER TABLE auction_house.transactions ADD CONSTRAINT buyer_id FOREIGN KEY (transaction_id) REFERENCES auction_house.buyers(buyer_id);
+ALTER TABLE auction_house.transactions ADD CONSTRAINT item_id FOREIGN KEY (transaction_id) REFERENCES auction_house.items(item_id);
+ALTER TABLE auction_house.transactions ADD CONSTRAINT seller_id FOREIGN KEY (transaction_id) REFERENCES auction_house.sellers(seller_id);
