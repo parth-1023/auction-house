@@ -39,6 +39,11 @@ export const baseHandler = async (event) => {
     if (testQuery.rowCount === 0) {
         return {
             statusCode: 404,
+            headers: {
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+            },
             body: JSON.stringify({
                 success: false,
                 msg: "Item not found for the specified ID"
@@ -62,6 +67,11 @@ export const baseHandler = async (event) => {
             console.log("Update failed: Item not found.");
             return {
                 statusCode: 404,
+                headers: {
+                    "Access-Control-Allow-Headers": "Content-Type",
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+                },
                 body: JSON.stringify({
                     success: false,
                     msg: "Item not found"
@@ -97,6 +107,11 @@ export const baseHandler = async (event) => {
         console.error("Error updating item:", error);
         return {
             statusCode: 500,
+             headers: {
+                "Access-Control-Allow-Headers": "Content-Type",
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+            },
             body: JSON.stringify({
                 success: false,
                 msg: error.message
@@ -117,3 +132,6 @@ export const baseHandler = async (event) => {
 
 // Wrap the handler with Middy and use the sellerAuthMiddleware
 export const handler = middy(baseHandler).use(sellerAuthMiddleware());
+
+
+
