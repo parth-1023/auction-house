@@ -14,17 +14,20 @@ build:
   artifacts:
     when: on_success
     paths:
-      - build/      # The output directory for your build (for React, it's often `build`; for Next.js, it’s `.next`)
-    expire_in: 20 mins
+      - build     # The output directory for your build (for React, it's often `build`; for Next.js, it’s `.next`)
 
 deploy:
   stage: deploy
   needs:
     - build
-  image: registry.gitlab.com/gitlab-org/cloud-deploy/aws-base:latest
+  image: 
+    name: amazon/aws-cli
+    entrypoint: [""]
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'  # Run this job only on the main branch
   script:
+    - aws --version
     - echo "Running deploy"
+    - aws s3 rm s3://$S3_BUCKET/Abey/ --recursive
     - aws s3 cp ./build s3://$S3_BUCKET/Abey/ --recursive
     - echo "Deployment successful"
