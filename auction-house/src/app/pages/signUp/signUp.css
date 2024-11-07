@@ -10,10 +10,11 @@ body {
     align-items: center;
     justify-content: flex-end;
     height: 100vh;
-    background-image: url('../../media/signup_background.png');
+    background-image: url('https://testingcalcbucket24.s3.us-east-2.amazonaws.com/signup_background.png');
     background-size: cover;
     background-position: center;
     padding-right: 50px;
+    box-sizing: border-box;
 }
 
 /* Form styling */

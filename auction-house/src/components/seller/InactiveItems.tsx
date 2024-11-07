@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import ItemsList from './ItemsList';
 import apiService from '../../services/apiService';
+import { useRouter } from 'next/navigation';
 
 const InactiveItems = () => {
   const [inactiveItems, setInactiveItems] = useState([]);
+  const router = useRouter();
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
@@ -13,7 +15,9 @@ const InactiveItems = () => {
         id: item.id,               // Use `id` as the unique identifier
         name: item.name,
         image_url: item.image_url,
-        description: item.description
+        description: item.description,
+        initial_price: item.initial_price,
+        expiration_date: item.expiration_date,
       }));
       setInactiveItems(items);
     }).catch(error => {
@@ -32,7 +36,7 @@ const InactiveItems = () => {
     let endpoint = "";
     let successMessage = "";
 
-    switch(actionType) {
+    switch (actionType) {
       case "publish":
         endpoint = "/seller/publishItem";
         successMessage = "Item published successfully";
@@ -46,18 +50,28 @@ const InactiveItems = () => {
         successMessage = "Item removed successfully";
         break;
       case "edit":
-        alert("Edit functionality not yet implemented");
-        return;
+        // alert("Edit functionality not yet implemented");
+        // endpoint = "/seller/editItem";
+        // successMessage = "Item removed successfully";
+        localStorage.setItem('item_body', JSON.stringify(inactiveItems.filter(item => item.id == itemId)));
+        router.push('/pages/editItem');
+        break;
       default:
         return;
     }
 
     try {
       console.log("Sending payload:", { item_id: itemId }); // Verify payload
+      if (actionType === "edit") {
+        localStorage.setItem('item_id', itemId);
+      }
+      else {
+        await apiService.post(endpoint, { item_id: itemId });
+        alert(successMessage);
+        setInactiveItems(inactiveItems.filter(item => item.id !== itemId));
+      }
 
-      await apiService.post(endpoint, { item_id: itemId });
-      alert(successMessage);
-      setInactiveItems(inactiveItems.filter(item => item.id !== itemId));
+
     } catch (error) {
       console.error(`Error performing ${actionType} action on item:`, error);
       alert(`Failed to ${actionType} item`);
