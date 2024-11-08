@@ -4,6 +4,7 @@ stages:
 
 build:
   stage: build
+  tags: nodejs
   image: node:18  # Use the Node.js version your project needs
   script:
     - echo "Installing dependencies"
@@ -18,6 +19,7 @@ build:
 
 deploy:
   stage: deploy
+  tags: aws-cli
   needs:
     - build
   image: 
