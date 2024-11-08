@@ -4,7 +4,9 @@ stages:
 
 build:
   stage: build
-  image: node:18  # Use the Node.js version your project needs
+  image: node:18 
+  tags: 
+   - student # Use the Node.js version your project needs
   script:
     - echo "Installing dependencies"
     - npm init -y
