@@ -9,6 +9,7 @@ import ArchiveItems from "./ArchiveItems";
 import CompletedItems from "./CompletedItems";
 import PersonIcon from "@mui/icons-material/Person";
 import apiService from "../../services/apiService";
+import axios from 'axios';
 
 const SellerDashboard = () => {
   const [currentTab, setCurrentTab] = useState("Active Items");
@@ -55,11 +56,13 @@ const SellerDashboard = () => {
                 if (response && response.success) {
                   alert("Account closed successfully");
                   window.location.href = "/pages/signUp";
-                } else {
-                  console.error("Failed to close account:", response);
-                }
+                } 
               } catch (error) {
-                console.error("Error closing account:", error);
+                if (axios.isAxiosError(error) && error.response) {
+                  alert(`${error.response.data.msg}`);
+              } else {
+                  console.error('Error signing In:', error);
+              }
               }
             }}
           >
