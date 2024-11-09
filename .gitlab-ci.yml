@@ -1,10 +1,11 @@
+image: node:20
 stages:
   - build
   - deploy
 
 build:
   stage: build
-  image: node:20
+  
   tags: 
     - student
   script:
