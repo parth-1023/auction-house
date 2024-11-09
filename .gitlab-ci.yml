@@ -9,6 +9,7 @@ build:
    - student # Use the Node.js version your project needs
   script:
     - echo "Installing dependencies"
+    - cd auction-house
     - npm init -y
     - npm install  # Or `npm install`, depending on your package manager
     - echo "Building the project"
