@@ -4,21 +4,19 @@ stages:
 
 build:
   stage: build
-  image: node:18 
+  image: node:18
   tags: 
-   - student # Use the Node.js version your project needs
+    - student
   script:
     - echo "Installing dependencies"
     - cd auction-house
-    - npm init -y
-    - npm install  # Or `npm install`, depending on your package manager
+    - npm install
     - echo "Building the project"
-    - npm run build    # Or `npm run build`
+    - npm run build
   artifacts:
     when: on_success
     paths:
-      - build     # The output directory for your build (for React, it's often `build`; for Next.js, it’s `.next`)
-
+      - build
 deploy:
   stage: deploy
   needs:
@@ -27,7 +25,7 @@ deploy:
     name: amazon/aws-cli
     entrypoint: [""]
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'  # Run this job only on the main branch
+    - if: '$CI_COMMIT_BRANCH == "main"'
   script:
     - aws --version
     - echo "Running deploy"
