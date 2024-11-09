@@ -32,7 +32,7 @@ const FailedItems = () => {
     let endpoint = "";
     let successMessage = "";
 
-    switch(actionType) {
+    switch (actionType) {
       case "publish":
         endpoint = "/seller/publishItem";
         successMessage = "Item published successfully";
@@ -42,7 +42,7 @@ const FailedItems = () => {
         successMessage = "Item archived successfully";
         break;
       case "remove":
-        endpoint = "/seller/itemRemove";  
+        endpoint = "/seller/itemRemove";
         successMessage = "Item removed successfully";
         break;
       case "edit":
@@ -56,7 +56,7 @@ const FailedItems = () => {
       console.log(`Performing ${actionType} action for item with id:`, itemId);
 
       if (actionType === "remove") {
-        await apiService.delete(endpoint);  
+        await apiService.deleteRequest(endpoint);
       } else {
         await apiService.post(endpoint, { item_id: itemId });
       }

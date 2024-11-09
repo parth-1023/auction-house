@@ -14,17 +14,32 @@ const EditItem: React.FC = () => {
     const [initialPrice, setInitialPrice] = useState<string>('');
     const [expiryDate, setExpiryDate] = useState<string>('');
     const [imageUrl, setImageUrl] = useState<string>('');
-    const [itemBody, setItemBody] = useState<any>({});
+    interface ItemBody {
+        id: string;
+        name: string;
+        description: string;
+        initial_price: string;
+        expiration_date: string;
+        image_url?: string;
+    }
+
+    const [itemBody, setItemBody] = useState<ItemBody>({
+        id: '',
+        name: '',
+        description: '',
+        initial_price: '',
+        expiration_date: '',
+    });
 
     useEffect(() => {
         const storedItemBody = localStorage.getItem('item_body');
         if (storedItemBody) {
             const parsedItemBody = JSON.parse(storedItemBody);
             setItemBody(parsedItemBody);
-            setName(parsedItemBody[0].name || '');
-            setDesc(parsedItemBody[0].description || '');
-            setInitialPrice(parsedItemBody[0].initial_price || '');
-            setExpiryDate(parsedItemBody[0].expiration_date || '');
+            setName(parsedItemBody.name || '');
+            setDesc(parsedItemBody.description || '');
+            setInitialPrice(parsedItemBody.initial_price || '');
+            setExpiryDate(parsedItemBody.expiration_date || '');
         }
     }, []);
 
@@ -54,11 +69,11 @@ const EditItem: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNhcGFuZGVAd3BpLmVkdSIsImlhdCI6MTczMDc0NDQ3MH0.3h_JtQYKi3KeZGCQCcX4UG1r9U97BMMghSPJj5ENB1Y';
+        const token = localStorage.getItem('token');
         await instance.put(
             'seller/editItem',
             {
-                item_id: localStorage.getItem('item_id'),
+                item_id: itemBody.id,
                 item_name: name,
                 description: desc,
                 initial_price: initialPrice,

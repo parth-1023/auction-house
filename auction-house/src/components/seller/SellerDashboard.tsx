@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import React, { useState } from "react";
 import ActiveItems from "./ActiveItems";
 import InactiveItems from "./InactiveItems";
@@ -9,7 +9,6 @@ import ArchiveItems from "./ArchiveItems";
 import CompletedItems from "./CompletedItems";
 import PersonIcon from "@mui/icons-material/Person";
 import apiService from "../../services/apiService";
-import axios from 'axios';
 import { useRouter } from "next/navigation";
 
 const SellerDashboard = () => {
@@ -36,7 +35,7 @@ const SellerDashboard = () => {
   };
 
   const handleAddItem = () => {
-    router.push("/pages/addItem"); 
+    router.push("/pages/addItem");
   };
 
   const handleCloseAccount = async () => {
@@ -44,9 +43,9 @@ const SellerDashboard = () => {
       const response = await apiService.post("/seller/closeAccount", {});
       if (response && response.success) {
         alert("Account closed successfully");
-        router.push("/pages/signUp"); 
+        router.push("/pages/signUp");
       }
-    } catch (error: any) {
+    } catch (error) { // Specify the error type
       if (error.response) {
         alert(`${error.response.data.msg}`);
       } else {
