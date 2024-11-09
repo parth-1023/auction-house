@@ -2,27 +2,34 @@ import React, { useEffect, useState } from 'react';
 import ItemsList from './ItemsList';
 import apiService from '../../services/apiService';
 import { useRouter } from 'next/navigation';
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
 
 const InactiveItems = () => {
   const [inactiveItems, setInactiveItems] = useState([]);
+  const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   const router = useRouter();
 
   useEffect(() => {
-    apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Updated Inactive Items Data:", response.items.inactive_items);
+    apiService.get('/seller/reviewItems')
+      .then((response) => {
+        console.log("Updated Inactive Items Data:", response.items.inactive_items);
 
-      const items = response.items.inactive_items.map(item => ({
-        id: item.id,
-        name: item.name,
-        image_url: item.image_url,
-        description: item.description,
-        initial_price: item.initial_price,
-        expiration_date: item.expiration_date,
-      }));
-      setInactiveItems(items);
-    }).catch(error => {
-      console.error("Error fetching inactive items:", error);
-    });
+        const items = response.items.inactive_items.map(item => ({
+          id: item.id,
+          name: item.name,
+          image_url: item.image_url,
+          description: item.description,
+          initial_price: item.initial_price,
+          expiration_date: item.expiration_date,
+        }));
+        setInactiveItems(items);
+      })
+      .catch(error => {
+        console.error("Error fetching inactive items:", error);
+        setError('Error fetching inactive items');
+      });
   }, []);
 
   const actions = [
@@ -34,28 +41,27 @@ const InactiveItems = () => {
 
   const handleAction = async (itemId, actionType) => {
     let endpoint = "";
-    let successMessage = "";
+    let successMsg = "";
 
     switch (actionType) {
       case "publish":
         endpoint = "/seller/publishItem";
-        successMessage = "Item published successfully";
+        successMsg = "Item published successfully";
         break;
       case "archive":
         endpoint = "/seller/archiveItem";
-        successMessage = "Item archived successfully";
+        successMsg = "Item archived successfully";
         break;
       case "remove":
         endpoint = `/seller/itemRemove/${itemId}`;
-        successMessage = "Item removed successfully";
+        successMsg = "Item removed successfully";
         break;
       case "edit":
-        // alert("Edit functionality not yet implemented");
         endpoint = "/seller/editItem";
-        successMessage = "Item Edited successfully";
-        localStorage.setItem('item_body', JSON.stringify(inactiveItems.filter(item => item.id == itemId)));
+        successMsg = "Item edited successfully";
+        localStorage.setItem('item_body', JSON.stringify(inactiveItems.find(item => item.id === itemId)));
         router.push('/pages/editItem');
-        break;
+        return;
       default:
         return;
     }
@@ -65,25 +71,42 @@ const InactiveItems = () => {
 
       if (actionType === "remove") {
         await apiService.delete(endpoint);
-      }
-      else if (actionType === "edit") {
-        localStorage.setItem('item_id', itemId);
+        setInactiveItems(inactiveItems.filter(item => item.id !== itemId));
       } else {
         await apiService.post(endpoint, { item_id: itemId });
       }
-      alert(successMessage);
 
-      if (actionType === "remove") {
-        setInactiveItems(inactiveItems.filter(item => item.id !== itemId));
-      }
-
+      setSuccessMessage(successMsg);
     } catch (error) {
       console.error(`Error performing ${actionType} action on item:`, error);
-      alert(`Failed to ${actionType} item`);
+      setError(`Failed to ${actionType} item`);
     }
   };
 
-  return <ItemsList title="Inactive Items" items={inactiveItems} actions={actions} onAction={handleAction} />;
+  const handleCloseSnackbar = () => {
+    setError('');
+    setSuccessMessage('');
+  };
+
+  return (
+    <div>
+      <ItemsList title="Inactive Items" items={inactiveItems} actions={actions} onAction={handleAction} />
+
+      {/* Success Snackbar */}
+      <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar}>
+        <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
+          {successMessage}
+        </MuiAlert>
+      </Snackbar>
+
+      {/* Error Snackbar */}
+      <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar}>
+        <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
+          {error}
+        </MuiAlert>
+      </Snackbar>
+    </div>
+  );
 };
 
 export default InactiveItems;
