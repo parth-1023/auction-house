@@ -38,6 +38,6 @@ deploy:
   script:
     - aws --version
     - echo "Running deploy"
-    - aws s3 rm s3://$S3_BUCKET/Abey/ --recursive
-    - aws s3 cp ./build s3://$S3_BUCKET/Abey/ --recursive
+    - aws s3 rm s3://$S3_BUCKET/Abey_deploy/ --recursive
+    - aws s3 cp . s3://$S3_BUCKET/Abey_deploy/ --recursive
     - echo "Deployment successful"
