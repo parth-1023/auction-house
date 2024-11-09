@@ -1,13 +1,14 @@
 'use client';
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import axios from 'axios';
-import './addItem.css';
 
 const instance = axios.create({
     baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',
 });
 
 const AddItem: React.FC = () => {
+    const router = useRouter();
     const [name, setName] = useState<string>('');
     const [desc, setDesc] = useState<string>('');
     const [initialPrice, setInitialPrice] = useState<string>('');
@@ -57,6 +58,7 @@ const AddItem: React.FC = () => {
         setInitialPrice('');
         setExpiryDate('');
         setImageUrl('');
+        router.push('/pages/sellerPage');
     };
 
     const getMinExpiryDate = () => {
@@ -71,14 +73,17 @@ const AddItem: React.FC = () => {
     };
 
     return (
-        <div>
-            <button className="back-button" onClick={() => window.location.href = "/pages/sellerPage"}>
+        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
+            <button
+                className="absolute top-5 left-5 bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 shadow-lg"
+                onClick={() => router.push("/pages/sellerPage")}
+            >
                 &larr; Back
             </button>
-            <div className="form-container">
-                <h1>Add Item</h1>
-                <form onSubmit={handleSubmit}>
-                    <label htmlFor="name"><strong>Item Name</strong></label>
+            <div className="bg-white w-11/12 md:w-1/2 lg:w-1/3 rounded-lg shadow-lg p-6">
+                <h1 className="text-2xl font-bold text-gray-700 text-center mb-6">Add Item</h1>
+                <form onSubmit={handleSubmit} className="flex flex-col">
+                    <label htmlFor="name" className="text-gray-600 font-medium mb-1">Item Name</label>
                     <input
                         type="text"
                         id="name"
@@ -86,18 +91,20 @@ const AddItem: React.FC = () => {
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Name"
                         required
+                        className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <label htmlFor="desc"><strong>Description</strong></label>
+                    <label htmlFor="desc" className="text-gray-600 font-medium mb-1">Description</label>
                     <textarea
                         id="desc"
                         value={desc}
                         onChange={(e) => setDesc(e.target.value)}
                         placeholder="Description"
                         required
+                        className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     ></textarea>
 
-                    <label htmlFor="initialPrice"><strong>Initial Price</strong></label>
+                    <label htmlFor="initialPrice" className="text-gray-600 font-medium mb-1">Initial Price</label>
                     <input
                         type="text"
                         id="initialPrice"
@@ -105,18 +112,20 @@ const AddItem: React.FC = () => {
                         onChange={(e) => setInitialPrice(e.target.value)}
                         placeholder="Initial Price"
                         required
+                        className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <label htmlFor="image"><strong>Upload Image</strong></label>
+                    <label htmlFor="image" className="text-gray-600 font-medium mb-1">Upload Image</label>
                     <input
                         type="file"
                         id="image"
                         accept="image/*"
                         onChange={handleImageUpload}
                         required
+                        className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <label htmlFor="expiryDate"><strong>Expiry Date</strong></label>
+                    <label htmlFor="expiryDate" className="text-gray-600 font-medium mb-1">Expiry Date</label>
                     <input
                         type="datetime-local"
                         id="expiryDate"
@@ -124,13 +133,18 @@ const AddItem: React.FC = () => {
                         onChange={(e) => setExpiryDate(e.target.value)}
                         min={getMinExpiryDate()}
                         required
+                        className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <button type="submit">Add Item</button>
+                    <button
+                        type="submit"
+                        className="w-full bg-blue-600 text-white py-3 rounded-md font-medium hover:bg-blue-700 shadow-md"
+                    >
+                        Add Item
+                    </button>
                 </form>
             </div>
         </div>
-
     );
 };
 

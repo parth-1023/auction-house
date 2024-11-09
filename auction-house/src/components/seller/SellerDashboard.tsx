@@ -10,9 +10,11 @@ import CompletedItems from "./CompletedItems";
 import PersonIcon from "@mui/icons-material/Person";
 import apiService from "../../services/apiService";
 import axios from 'axios';
+import { useRouter } from "next/navigation";
 
 const SellerDashboard = () => {
   const [currentTab, setCurrentTab] = useState("Active Items");
+  const router = useRouter();
 
   const renderTabContent = () => {
     switch (currentTab) {
@@ -33,6 +35,26 @@ const SellerDashboard = () => {
     }
   };
 
+  const handleAddItem = () => {
+    router.push("/pages/addItem"); 
+  };
+
+  const handleCloseAccount = async () => {
+    try {
+      const response = await apiService.post("/seller/closeAccount", {});
+      if (response && response.success) {
+        alert("Account closed successfully");
+        router.push("/pages/signUp"); 
+      }
+    } catch (error: any) {
+      if (error.response) {
+        alert(`${error.response.data.msg}`);
+      } else {
+        console.error("Error closing account:", error);
+      }
+    }
+  };
+
   return (
     <div className="p-8 bg-gray-100 min-h-screen">
       <div className="flex items-center justify-between mb-8">
@@ -40,31 +62,13 @@ const SellerDashboard = () => {
         <div className="pr-5 flex items-center space-x-4">
           <button
             className="bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded"
-            onClick={() => (window.location.href = "/pages/addItem")}
+            onClick={handleAddItem}
           >
             Add Item
           </button>
           <button
             className="bg-transparent hover:bg-red-500 text-red-700 font-semibold hover:text-white py-2 px-4 border border-red-500 hover:border-transparent rounded"
-            onClick={async () => {
-              try {
-                
-                const response = await apiService.post(
-                  "/seller/closeAccount",
-                  {}
-                );
-                if (response && response.success) {
-                  alert("Account closed successfully");
-                  window.location.href = "/pages/signUp";
-                } 
-              } catch (error) {
-                if (axios.isAxiosError(error) && error.response) {
-                  alert(`${error.response.data.msg}`);
-              } else {
-                  console.error('Error signing In:', error);
-              }
-              }
-            }}
+            onClick={handleCloseAccount}
           >
             Close Account
           </button>
