@@ -10,6 +10,7 @@ const InactiveItems = () => {
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
       console.log("Updated Inactive Items Data:", response.items.inactive_items);
+      console.log("Updated Inactive Items Data:", response.items.inactive_items);
 
       const items = response.items.inactive_items.map(item => ({
         id: item.id,
@@ -46,7 +47,7 @@ const InactiveItems = () => {
         successMessage = "Item archived successfully";
         break;
       case "remove":
-        endpoint = `/seller/itemRemove/${itemId}`;
+        endpoint = `/seller/itemRemove?item_id=${itemId}`;
         successMessage = "Item removed successfully";
         break;
       case "edit":
@@ -63,11 +64,10 @@ const InactiveItems = () => {
     try {
       console.log("Sending payload:", { item_id: itemId });
 
+      console.log("Sending payload:", { item_id: itemId });
+
       if (actionType === "remove") {
-        await apiService.delete(endpoint);
-      }
-      else if (actionType === "edit") {
-        localStorage.setItem('item_id', itemId);
+        await apiService.deleteRequest(endpoint);
       } else {
         await apiService.post(endpoint, { item_id: itemId });
       }
@@ -76,7 +76,6 @@ const InactiveItems = () => {
       if (actionType === "remove") {
         setInactiveItems(inactiveItems.filter(item => item.id !== itemId));
       }
-
     } catch (error) {
       console.error(`Error performing ${actionType} action on item:`, error);
       alert(`Failed to ${actionType} item`);
