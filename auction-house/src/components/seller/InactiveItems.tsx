@@ -70,7 +70,7 @@ const InactiveItems = () => {
       console.log("Sending payload:", { item_id: itemId });
 
       if (actionType === "remove") {
-        await apiService.delete(endpoint);
+        await apiService.deleteRequest(endpoint);
         setInactiveItems(inactiveItems.filter(item => item.id !== itemId));
       } else {
         await apiService.post(endpoint, { item_id: itemId });
