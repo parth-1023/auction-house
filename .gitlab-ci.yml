@@ -7,11 +7,17 @@ build:
   stage: build
   
   tags: 
-    - student
+    - webdev
   script:
     - echo "Installing dependencies"
     - cd auction-house
-    - npm install
+    - npm install next@latest
+    - npm install react@latest
+    - npm install react-dom@latest
+    - npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom
+    - npm install @mui/icons-material @mui/material @emotion/styled @emotion/react
+    - npm install @mui/material @emotion/react @emotion/styled
+    - npm install @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
     - echo "Building the project"
     - npm run build
   artifacts:
@@ -20,6 +26,8 @@ build:
       - build
 deploy:
   stage: deploy
+  tags: 
+    - webdev
   needs:
     - build
   image: 
