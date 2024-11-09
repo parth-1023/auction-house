@@ -23,7 +23,7 @@ export const handler = async (event, context) => {
 
     try{
         var result = await pool.query(
-            `SELECT email,password,buyer_id FROM auction_house.buyers WHERE email = $1`, [email]
+            `SELECT email,password,buyer_id FROM auction_house.buyers WHERE email = $1 and account_status = $2 `, [email,'active']
         )
     
         if (result.rows.length === 0) {
@@ -70,7 +70,7 @@ export const handler = async (event, context) => {
         console.log(buyer_id)
         //Retrieving active items from database which are ordered in ascending wrt expiration date
         var result1 = await pool.query(
-            "SELECT name, image_url, description, GREATEST(highest_bid, initial_price) as max_price FROM auction_house.items WHERE status = 'active' ORDER BY expiration_date ASC "
+            `SELECT name, image_url, description, GREATEST(highest_bid, initial_price) as max_price FROM auction_house.items WHERE status = $1 ORDER BY expiration_date ASC`,['active']
         )
         
         
