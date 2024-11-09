@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
+import './addItem.css';
 
 const instance = axios.create({
     baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',
@@ -94,17 +95,16 @@ const AddItem: React.FC = () => {
                         className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <label htmlFor="desc" className="text-gray-600 font-medium mb-1">Description</label>
+                    <label htmlFor="desc"><strong>Description</strong></label>
                     <textarea
                         id="desc"
                         value={desc}
                         onChange={(e) => setDesc(e.target.value)}
                         placeholder="Description"
                         required
-                        className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     ></textarea>
 
-                    <label htmlFor="initialPrice" className="text-gray-600 font-medium mb-1">Initial Price</label>
+                    <label htmlFor="initialPrice"><strong>Initial Price</strong></label>
                     <input
                         type="text"
                         id="initialPrice"
@@ -112,10 +112,9 @@ const AddItem: React.FC = () => {
                         onChange={(e) => setInitialPrice(e.target.value)}
                         placeholder="Initial Price"
                         required
-                        className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <label htmlFor="image" className="text-gray-600 font-medium mb-1">Upload Image</label>
+                    <label htmlFor="image"><strong>Upload Image</strong></label>
                     <input
                         type="file"
                         id="image"
@@ -125,7 +124,7 @@ const AddItem: React.FC = () => {
                         className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <label htmlFor="expiryDate" className="text-gray-600 font-medium mb-1">Expiry Date</label>
+                    <label htmlFor="expiryDate"><strong>Expiry Date</strong></label>
                     <input
                         type="datetime-local"
                         id="expiryDate"

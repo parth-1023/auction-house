@@ -95,6 +95,9 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
+import './signIn.css';
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
 
 const instance = axios.create({
     baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',
@@ -104,6 +107,7 @@ const SignUp: React.FC = () => {
     const [email, setEmail] = useState<string>('');
     const [password, setPassword] = useState<string>('');
     const [role, setRole] = useState<string>('');
+    const [error, setError] = useState('');
     const router = useRouter();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
@@ -120,11 +124,16 @@ const SignUp: React.FC = () => {
             router.push('/pages/sellerPage');
         } catch (error) {
             if (axios.isAxiosError(error) && error.response) {
-                alert(`Error signing In: ${error.response.data.msg}`);
+                setError(`Error signing In: ${error.response.data.msg}`);
             } else {
                 console.error('Error signing In:', error);
+                setError('An unknown error occurred.');
             }
         }
+    };
+
+    const handleClose = () => {
+        setError(''); // Clear the error message when the pop-up is closed
     };
 
     return (
@@ -190,6 +199,13 @@ const SignUp: React.FC = () => {
                     Sign In
                 </button>
             </form>
+
+            {/* Error pop-up */}
+            <Snackbar open={!!error} autoHideDuration={6000} onClose={handleClose}>
+                <MuiAlert onClose={handleClose} severity="error" sx={{ width: '100%' }}>
+                    {error}
+                </MuiAlert>
+            </Snackbar>
         </div>
     );
 };
