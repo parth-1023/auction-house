@@ -24,11 +24,14 @@ const SignUp: React.FC = () => {
             });
             const token = response.data.token.split(' ').pop();
             localStorage.setItem('token', token);
-            // alert('Sign In successful!');
             console.log('Sign In response:', response);
             router.push('/pages/sellerPage'); // Replace '/newPage' with the path you want to redirect to
         } catch (error) {
-            console.error('Error signing In:', error);
+            if (axios.isAxiosError(error) && error.response) {
+                alert(`Error signing In: ${error.response.data.msg}`);
+            } else {
+                console.error('Error signing In:', error);
+            }
         }
     };
 

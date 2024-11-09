@@ -29,7 +29,11 @@ const SignUp: React.FC = () => {
             console.log('Sign up response:', response);
 
         } catch (error) {
-            console.error('Error signing up:', error);
+            if (axios.isAxiosError(error) && error.response) {
+                alert(`Error in Sign Up: ${error.response.data.msg}`);
+            } else {
+                console.error('Error in Sign Up:', error);
+            }
         }
     };
 

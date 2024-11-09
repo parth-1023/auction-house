@@ -2,13 +2,12 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import './editItem.css';
-import { useRouter } from 'next/navigation';
 
 const instance = axios.create({
     baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',
 });
 
-const editItem: React.FC = () => {
+const EditItem: React.FC = () => {
     const [name, setName] = useState<string>('');
     const [desc, setDesc] = useState<string>('');
     const [initialPrice, setInitialPrice] = useState<string>('');
@@ -73,7 +72,7 @@ const editItem: React.FC = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNhcGFuZGVAd3BpLmVkdSIsImlhdCI6MTczMDc0NDQ3MH0.3h_JtQYKi3KeZGCQCcX4UG1r9U97BMMghSPJj5ENB1Y";
-        const response = await instance.put("seller/editItem", {
+        await instance.put("seller/editItem", {
             "item_id": localStorage.getItem('item_id'),
             "item_name": name,
             "description": desc,
@@ -169,4 +168,4 @@ const editItem: React.FC = () => {
     );
 };
 
-export default editItem;
+export default EditItem;

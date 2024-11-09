@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import ItemsList from './ItemsList';
 import apiService from '../../services/apiService';
-import CircularWithValueLabel from '../loader';
 
 const ActiveItems = () => {
   const [activeItems, setActiveItems] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {

@@ -9,7 +9,7 @@ const dbConfig = {
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     port: 5432,
-    ssl:true
+    ssl: true
 };
 const pool = new Pool(dbConfig);
 
@@ -24,8 +24,9 @@ export const handler = async (event, context) => {
             'SELECT email, password FROM auction_house.sellers WHERE email = $1 AND account_status = $2;',
             [email,'active']
         );
-        
+
         if (result.rows.length === 0) {
+
             return {
                 statusCode: 400,
                 headers: {
@@ -39,10 +40,10 @@ export const handler = async (event, context) => {
             };
         }
 
-        
+
         const user = result.rows[0];
         const passwordMatch = password === user.password;
-        
+
         if (!passwordMatch) {
             return {
                 statusCode: 400,
