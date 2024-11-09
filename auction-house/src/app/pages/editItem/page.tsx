@@ -1,13 +1,14 @@
 'use client';
 import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import axios from 'axios';
-import './editItem.css';
 
 const instance = axios.create({
     baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',
 });
 
 const EditItem: React.FC = () => {
+    const router = useRouter();
     const [name, setName] = useState<string>('');
     const [desc, setDesc] = useState<string>('');
     const [initialPrice, setInitialPrice] = useState<string>('');
@@ -19,9 +20,7 @@ const EditItem: React.FC = () => {
         const storedItemBody = localStorage.getItem('item_body');
         if (storedItemBody) {
             const parsedItemBody = JSON.parse(storedItemBody);
-            console.log("Parsed Item Body:", parsedItemBody);
             setItemBody(parsedItemBody);
-            // Set initial values for controlled components
             setName(parsedItemBody[0].name || '');
             setDesc(parsedItemBody[0].description || '');
             setInitialPrice(parsedItemBody[0].initial_price || '');
@@ -38,133 +37,144 @@ const EditItem: React.FC = () => {
                 const base64String = reader.result?.toString().split(',')[1];
                 if (base64String) {
                     try {
-                        const res = await instance.post("uploadItemImage", { imageBase64: base64String });
-                        console.log("Image uploaded successfully", res.data);
+                        const res = await instance.post('uploadItemImage', { imageBase64: base64String });
                         setImageUrl(res.data.imageUrl);
                     } catch (error) {
-                        console.error("Error uploading image", error);
+                        console.error('Error uploading image', error);
                     }
                 }
             };
             reader.readAsDataURL(file);
-        } else {
-            console.log("No file selected");
         }
     };
 
     const handleImageDelete = async () => {
-        const imageUrl = itemBody.image_url;
-        console.log("Deleting image with URL:", imageUrl);
-        console.log("Image Body:", itemBody);
-        // if (imageUrl) {
-        //     try {
-        //         await instance.delete("deleteItemImage", { data: { imageUrl } });
-        //         console.log("Image deleted successfully");
-        //         setImageUrl('');
-        //     } catch (error) {
-        //         console.error("Error deleting image", error);
-        //     }
-        // } else {
-        //     console.log("No image URL to delete");
-        // }
+        console.log('Deleting image with URL:', itemBody.image_url);
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNhcGFuZGVAd3BpLmVkdSIsImlhdCI6MTczMDc0NDQ3MH0.3h_JtQYKi3KeZGCQCcX4UG1r9U97BMMghSPJj5ENB1Y";
-        await instance.put("seller/editItem", {
-            "item_id": localStorage.getItem('item_id'),
-            "item_name": name,
-            "description": desc,
-            "initial_price": initialPrice,
-            "image_url": imageUrl,
-            "expiration_date": expiryDate,
-        }, {
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
+        const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNhcGFuZGVAd3BpLmVkdSIsImlhdCI6MTczMDc0NDQ3MH0.3h_JtQYKi3KeZGCQCcX4UG1r9U97BMMghSPJj5ENB1Y';
+        await instance.put(
+            'seller/editItem',
+            {
+                item_id: localStorage.getItem('item_id'),
+                item_name: name,
+                description: desc,
+                initial_price: initialPrice,
+                image_url: imageUrl,
+                expiration_date: expiryDate,
+            },
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`,
+                }
             }
-        });
-        alert("Item Edited successfully!");
-        setName('');
-        setDesc('');
-        setInitialPrice('');
-        setExpiryDate('');
-        setImageUrl('');
+        );
+        alert('Item Edited successfully!');
+        router.push('/pages/sellerPage');
     };
 
     const getMinExpiryDate = () => {
         const today = new Date();
-        today.setDate(today.getDate() + 1); // Add one day
-        const year = today.getFullYear();
-        const month = String(today.getMonth() + 1).padStart(2, '0');
-        const day = String(today.getDate()).padStart(2, '0');
-        const hours = String(today.getHours()).padStart(2, '0');
-        const minutes = String(today.getMinutes()).padStart(2, '0');
-        return `${year}-${month}-${day}T${hours}:${minutes}`;
+        today.setDate(today.getDate() + 1);
+        return today.toISOString().slice(0, 16);
     };
 
     return (
-        <div>
-            <button className="back-button" onClick={() => window.location.href = "/pages/sellerPage"}>
+        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
+            <button
+                className="absolute top-5 left-5 bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 shadow-md"
+                onClick={() => router.push('/pages/sellerPage')}
+            >
                 &larr; Back
             </button>
-            <div className="form-container">
-                <h1>Edit Item</h1>
-                <form onSubmit={handleSubmit}>
-                    <label htmlFor="name"><strong>Item Name</strong></label>
-                    <input
-                        type="text"
-                        id="name"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder='Enter item name'
-                        required
-                    />
+            <div className="bg-white w-11/12 md:w-1/2 lg:w-1/3 rounded-lg shadow-lg p-6">
+                <h1 className="text-2xl font-bold text-gray-700 text-center mb-6">Edit Item</h1>
+                <form onSubmit={handleSubmit} className="flex flex-col space-y-4">
+                    <div>
+                        <label htmlFor="name" className="block text-gray-600 font-medium mb-2">
+                            Item Name
+                        </label>
+                        <input
+                            type="text"
+                            id="name"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            placeholder="Enter item name"
+                            required
+                            className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
 
-                    <label htmlFor="desc"><strong>Description</strong></label>
-                    <textarea
-                        id="desc"
-                        value={desc}
-                        onChange={(e) => setDesc(e.target.value)}
-                        placeholder="Enter item description"
-                        required
-                    ></textarea>
+                    <div>
+                        <label htmlFor="desc" className="block text-gray-600 font-medium mb-2">
+                            Description
+                        </label>
+                        <textarea
+                            id="desc"
+                            value={desc}
+                            onChange={(e) => setDesc(e.target.value)}
+                            placeholder="Enter item description"
+                            required
+                            className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
+                        ></textarea>
+                    </div>
 
-                    <label htmlFor="initialPrice"><strong>Initial Price</strong></label>
-                    <input
-                        type="text"
-                        id="initialPrice"
-                        value={initialPrice}
-                        onChange={(e) => setInitialPrice(e.target.value)}
-                        placeholder="Initial Price"
-                        required
-                    />
+                    <div>
+                        <label htmlFor="initialPrice" className="block text-gray-600 font-medium mb-2">
+                            Initial Price
+                        </label>
+                        <input
+                            type="text"
+                            id="initialPrice"
+                            value={initialPrice}
+                            onChange={(e) => setInitialPrice(e.target.value)}
+                            placeholder="Initial Price"
+                            required
+                            className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
 
-                    <label htmlFor="image"><strong>Upload Image</strong></label>
-                    <input
-                        type="file"
-                        id="image"
-                        accept="image/*"
-                        onChange={handleImageUpload}
-                        required
-                    />
+                    <div>
+                        <label htmlFor="image" className="block text-gray-600 font-medium mb-2">
+                            Upload Image
+                        </label>
+                        <input
+                            type="file"
+                            id="image"
+                            accept="image/*"
+                            onChange={handleImageUpload}
+                            required
+                            className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
 
-                    <label htmlFor="expiryDate"><strong>Expiry Date</strong></label>
-                    <input
-                        type="datetime-local"
-                        id="expiryDate"
-                        value={expiryDate}
-                        onChange={(e) => setExpiryDate(e.target.value)}
-                        min={getMinExpiryDate()}
-                        required
-                    />
+                    <div>
+                        <label htmlFor="expiryDate" className="block text-gray-600 font-medium mb-2">
+                            Expiry Date
+                        </label>
+                        <input
+                            type="datetime-local"
+                            id="expiryDate"
+                            value={expiryDate}
+                            onChange={(e) => setExpiryDate(e.target.value)}
+                            min={getMinExpiryDate()}
+                            required
+                            className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
 
-                    <button type="submit">Edit Item</button>
+                    <button
+                        type="submit"
+                        className="w-full bg-blue-600 text-white py-3 rounded-md font-medium hover:bg-blue-700 shadow-md"
+                    >
+                        Edit Item
+                    </button>
                 </form>
             </div>
         </div>
-
     );
 };
 
