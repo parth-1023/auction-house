@@ -9,10 +9,10 @@ const InactiveItems = () => {
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Updated Inactive Items Data:", response.items.inactive_items); 
+      console.log("Updated Inactive Items Data:", response.items.inactive_items);
 
       const items = response.items.inactive_items.map(item => ({
-        id: item.id,               
+        id: item.id,
         name: item.name,
         image_url: item.image_url,
         description: item.description,
@@ -51,8 +51,8 @@ const InactiveItems = () => {
         break;
       case "edit":
         // alert("Edit functionality not yet implemented");
-        // endpoint = "/seller/editItem";
-        // successMessage = "Item removed successfully";
+        endpoint = "/seller/editItem";
+        successMessage = "Item Edited successfully";
         localStorage.setItem('item_body', JSON.stringify(inactiveItems.filter(item => item.id == itemId)));
         router.push('/pages/editItem');
         break;
@@ -61,18 +61,22 @@ const InactiveItems = () => {
     }
 
     try {
-      console.log("Sending payload:", { item_id: itemId }); 
-      
+      console.log("Sending payload:", { item_id: itemId });
+
       if (actionType === "remove") {
-        await apiService.delete(endpoint); 
+        await apiService.delete(endpoint);
+      }
+      else if (actionType === "edit") {
+        localStorage.setItem('item_id', itemId);
       } else {
         await apiService.post(endpoint, { item_id: itemId });
       }
       alert(successMessage);
-     
-    if (actionType === "remove") {
-      setInactiveItems(inactiveItems.filter(item => item.id !== itemId));
-    }
+
+      if (actionType === "remove") {
+        setInactiveItems(inactiveItems.filter(item => item.id !== itemId));
+      }
+
     } catch (error) {
       console.error(`Error performing ${actionType} action on item:`, error);
       alert(`Failed to ${actionType} item`);
