@@ -20,12 +20,13 @@ build:
     - npm install @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
     - echo "Building the project"
     - npm run build
+    - pwd
   artifacts:
     when: always
     paths:
       - build
-  # rules:
-  #   - if: '$CI_COMMIT_BRANCH == "main"'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "depolyement"'
 
 deploy:
   stage: deploy
@@ -36,10 +37,11 @@ deploy:
   image: 
     name: amazon/aws-cli
     entrypoint: [""]
-  # rules:
-  #   - if: '$CI_COMMIT_BRANCH == "main"'
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "depolyement"'
   script:
     - aws --version
+    - pwd
     - echo "Running deploy"
     - aws s3 rm s3://$S3_BUCKET/Abey_deploy/ --recursive
     - aws cp build/ s3://$S3_BUCKET/Abey_deploy/ --recursive
