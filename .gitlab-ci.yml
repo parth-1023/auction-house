@@ -24,8 +24,8 @@ build:
     when: always
     paths:
       - build
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+  # rules:
+  #   - if: '$CI_COMMIT_BRANCH == "main"'
 
 deploy:
   stage: deploy
@@ -36,8 +36,8 @@ deploy:
   image: 
     name: amazon/aws-cli
     entrypoint: [""]
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+  # rules:
+  #   - if: '$CI_COMMIT_BRANCH == "main"'
   script:
     - aws --version
     - echo "Running deploy"
