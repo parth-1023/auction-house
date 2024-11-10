@@ -45,6 +45,6 @@ deploy:
     - pwd
     - ls /builds/sapande/abey/auction-house/out
     - echo "Running deploy"
-    - aws s3 rm s3://$S3_BUCKET/Abey_deploy/ --recursive
-    - aws s3 cp /builds/sapande/abey/auction-house/out s3://$S3_BUCKET/Abey_deploy/ --recursive
+    - aws s3 rm s3://$S3_BUCKET/ --recursive
+    - aws s3 cp /builds/sapande/abey/auction-house/out s3://$S3_BUCKET/ --recursive
     - echo "Deployment successful"
