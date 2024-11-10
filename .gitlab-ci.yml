@@ -24,7 +24,7 @@ build:
   artifacts:
     when: always
     paths:
-      - builds
+      - .next
   rules:
     - if: '$CI_COMMIT_BRANCH == "depolyement"'
 
