@@ -1,4 +1,4 @@
-image: node:20
+image: node:latest
 stages:
   - build
   - deploy
@@ -21,9 +21,12 @@ build:
     - echo "Building the project"
     - npm run build
   artifacts:
-    when: on_success
+    when: always
     paths:
       - build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
 deploy:
   stage: deploy
   tags: 
@@ -39,5 +42,5 @@ deploy:
     - aws --version
     - echo "Running deploy"
     - aws s3 rm s3://$S3_BUCKET/Abey_deploy/ --recursive
-    - aws s3 cp . s3://$S3_BUCKET/Abey_deploy/ --recursive
+    - aws s3 sync build/ s3://$S3_BUCKET/Abey_deploy/ --recursive
     - echo "Deployment successful"
