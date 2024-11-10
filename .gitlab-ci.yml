@@ -27,7 +27,7 @@ build:
     paths:
       - /builds/sapande/abey/auction-house/out
   rules:
-    - if: '$CI_COMMIT_BRANCH == "depolyement"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 deploy:
   stage: deploy
@@ -39,7 +39,7 @@ deploy:
     name: amazon/aws-cli
     entrypoint: [""]
   rules:
-    - if: '$CI_COMMIT_BRANCH == "depolyement"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
   script:
     - aws --version
     - pwd
