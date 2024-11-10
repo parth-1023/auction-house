@@ -118,7 +118,6 @@ const EditItem: React.FC = () => {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Enter item name"
-                            required
                             className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
                         />
                     </div>
@@ -132,7 +131,6 @@ const EditItem: React.FC = () => {
                             value={desc}
                             onChange={(e) => setDesc(e.target.value)}
                             placeholder="Enter item description"
-                            required
                             className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
                         ></textarea>
                     </div>
@@ -147,7 +145,6 @@ const EditItem: React.FC = () => {
                             value={initialPrice}
                             onChange={(e) => setInitialPrice(e.target.value)}
                             placeholder="Initial Price"
-                            required
                             className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
                         />
                     </div>
@@ -161,7 +158,6 @@ const EditItem: React.FC = () => {
                             id="image"
                             accept="image/*"
                             onChange={handleImageUpload}
-                            required
                             className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
                         />
                     </div>
@@ -173,10 +169,9 @@ const EditItem: React.FC = () => {
                         <input
                             type="datetime-local"
                             id="expiryDate"
-                            value={expiryDate}
+                            value={expiryDate.slice(0, 16)}
                             onChange={(e) => setExpiryDate(e.target.value)}
                             min={getMinExpiryDate()}
-                            required
                             className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
                         />
                     </div>
