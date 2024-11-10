@@ -20,10 +20,12 @@ build:
     - npm install @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
     - echo "Building the project"
     - npm run build
+    - pwd
+    - ls /builds/sapande/abey/auction-house
   artifacts:
     when: always
     paths:
-      - build
+      - /builds/sapande/abey/auction-house/out
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
@@ -40,7 +42,9 @@ deploy:
     - if: '$CI_COMMIT_BRANCH == "main"'
   script:
     - aws --version
+    - pwd
+    - ls /builds/sapande/abey/auction-house/out
     - echo "Running deploy"
-    - aws s3 rm s3://$S3_BUCKET/Abey_deploy/ --recursive
-    - aws cp build/ s3://$S3_BUCKET/Abey_deploy/ --recursive
+    - aws s3 rm s3://$S3_BUCKET/ --recursive
+    - aws s3 cp /builds/sapande/abey/auction-house/out s3://$S3_BUCKET/ --recursive
     - echo "Deployment successful"
