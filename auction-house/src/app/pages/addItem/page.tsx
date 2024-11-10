@@ -94,7 +94,7 @@ const AddItem: React.FC = () => {
                         className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <label htmlFor="desc"><strong>Description</strong></label>
+                    <label htmlFor="desc">Description</label>
                     <textarea
                         id="desc"
                         value={desc}
@@ -103,7 +103,7 @@ const AddItem: React.FC = () => {
                         required
                     ></textarea>
 
-                    <label htmlFor="initialPrice"><strong>Initial Price</strong></label>
+                    <label htmlFor="initialPrice">Initial Price</label>
                     <input
                         type="text"
                         id="initialPrice"
@@ -113,7 +113,7 @@ const AddItem: React.FC = () => {
                         required
                     />
 
-                    <label htmlFor="image"><strong>Upload Image</strong></label>
+                    <label htmlFor="image">Upload Image</label>
                     <input
                         type="file"
                         id="image"
@@ -123,7 +123,7 @@ const AddItem: React.FC = () => {
                         className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <label htmlFor="expiryDate"><strong>Expiry Date</strong></label>
+                    <label htmlFor="expiryDate">Expiry Date</label>
                     <input
                         type="datetime-local"
                         id="expiryDate"

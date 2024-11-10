@@ -84,15 +84,6 @@ const SignUp: React.FC = () => {
                     className="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-green-500"
                 />
 
-                <label htmlFor="passwordConfirm" className="block text-sm font-bold text-gray-700 mb-2">
-                    Confirm your Password
-                </label>
-                <input
-                    type="password"
-                    placeholder="Confirm Password"
-                    required
-                    className="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-green-500"
-                />
 
                 <div className="flex justify-between mb-4">
                     <label className="flex items-center text-sm text-gray-700">
