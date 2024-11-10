@@ -39,7 +39,7 @@ const AddItem: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNhcGFuZGVAd3BpLmVkdSIsImlhdCI6MTczMDc0NDQ3MH0.3h_JtQYKi3KeZGCQCcX4UG1r9U97BMMghSPJj5ENB1Y";
+        const token = localStorage.getItem('token');
         await instance.post("seller/addItem", {
             "item_name": name,
             "description": desc,
