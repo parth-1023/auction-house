@@ -22,8 +22,7 @@ export const baseHandler = async (event) => {
 
     try {
         // const item_id = event.item_id;
-        const item_id = JSON.parse(event.body).item_id;
-
+        const item_id = JSON.parse(event.body).item_id
         if (!item_id) {
             return {
                 statusCode: 400,
@@ -67,9 +66,33 @@ export const baseHandler = async (event) => {
             'UPDATE auction_house.items SET status = $1 WHERE item_id = $2;',
             ['active', item_id]
         );
-
+        
+        const sellerResult = await pool.query(
+            "SELECT seller_id FROM auction_house.sellers WHERE email = $1",
+            [event.userEmail]
+        );
+         
+         if (sellerResult.rows.length === 0) {
+            return {
+                statusCode: 404,
+                headers: { 
+                "Access-Control-Allow-Headers": "Content-Type,Authorization", 
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET" 
+                },
+                body: JSON.stringify({
+                    msg: 'Seller not found'
+                }),
+            };
+        }
+        
+        const sellerId = parseInt(sellerResult.rows[0].seller_id, 10);
+        
+        
+        
         // Fetch updated items list
-        const items = await fetchAndCategorizeItems(pool);
+        const items = await fetchAndCategorizeItems(pool, sellerId);
+        console.log(items)
         response = {
             statusCode: 200,
             headers: {
@@ -79,11 +102,6 @@ export const baseHandler = async (event) => {
             },
             body: JSON.stringify({
                 success: true,
-                headers: {
-                    "Access-Control-Allow-Headers": "Content-Type",
-                    "Access-Control-Allow-Origin": "*",
-                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
-                },
                 items,
             }),
         };

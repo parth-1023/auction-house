@@ -66,7 +66,8 @@ export const baseHandler = async (event) => {
         );
 
         const activeBidsCount = parseInt(itemCheckResult.rows[0].count, 10);
-         
+        console.log("HIIIIIIIIIII")
+        console.log(activeBidsCount)
         // If active items exist, prevent deletion
         if (activeBidsCount > 0) {
             return {
@@ -82,34 +83,36 @@ export const baseHandler = async (event) => {
             };
         }
         
+        
         await pool.query(
             'UPDATE auction_house.items SET status = $1 WHERE item_id = $2;',
             ['inactive', item_id]
         );
         
-        // const result = await pool.query(
-        //     'SELECT item_id, name, image_url, description, status FROM auction_house.items;');
+        const sellerResult = await pool.query(
+            "SELECT seller_id FROM auction_house.sellers WHERE email = $1",
+            [event.userEmail]
+        );
+         
+         if (sellerResult.rows.length === 0) {
+            return {
+                statusCode: 404,
+                headers: { 
+                "Access-Control-Allow-Headers": "Content-Type,Authorization", 
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET" 
+                },
+                body: JSON.stringify({
+                    msg: 'Seller not found'
+                }),
+            };
+        }
         
-        // const items = {
-        //     active_items: [],
-        //     inactive_items: [],
-        // }
-        // result.rows.forEach((row) => {
-        //     const item = {
-        //         id: row.item_id,       
-        //         name: row.name,
-        //         image_url: row.image_url,
-        //         description: row.description
-        //     };
-        //     switch (row.status) {
-        //         case 'active':
-        //             items.active_items.push(item);
-        //             break;
-        //         case 'inactive':
-        //     }
-        // });
+        const sellerId = parseInt(sellerResult.rows[0].seller_id, 10);
+        console.log(sellerId)
         
-        const items = await fetchAndCategorizeItems(pool);
+        // Fetch updated items list
+        const items = await fetchAndCategorizeItems(pool, sellerId);
         
         response = {
             statusCode: 200,

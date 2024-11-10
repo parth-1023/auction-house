@@ -1,7 +1,9 @@
-const fetchAndCategorizeItems = async (pool) => {
+const fetchAndCategorizeItems = async (pool, sellerId) => {
     try {
+        
         const result = await pool.query(
-            'SELECT item_id, name, image_url, description, status FROM auction_house.items;'
+            "SELECT item_id, name, image_url, description, status FROM auction_house.items WHERE seller_id = $1;",
+            [sellerId]
         );
 
         const items = {

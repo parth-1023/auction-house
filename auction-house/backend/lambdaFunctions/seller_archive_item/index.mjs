@@ -6,6 +6,7 @@ import fetchAndCategorizeItems from './get_items.mjs';
 
 const { Pool } = pg;
 
+// Database configuration using environment variables
 const dbConfig = {
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
@@ -24,7 +25,7 @@ export const baseHandler = async (event) => {
     try {
         //const item_id = event.item_id;
         const item_id = JSON.parse(event.body).item_id;
-
+       
 
         if (!item_id) {
             return {
@@ -43,12 +44,11 @@ export const baseHandler = async (event) => {
 
         console.log(`Item ID received: ${item_id}`);
 
-        // Use parameterized query to prevent SQL injection
         const checkResult = await pool.query(
             'SELECT * FROM auction_house.items WHERE item_id = $1;',
             [item_id]
         );
-        console.log(checkResult)
+        console.log (checkResult)
 
         if (checkResult.rowCount === 0) {
             return {
@@ -64,6 +64,8 @@ export const baseHandler = async (event) => {
                 }),
             };
         }
+        
+        
 
         // Update item status
         await pool.query(
@@ -71,8 +73,32 @@ export const baseHandler = async (event) => {
             ['archive', item_id]
         );
 
+
+        const sellerResult = await pool.query(
+            "SELECT seller_id FROM auction_house.sellers WHERE email = $1",
+            [event.userEmail]
+        );
+         
+         if (sellerResult.rows.length === 0) {
+            return {
+                statusCode: 404,
+                headers: { 
+                "Access-Control-Allow-Headers": "Content-Type,Authorization", 
+                "Access-Control-Allow-Origin": "*",
+                "Access-Control-Allow-Methods": "OPTIONS,POST,GET" 
+                },
+                body: JSON.stringify({
+                    msg: 'Seller not found'
+                }),
+            };
+        }
+        
+        const sellerId = parseInt(sellerResult.rows[0].seller_id, 10);
+        
+        
         // Fetch updated items list
-        const items = await fetchAndCategorizeItems(pool);
+        const items = await fetchAndCategorizeItems(pool, sellerId);
+
         response = {
             statusCode: 200,
             headers: {
@@ -83,7 +109,7 @@ export const baseHandler = async (event) => {
             body: JSON.stringify({
                 success: true,
                 items,
-                message: 'Item archive successfully',
+                message: 'Item archived successfully',
             }),
         };
     } catch (error) {
