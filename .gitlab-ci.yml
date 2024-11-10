@@ -25,7 +25,7 @@ build:
   artifacts:
     when: always
     paths:
-      - /builds/sapande/abey/auction-house
+      - /builds/sapande/abey/auction-house/out
   rules:
     - if: '$CI_COMMIT_BRANCH == "depolyement"'
 
@@ -46,5 +46,5 @@ deploy:
     - ls /builds/sapande/abey/auction-house/out
     - echo "Running deploy"
     - aws s3 rm s3://$S3_BUCKET/Abey_deploy/ --recursive
-    - aws s3 cp /builds/sapande/abey/auction-house s3://$S3_BUCKET/Abey_deploy/ --recursive
+    - aws s3 cp /builds/sapande/abey/auction-house/out s3://$S3_BUCKET/Abey_deploy/ --recursive
     - echo "Deployment successful"
