@@ -7,13 +7,14 @@ const FrozenItems = () => {
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Frozen Items Data:", response.items.frozen_items); 
+      console.log("Frozen Items Data:", response.items.frozen_items);
 
       const items = response.items.frozen_items.map(item => ({
-        id: item.id,                
-        name: item.name,             
-        image_url: item.image_url,   
-        description: item.description 
+        id: item.id,
+        name: item.name,
+        image_url: item.image_url,
+        description: item.description,
+        highest_bid: item.highest_bid
       }));
       setFrozenItems(items);
     }).catch(error => {
@@ -29,7 +30,7 @@ const FrozenItems = () => {
     if (actionType === 'unfreeze') {
       try {
         console.log("Requesting unfreeze for item with id:", itemId);
-        
+
         await apiService.post('/seller/requestUnfreeze', { item_id: itemId });
         alert("Unfreeze request sent successfully");
       } catch (error) {

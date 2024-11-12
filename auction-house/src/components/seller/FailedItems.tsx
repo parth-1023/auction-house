@@ -13,7 +13,8 @@ const FailedItems = () => {
         id: item.id,
         name: item.name,
         image_url: item.image_url,
-        description: item.description
+        description: item.description,
+        highest_bid: item.highest_bid
       }));
       setFailedItems(items);
     }).catch(error => {

@@ -7,13 +7,14 @@ const CompleteItems = () => {
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Complete Items Data:", response.items.completed_items); 
-      
+      console.log("Complete Items Data:", response.items.completed_items);
+
       const items = response.items.completed_items.map(item => ({
-        id: item.id,               
-        name: item.name,            
-        image_url: item.image_url,  
-        description: item.description 
+        id: item.id,
+        name: item.name,
+        image_url: item.image_url,
+        description: item.description,
+        highest_bid: item.highest_bid
       }));
       setCompleteItems(items);
     }).catch(error => {
@@ -21,7 +22,7 @@ const CompleteItems = () => {
     });
   }, []);
 
-  
+
   const actions = [
     { type: 'fulfill', text: 'Fulfill' },
   ];
@@ -30,7 +31,7 @@ const CompleteItems = () => {
     if (actionType === 'fulfill') {
       try {
         console.log("Fulfilling order for item with id:", itemId);
-        
+
         await apiService.post('/seller/fulfillOrder', { item_id: itemId });
         alert("Order fulfilled successfully");
       } catch (error) {

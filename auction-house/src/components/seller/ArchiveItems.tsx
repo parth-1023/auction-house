@@ -7,12 +7,13 @@ const ArchiveItems = () => {
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Archived Items Data:", response.items.archive_items); 
+      console.log("Archived Items Data:", response.items.archive_items);
       const items = (response.items.archive_items || []).map(item => ({
-        id: item.id,               
-        name: item.name,           
-        image_url: item.image_url, 
-        description: item.description 
+        id: item.id,
+        name: item.name,
+        image_url: item.image_url,
+        description: item.description,
+        highest_bid: item.highest_bid
       }));
       setArchiveItems(items);
     }).catch(error => {
