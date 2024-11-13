@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import ItemsList from './ItemsList';
 import apiService from '../../services/apiService';
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
+
 
 const FrozenItems = () => {
   const [frozenItems, setFrozenItems] = useState([]);
+  const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
@@ -18,7 +23,7 @@ const FrozenItems = () => {
       }));
       setFrozenItems(items);
     }).catch(error => {
-      console.error("Error fetching frozen items:", error);
+      setError("Error fetching frozen items: ${error}");
     });
   }, []);
 
@@ -32,15 +37,33 @@ const FrozenItems = () => {
         console.log("Requesting unfreeze for item with id:", itemId);
 
         await apiService.post('/seller/requestUnfreeze', { item_id: itemId });
-        alert("Unfreeze request sent successfully");
+        setSuccessMessage("Unfreeze request sent successfully");
       } catch (error) {
         console.error("Error requesting unfreeze:", error);
-        alert("Failed to request unfreeze");
+        setError("Failed to request unfreeze");
       }
     }
   };
+  const handleCloseSnackbar = () => {
+    setError('');
+    setSuccessMessage('');
+  };
 
-  return <ItemsList title="Frozen Items" items={frozenItems} actions={actions} onAction={handleAction} />;
+  return (<div><ItemsList title="Frozen Items" items={frozenItems} actions={actions} onAction={handleAction} />
+    {/* Success Snackbar */}
+    <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+      <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
+        {successMessage}
+      </MuiAlert>
+    </Snackbar>
+
+    {/* Error Snackbar */}
+    <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+      <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
+        {error}
+      </MuiAlert>
+    </Snackbar>
+  </div>);
 };
 
 export default FrozenItems;

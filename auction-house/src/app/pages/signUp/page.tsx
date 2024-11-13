@@ -2,6 +2,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
 
 const instance = axios.create({
     baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',
@@ -12,6 +14,8 @@ const SignUp: React.FC = () => {
     const [email, setEmail] = useState<string>('');
     const [password, setPassword] = useState<string>('');
     const [role, setRole] = useState<string>('');
+    const [error, setError] = useState('');
+    const [successMessage, setSuccessMessage] = useState('');
     const router = useRouter();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
@@ -24,16 +28,20 @@ const SignUp: React.FC = () => {
                 password: password,
                 user_type: role,
             });
-            alert('Sign up successful!');
-            console.log('Sign up response:', response);
+            setSuccessMessage('Sign up successful!');
             router.push('/pages/signIn');
         } catch (error) {
             if (axios.isAxiosError(error) && error.response) {
-                alert(`Error in Sign Up: ${error.response.data.msg}`);
+                setError(`Error in Sign Up: ${error.response.data.msg}`);
             } else {
-                console.error('Error in Sign Up:', error);
+                setError('Error in Sign Up: ${error}');
             }
         }
+    };
+
+    const handleCloseSnackbar = () => {
+        setError('');
+        setSuccessMessage('');// Clear the error message when the pop-up is closed
     };
 
     return (
@@ -117,6 +125,19 @@ const SignUp: React.FC = () => {
                     Sign up
                 </button>
             </form>
+            {/* Success Snackbar */}
+            <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+                <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
+                    {successMessage}
+                </MuiAlert>
+            </Snackbar>
+
+            {/* Error Snackbar */}
+            <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+                <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
+                    {error}
+                </MuiAlert>
+            </Snackbar>
         </div>
     );
 };

@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import ItemsList from './ItemsList';
 import apiService from '../../services/apiService';
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
+
 
 const CompleteItems = () => {
   const [completeItems, setCompleteItems] = useState([]);
+  const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
@@ -40,8 +45,28 @@ const CompleteItems = () => {
       }
     }
   };
+  const handleCloseSnackbar = () => {
+    setError('');
+    setSuccessMessage('');
+  };
 
-  return <ItemsList title="Complete Items" items={completeItems} actions={actions} onAction={handleAction} />;
+
+  return (<div><ItemsList title="Complete Items" items={completeItems} actions={actions} onAction={handleAction} />
+    {/* Success Snackbar */}
+    <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+      <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
+        {successMessage}
+      </MuiAlert>
+    </Snackbar>
+
+    {/* Error Snackbar */}
+    <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+      <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
+        {error}
+      </MuiAlert>
+    </Snackbar>
+  </div>
+  );
 };
 
 export default CompleteItems;

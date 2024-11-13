@@ -94,14 +94,14 @@ const InactiveItems = () => {
       <ItemsList title="Inactive Items" items={inactiveItems} actions={actions} onAction={handleAction} />
 
       {/* Success Snackbar */}
-      <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar}>
+      <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
         <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
           {successMessage}
         </MuiAlert>
       </Snackbar>
 
       {/* Error Snackbar */}
-      <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar}>
+      <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
         <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
           {error}
         </MuiAlert>
