@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
 
 const instance = axios.create({
     baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',
@@ -14,6 +16,8 @@ const EditItem: React.FC = () => {
     const [initialPrice, setInitialPrice] = useState<string>('');
     const [expiryDate, setExpiryDate] = useState<string>('');
     const [imageUrl, setImageUrl] = useState<string>('');
+    const [error, setError] = useState('');
+    const [successMessage, setSuccessMessage] = useState('');
     interface ItemBody {
         id: string;
         name: string;
@@ -87,7 +91,7 @@ const EditItem: React.FC = () => {
                 }
             }
         );
-        alert('Item Edited successfully!');
+        setSuccessMessage('Item Edited successfully!');
         router.push('/pages/sellerPage');
     };
 
@@ -95,6 +99,10 @@ const EditItem: React.FC = () => {
         const today = new Date();
         today.setDate(today.getDate() + 1);
         return today.toISOString().slice(0, 16);
+    };
+    const handleCloseSnackbar = () => {
+        setError('');
+        setSuccessMessage('');
     };
 
     return (
@@ -180,10 +188,23 @@ const EditItem: React.FC = () => {
                         type="submit"
                         className="w-full bg-blue-600 text-white py-3 rounded-md font-medium hover:bg-blue-700 shadow-md"
                     >
-                        Edit Item
+                        Publish Item
                     </button>
                 </form>
             </div>
+            {/* Success Snackbar */}
+            <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+                <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
+                    {successMessage}
+                </MuiAlert>
+            </Snackbar>
+
+            {/* Error Snackbar */}
+            <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+                <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
+                    {error}
+                </MuiAlert>
+            </Snackbar>
         </div>
     );
 };
