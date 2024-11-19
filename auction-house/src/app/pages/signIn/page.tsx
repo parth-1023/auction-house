@@ -14,6 +14,7 @@ const SignUp: React.FC = () => {
     const [password, setPassword] = useState<string>('');
     const [role, setRole] = useState<string>('');
     const [error, setError] = useState('');
+    const [successMessage, setSuccessMessage] = useState('');
     const router = useRouter();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
@@ -37,13 +38,14 @@ const SignUp: React.FC = () => {
                 setError(`Error signing In: ${error.response.data.msg}`);
             } else {
                 console.error('Error signing In:', error);
-                setError('An unknown error occurred.');
+                setError('An unknown error occurred. Please try again later.');
             }
         }
     };
 
-    const handleClose = () => {
-        setError(''); // Clear the error message when the pop-up is closed
+    const handleCloseSnackbar = () => {
+        setError('');
+        setSuccessMessage('');// Clear the error message when the pop-up is closed
     };
 
     return (
@@ -110,9 +112,16 @@ const SignUp: React.FC = () => {
                 </button>
             </form>
 
-            {/* Error pop-up */}
-            <Snackbar open={!!error} autoHideDuration={6000} onClose={handleClose}>
-                <MuiAlert onClose={handleClose} severity="error" sx={{ width: '100%' }}>
+            {/* Success Snackbar */}
+            <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+                <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
+                    {successMessage}
+                </MuiAlert>
+            </Snackbar>
+
+            {/* Error Snackbar */}
+            <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+                <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
                     {error}
                 </MuiAlert>
             </Snackbar>
