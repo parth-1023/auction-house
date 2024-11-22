@@ -5,13 +5,14 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import PersonIcon from '@mui/icons-material/Person';
 import LogoutIcon from '@mui/icons-material/Logout';
 import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+import SettingsIcon from '@mui/icons-material/Settings';
 import apiService from '../../services/apiService';
 import { useRouter } from 'next/navigation';
 
 const HomePage = () => {
     const [items, setItems] = useState<any[]>([]);
-    const [filteredItems, setFilteredItems] = useState<any[]>([]);  // State for filtered items
-    const [searchTerm, setSearchTerm] = useState("");  // State for search term
+    const [filteredItems, setFilteredItems] = useState<any[]>([]);
+    const [searchTerm, setSearchTerm] = useState("");
     const [successMessage, setSuccessMessage] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(true);
@@ -19,13 +20,12 @@ const HomePage = () => {
     const [showSortOptions, setShowSortOptions] = useState(false);
     const router = useRouter();
 
-    // Fetch Items
     useEffect(() => {
         const fetchItems = async () => {
             try {
                 const data = await apiService.get('/buyer/activeItems');
                 setItems(data.active_items);
-                setFilteredItems(data.active_items); // Set initial items to filtered items
+                setFilteredItems(data.active_items);
             } catch (err) {
                 console.error(err);
                 setError('Failed to fetch items');
@@ -36,26 +36,23 @@ const HomePage = () => {
         fetchItems();
     }, []);
 
-    // Filter items based on search term
     useEffect(() => {
         if (searchTerm === "") {
-            setFilteredItems(items);  // If no search term, show all items
+            setFilteredItems(items);
         } else {
             const filtered = items.filter(item =>
                 item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                item.description?.toLowerCase().includes(searchTerm.toLowerCase())  // If description exists
+                item.description?.toLowerCase().includes(searchTerm.toLowerCase())
             );
             setFilteredItems(filtered);
         }
     }, [searchTerm, items]);
 
-    // Close Snackbar
     const handleCloseSnackbar = () => {
         setError('');
         setSuccessMessage('');
     };
 
-    // Calculate Time Left
     const calculateTimeLeft = (expirationDate: string): string => {
         const now = new Date().getTime();
         const expiry = new Date(expirationDate).getTime();
@@ -70,7 +67,6 @@ const HomePage = () => {
         return "Expired";
     };
 
-    // Sort Items
     const sortItems = (key: string) => {
         const sortedItems = [...filteredItems].sort((a, b) => {
             if (key === "price") return b.max_price - a.max_price;
@@ -79,23 +75,20 @@ const HomePage = () => {
             return 0;
         });
         setFilteredItems(sortedItems);
-        setShowSortOptions(false); // Close the dropdown
+        setShowSortOptions(false);
     };
 
     return (
-        <div>
-            {/* Header */}
-            <header className="relative flex justify-between items-center p-4 bg-sky-300 border-b border-gray-300">
-                <div className="text-2xl font-bold text-orange-500">Abey!</div>
-
-                {/* Search Bar with Icon */}
+        <div className="min-h-screen bg-gray-100">
+            <header className="relative flex justify-between items-center p-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-md">
+                <div className="text-2xl font-bold">Abey!</div>
                 <div className="relative flex items-center w-full max-w-[500px]">
                     <input
                         type="text"
                         placeholder="Search..."
-                        value={searchTerm}  // Bind the input to searchTerm
-                        onChange={(e) => setSearchTerm(e.target.value)}  // Update searchTerm on change
-                        className="flex-1 pl-10 pr-4 py-2 border border-gray-300 rounded-full transition-all duration-300 ease-in-out focus:w-[300px] focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 hover:border-blue-300"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="flex-1 pl-10 pr-4 py-2 border border-gray-300 rounded-full text-black placeholder-gray-500 transition-all duration-300 ease-in-out focus:w-[300px] focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 hover:border-blue-300"
                     />
                     <span className="absolute left-3 text-gray-400">
                         <svg
@@ -120,35 +113,32 @@ const HomePage = () => {
                         <NotificationsIcon className="text-yellow-500 w-8 h-8" />
                     </button>
                     <button onClick={() => setShowDropdown(!showDropdown)} className="text-2xl">
-                        <PersonIcon className="text-black-500 w-8 h-8" />
+                        <PersonIcon className="text-black w-8 h-8" />
                     </button>
                 </div>
-
-                {showDropdown && (
-                    <div className="absolute top-16 right-4 bg-white shadow-lg rounded z-50 flex flex-col">
-                        <button className="flex items-center px-4 py-2 hover:bg-gray-100 space-x-2">
-                            ⚙️<span>Settings</span>
-                        </button>
-                        <a href="/pages/buyer" className="flex items-center px-4 py-2 hover:bg-gray-100 space-x-2">
-                            <LogoutIcon className="text-red-500 w-4 h-4" />
-                            <span>Logout</span>
-                        </a>
-                    </div>
-                )}
+                {
+                    showDropdown && (
+                        <div className="absolute top-16 right-4 bg-white shadow-lg rounded z-50 flex flex-col">
+                            <button className="flex items-center px-4 py-2 hover:bg-gray-100 space-x-2">
+                                <SettingsIcon className="text-blue-500 w-6 h-6" />
+                                <span className="text-black">Settings</span>
+                            </button>
+                            <a href="/pages/buyer" className="flex items-center px-4 py-2 hover:bg-gray-100 space-x-2">
+                                <LogoutIcon className="text-red-500 w-6 h-6" />
+                                <span className="text-black">Logout</span>
+                            </a>
+                        </div>
+                    )
+                }
             </header>
-
-            {/* Hero Section */}
             <section className="relative w-full h-[50vh] flex justify-center items-center overflow-hidden">
-                <button className="w-full h-full border-none p-0">
-                    <img
-                        src="https://www.apple.com/euro/iphone-16-pro/a/screens_alt/images/overview/product-viewer/iphone-pro/all_colors__fdpduog7urm2_xlarge.jpg"
-                        alt="Hero"
-                        className="w-full h-full object-cover object-top"
-                    />
-                </button>
+                <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-50"></div>
+                <img
+                    src="https://www.apple.com/euro/iphone-16-pro/a/screens_alt/images/overview/product-viewer/iphone-pro/all_colors__fdpduog7urm2_xlarge.jpg"
+                    alt="Hero"
+                    className="w-full h-full object-cover object-top"
+                />
             </section>
-
-            {/* Sort Dropdown */}
             <div className="relative p-4 bg-gray-100">
                 <button
                     onClick={() => setShowSortOptions(!showSortOptions)}
@@ -179,39 +169,40 @@ const HomePage = () => {
                     </div>
                 )}
             </div>
-
-            {/* Items Grid */}
-            {isLoading ? (
-                <div className="fixed inset-0 flex items-center justify-center z-50">
-                    <AutorenewOutlinedIcon className="animate-spin h-[100px] w-[100px] text-blue-500" />
-                </div>
-            ) : filteredItems.length === 0 ? (
-                <p className="text-center text-gray-500">No items available matching the search.</p>
-            ) : (
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-6 p-6">
-                    {filteredItems.map((item, index) => (
-                        <div
-                            key={index}
-                            className="border border-gray-300 rounded p-4 bg-white text-center transition transform hover:scale-105 hover:shadow-lg"
-                            style={{ minHeight: '300px' }}
-                            onClick={() => router.push(`/pages/buyer/view-item/${item.id}`)}
-                        >
-                            <img
-                                src={item.image_url}
-                                alt={item.name}
-                                className="w-full h-48 object-cover mb-4"
-                            />
-                            <p className="font-medium">{item.name}</p>
-                            <p className="text-gray-500">Highest bid: {item.max_price}</p>
-                            <p className="text-gray-500">
-                                Time left: {calculateTimeLeft(item.expiration_date)}
-                            </p>
-                        </div>
-                    ))}
-                </div>
-            )}
-
-        </div>
+            {
+                isLoading ? (
+                    <div className="fixed inset-0 flex items-center justify-center z-50">
+                        <AutorenewOutlinedIcon className="animate-spin h-[100px] w-[100px] text-green-500" />
+                    </div>
+                ) : filteredItems.length === 0 ? (
+                    <p className="text-center text-gray-500">No items available matching the search.</p>
+                ) : (
+                    <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-6 p-6">
+                        {
+                            filteredItems.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className="border border-gray-300 rounded p-4 bg-white text-center transition transform hover:scale-105 hover:shadow-lg"
+                                    style={{ minHeight: '300px' }}
+                                    onClick={() => router.push(`/pages/buyer/view-item/${item.id}`)}
+                                >
+                                    <img
+                                        src={item.image_url}
+                                        alt={item.name}
+                                        className="w-full h-48 object-cover mb-4 rounded"
+                                    />
+                                    <p className="font-medium">{item.name}</p>
+                                    <p className="text-gray-500">Highest bid: {item.max_price}</p>
+                                    <p className="text-gray-500">
+                                        Time left: {calculateTimeLeft(item.expiration_date)}
+                                    </p>
+                                </div>
+                            ))
+                        }
+                    </div >
+                )
+            }
+        </div >
     );
 };
 
