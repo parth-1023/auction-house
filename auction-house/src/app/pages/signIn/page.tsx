@@ -29,7 +29,7 @@ const SignUp: React.FC = () => {
             localStorage.setItem('token', token);
             console.log('Sign In response:', response);
             if (role === 'buyer') {
-                router.push('/pages/buyerPage');
+                router.push('/pages/buyer');
             } else {
                 router.push('/pages/sellerPage');
             }
