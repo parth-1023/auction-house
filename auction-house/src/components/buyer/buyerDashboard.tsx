@@ -12,6 +12,7 @@ import { useRouter } from 'next/navigation';
 const HomePage = () => {
     const [items, setItems] = useState<any[]>([]);
     const [filteredItems, setFilteredItems] = useState<any[]>([]);
+    const [timeLeft, setTimeLeft] = useState<Record<string, string>>({});
     const [searchTerm, setSearchTerm] = useState("");
     const [successMessage, setSuccessMessage] = useState('');
     const [error, setError] = useState('');
@@ -48,11 +49,6 @@ const HomePage = () => {
         }
     }, [searchTerm, items]);
 
-    const handleCloseSnackbar = () => {
-        setError('');
-        setSuccessMessage('');
-    };
-
     const calculateTimeLeft = (expirationDate: string): string => {
         const now = new Date().getTime();
         const expiry = new Date(expirationDate).getTime();
@@ -62,10 +58,26 @@ const HomePage = () => {
             const days = Math.floor(difference / (1000 * 60 * 60 * 24));
             const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
             const minutes = Math.floor((difference / (1000 * 60)) % 60);
-            return `${days}d ${hours}h ${minutes}m`;
+            const seconds = Math.floor((difference / 1000) % 60);
+            return `${days}d ${hours}h ${minutes}m ${seconds}s`;
         }
         return "Expired";
     };
+
+    useEffect(() => {
+        const updateTimeLeft = () => {
+            const updatedTimeLeft: Record<string, string> = {};
+            filteredItems.forEach(item => {
+                updatedTimeLeft[item.id] = calculateTimeLeft(item.expiration_date);
+            });
+            setTimeLeft(updatedTimeLeft);
+        };
+
+        const interval = setInterval(updateTimeLeft, 1000);
+        updateTimeLeft(); // Initial calculation
+
+        return () => clearInterval(interval); // Cleanup interval
+    }, [filteredItems]);
 
     const sortItems = (key: string) => {
         const sortedItems = [...filteredItems].sort((a, b) => {
@@ -116,8 +128,8 @@ const HomePage = () => {
                         <PersonIcon className="text-black w-8 h-8" />
                     </button>
                 </div>
-                {
-                    showDropdown && (
+                {showDropdown && (
+                    <>
                         <div className="absolute top-16 right-4 bg-white shadow-lg rounded z-50 flex flex-col">
                             <button className="flex items-center px-4 py-2 hover:bg-gray-100 space-x-2">
                                 <SettingsIcon className="text-blue-500 w-6 h-6" />
@@ -128,8 +140,12 @@ const HomePage = () => {
                                 <span className="text-black">Logout</span>
                             </a>
                         </div>
-                    )
-                }
+                        <div
+                            className="fixed inset-0 z-40"
+                            onClick={() => setShowDropdown(false)}
+                        ></div>
+                    </>
+                )}
             </header>
             <section className="relative w-full h-[50vh] flex justify-center items-center overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-50"></div>
@@ -147,62 +163,65 @@ const HomePage = () => {
                     Sort by
                 </button>
                 {showSortOptions && (
-                    <div className="absolute top-full left-0 mt-2 bg-white shadow-lg rounded p-4 z-50">
-                        <button
-                            className="block w-full text-left px-4 py-2 hover:bg-gray-100"
-                            onClick={() => sortItems("published_date")}
-                        >
-                            Published Date
-                        </button>
-                        <button
-                            className="block w-full text-left px-4 py-2 hover:bg-gray-100"
-                            onClick={() => sortItems("expiration_date")}
-                        >
-                            Expiration Date
-                        </button>
-                        <button
-                            className="block w-full text-left px-4 py-2 hover:bg-gray-100"
-                            onClick={() => sortItems("price")}
-                        >
-                            Highest Bid
-                        </button>
-                    </div>
+                    <>
+                        <div className="absolute top-full left-0 mt-2 bg-white shadow-lg rounded p-4 z-50">
+                            <button
+                                className="block w-full text-left px-4 py-2 hover:bg-gray-100"
+                                onClick={() => sortItems("published_date")}
+                            >
+                                Published Date
+                            </button>
+                            <button
+                                className="block w-full text-left px-4 py-2 hover:bg-gray-100"
+                                onClick={() => sortItems("expiration_date")}
+                            >
+                                Expiration Date
+                            </button>
+                            <button
+                                className="block w-full text-left px-4 py-2 hover:bg-gray-100"
+                                onClick={() => sortItems("price")}
+                            >
+                                Highest Bid
+                            </button>
+                        </div>
+                        <div
+                            className="fixed inset-0 z-40"
+                            onClick={() => setShowSortOptions(false)}
+                        ></div>
+                    </>
                 )}
             </div>
-            {
-                isLoading ? (
-                    <div className="fixed inset-0 flex items-center justify-center z-50">
-                        <AutorenewOutlinedIcon className="animate-spin h-[100px] w-[100px] text-green-500" />
-                    </div>
-                ) : filteredItems.length === 0 ? (
-                    <p className="text-center text-gray-500">No items available matching the search.</p>
-                ) : (
-                    <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-6 p-6">
-                        {
-                            filteredItems.map((item, index) => (
-                                <div
-                                    key={index}
-                                    className="border border-gray-300 rounded p-4 bg-white text-center transition transform hover:scale-105 hover:shadow-lg"
-                                    style={{ minHeight: '300px' }}
-                                    onClick={() => router.push(`/pages/buyer/view-item/${item.id}`)}
-                                >
-                                    <img
-                                        src={item.image_url}
-                                        alt={item.name}
-                                        className="w-full h-48 object-cover mb-4 rounded"
-                                    />
-                                    <p className="font-medium">{item.name}</p>
-                                    <p className="text-gray-500">Highest bid: {item.max_price}</p>
-                                    <p className="text-gray-500">
-                                        Time left: {calculateTimeLeft(item.expiration_date)}
-                                    </p>
-                                </div>
-                            ))
-                        }
-                    </div >
-                )
-            }
-        </div >
+            {isLoading ? (
+                <div className="flex items-center justify-center h-[50vh]">
+                    <AutorenewOutlinedIcon className="animate-spin h-[100px] w-[100px] text-green-500" />
+                </div>
+            ) : filteredItems.length === 0 ? (
+                <p className="text-center text-gray-500">No items available matching the search.</p>
+            ) : (
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-6 p-6">
+                    {filteredItems.map((item, index) => (
+                        <div
+                            key={item.id || index}  // Fallback to index if item.id is not unique or undefined
+                            className="border border-gray-300 rounded p-4 bg-white text-center transition transform hover:scale-105 hover:shadow-lg"
+                            onClick={() => router.push(`/pages/buyer/view-item/${item.id}`)}
+                        >
+                            <img
+                                src={item.image_url}
+                                alt={item.name}
+                                className="w-full h-48 object-cover mb-4 rounded"
+                            />
+                            <p className="font-medium">{item.name}</p>
+                            <p className="text-gray-500">Highest bid: {item.max_price}</p>
+                            <p className="text-gray-500">
+                                Time left: {timeLeft[item.id] || "Calculating..."}
+                            </p>
+                        </div>
+                    ))}
+
+                </div>
+
+            )}
+        </div>
     );
 };
 
