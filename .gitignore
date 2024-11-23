@@ -16,3 +16,6 @@ auction-house/backend/lambdaFunctions/seller_closeaccount/node_modules
 auction-house/backend/lambdaFunctions/buyer_closeaccount/node_modules
 auction-house/backend/lambdaFunctions/buyer_signin/node_modules
 auction-house/backend/lambdaFunctions/seller_add_item/node_modules
+auction-house/backend/lambdaFunctions/buyer_add_funds/node_modules
+auction-house/backend/lambdaFunctions/buyer_place_bid/
+auction-house/backend/lambdaFunctions/buyer_profile_info/node_modules
