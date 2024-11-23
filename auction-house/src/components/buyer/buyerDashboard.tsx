@@ -19,6 +19,8 @@ const HomePage = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [showDropdown, setShowDropdown] = useState(false);
     const [showSortOptions, setShowSortOptions] = useState(false);
+    const [currentTab, setCurrentTab] = useState<'active' | 'sold'>('active');
+
     const router = useRouter();
 
     useEffect(() => {
@@ -118,7 +120,14 @@ const HomePage = () => {
                     </span>
                 </div>
 
+                <a
+                    href="/pages/buyer/recentlysold" // Adjust this to your routing path
+                    className="text-sm font-medium hover:text-black"
+                >
+                    View Recently Sold
+                </a>
                 <div className="flex space-x-4">
+
                     <button className="text-2xl">
                         <NotificationsIcon className="text-yellow-500 w-8 h-8" />
                     </button>
@@ -145,6 +154,7 @@ const HomePage = () => {
                     </>
                 )}
             </header>
+
             <section className="relative w-full h-[50vh] flex justify-center items-center overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-50"></div>
                 <img
@@ -153,41 +163,55 @@ const HomePage = () => {
                     className="w-full h-full object-cover object-top"
                 />
             </section>
-            <div className="relative p-4 bg-gray-100">
-                <button
-                    onClick={() => setShowSortOptions(!showSortOptions)}
-                    className="px-4 py-2 bg-blue-600 text-white rounded"
-                >
-                    Sort by
-                </button>
-                {showSortOptions && (
-                    <>
-                        <div className="absolute top-full left-0 mt-2 bg-white shadow-lg rounded p-4 z-50">
-                            <button
-                                className="block w-full text-left px-4 py-2 hover:bg-gray-100"
-                                onClick={() => sortItems("published_date")}
-                            >
-                                Published Date
-                            </button>
-                            <button
-                                className="block w-full text-left px-4 py-2 hover:bg-gray-100"
-                                onClick={() => sortItems("expiration_date")}
-                            >
-                                Expiration Date
-                            </button>
-                            <button
-                                className="block w-full text-left px-4 py-2 hover:bg-gray-100"
-                                onClick={() => sortItems("price")}
-                            >
-                                Highest Bid
-                            </button>
-                        </div>
-                        <div
-                            className="fixed inset-0 z-40"
-                            onClick={() => setShowSortOptions(false)}
-                        ></div>
-                    </>
-                )}
+            <div className="relative p-4 bg-gray-100 flex justify-between items-center">
+
+                <div className="flex items-center space-x-4">
+                    <button
+                        onClick={() => setShowSortOptions(!showSortOptions)}
+                        className="px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded"
+                    >
+                        Sort by
+                    </button>
+                    {showSortOptions && (
+                        <>
+                            <div className="absolute top-full left-0 mt-2 bg-white shadow-lg rounded p-4 z-50">
+                                <button
+                                    className="block w-full text-left px-4 py-2 hover:bg-gray-100"
+                                    onClick={() => sortItems("published_date")}
+                                >
+                                    Published Date
+                                </button>
+                                <button
+                                    className="block w-full text-left px-4 py-2 hover:bg-gray-100"
+                                    onClick={() => sortItems("expiration_date")}
+                                >
+                                    Expiration Date
+                                </button>
+                                <button
+                                    className="block w-full text-left px-4 py-2 hover:bg-gray-100"
+                                    onClick={() => sortItems("price")}
+                                >
+                                    Highest Bid
+                                </button>
+                            </div>
+                            <div
+                                className="fixed inset-0 z-40"
+                                onClick={() => setShowSortOptions(false)}
+                            ></div>
+                        </>
+                    )}
+                </div>
+                <div className="flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-purple-500 p-2 rounded shadow-md">
+                    <p className="text-gray-700 font-semibold">
+                        Recently Sold Items:
+                    </p>
+                    <p className="text-black-500">
+                        {filteredItems.length}
+                    </p>
+                    <p className="text-black-500">
+                        / {items.length}
+                    </p>
+                </div>
             </div>
             {isLoading ? (
                 <div className="flex items-center justify-center h-[50vh]">
@@ -211,11 +235,13 @@ const HomePage = () => {
                             <p className="font-medium">{item.name}</p>
                             <p className="text-gray-500">Highest bid: {item.max_price}</p>
                             <p className="text-gray-500">
+                                Published on: {new Date(item.published_date).toLocaleDateString()}
+                            </p>
+                            <p className="text-gray-500">
                                 Time left: {timeLeft[item.id] || "Calculating..."}
                             </p>
                         </div>
                     ))}
-
                 </div>
 
             )}

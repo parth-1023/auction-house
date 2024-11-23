@@ -26,6 +26,11 @@ export const baseHandler = async (event) => {
             `SELECT item_id, name, image_url, description, GREATEST(highest_bid, initial_price) as max_price, published_date, expiration_date FROM auction_house.items WHERE status = $1 
             AND expiration_date > NOW() ORDER BY expiration_date ASC`, ['active']
         )
+        var result1 = await pool.query(
+            `SELECT item_id, name, image_url, description, GREATEST(highest_bid, initial_price) as max_price, published_date, expiration_date FROM auction_house.items WHERE status = $1 
+             ORDER BY expiration_date ASC`, ['complete']
+        )
+
         return {
             statusCode: 200,
             headers: {
@@ -34,7 +39,8 @@ export const baseHandler = async (event) => {
                 "Access-Control-Allow-Methods": "*"
             },
             body: JSON.stringify({
-                active_items: result.rows
+                active_items: result.rows,
+                recently_sold_items: result1.rows
             }),
         };
 

@@ -13,10 +13,6 @@ const buyerAuthMiddleware = () => ({
         try {
             const decodedValue = jwt.verify(jwtToken, process.env.SECRET_KEY);
 
-            // sign in
-            // email, password
-            // jwt.sign({email: "sapande@wpi.edu"}, secret) => eryeygcjhxcjygebchbajdas
-
             if (decodedValue.email) {
                 console.log("Authenticated Successfully")
                 handler.event.userEmail = decodedValue.email
