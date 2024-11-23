@@ -72,10 +72,8 @@ const HomePage = () => {
             });
             setTimeLeft(updatedTimeLeft);
         };
-
         const interval = setInterval(updateTimeLeft, 1000);
         updateTimeLeft(); // Initial calculation
-
         return () => clearInterval(interval); // Cleanup interval
     }, [filteredItems]);
 
