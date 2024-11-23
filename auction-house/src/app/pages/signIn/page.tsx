@@ -28,8 +28,11 @@ const SignUp: React.FC = () => {
             const token = response.data.token.split(' ').pop();
             localStorage.setItem('token', token);
             console.log('Sign In response:', response);
-            setSuccessMessage('Sign In successful!');
-            router.push('/pages/sellerPage');
+            if (role === 'buyer') {
+                router.push('/pages/buyer');
+            } else {
+                router.push('/pages/sellerPage');
+            }
         } catch (error) {
             if (axios.isAxiosError(error) && error.response) {
                 setError(`Error signing In: ${error.response.data.msg}`);
