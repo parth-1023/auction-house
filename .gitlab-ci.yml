@@ -1,50 +1,50 @@
-image: node:latest
-stages:
-  - build
-  - deploy
+# image: node:latest
+# stages:
+#   - build
+#   - deploy
 
-build:
-  stage: build
+# build:
+#   stage: build
   
-  tags: 
-    - webdev
-  script:
-    - echo "Installing dependencies"
-    - cd auction-house
-    - npm install next@latest
-    - npm install react@latest
-    - npm install react-dom@latest
-    - npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom
-    - npm install @mui/icons-material @mui/material @emotion/styled @emotion/react
-    - npm install @mui/material @emotion/react @emotion/styled
-    - npm install @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
-    - echo "Building the project"
-    - npm run build
-    - pwd
-    - ls /builds/sapande/abey/auction-house
-  artifacts:
-    when: always
-    paths:
-      - /builds/sapande/abey/auction-house/out
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+#   tags: 
+#     - webdev
+#   script:
+#     - echo "Installing dependencies"
+#     - cd auction-house
+#     - npm install next@latest
+#     - npm install react@latest
+#     - npm install react-dom@latest
+#     - npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom
+#     - npm install @mui/icons-material @mui/material @emotion/styled @emotion/react
+#     - npm install @mui/material @emotion/react @emotion/styled
+#     - npm install @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
+#     - echo "Building the project"
+#     - npm run build
+#     - pwd
+#     - ls /builds/sapande/abey/auction-house
+#   artifacts:
+#     when: always
+#     paths:
+#       - /builds/sapande/abey/auction-house/out
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
 
-deploy:
-  stage: deploy
-  tags: 
-    - webdev
-  needs:
-    - build
-  image: 
-    name: amazon/aws-cli
-    entrypoint: [""]
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
-  script:
-    - aws --version
-    - pwd
-    - ls /builds/sapande/abey/auction-house/out
-    - echo "Running deploy"
-    - aws s3 rm s3://$S3_BUCKET/ --recursive
-    - aws s3 cp /builds/sapande/abey/auction-house/out s3://$S3_BUCKET/ --recursive
-    - echo "Deployment successful"
+# deploy:
+#   stage: deploy
+#   tags: 
+#     - webdev
+#   needs:
+#     - build
+#   image: 
+#     name: amazon/aws-cli
+#     entrypoint: [""]
+#   rules:
+#     - if: '$CI_COMMIT_BRANCH == "main"'
+#   script:
+#     - aws --version
+#     - pwd
+#     - ls /builds/sapande/abey/auction-house/out
+#     - echo "Running deploy"
+#     - aws s3 rm s3://$S3_BUCKET/ --recursive
+#     - aws s3 cp /builds/sapande/abey/auction-house/out s3://$S3_BUCKET/ --recursive
+#     - echo "Deployment successful"

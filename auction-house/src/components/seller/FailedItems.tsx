@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import ItemsList from './ItemsList';
 import apiService from '../../services/apiService';
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
+
 
 const FailedItems = () => {
   const [failedItems, setFailedItems] = useState([]);
+  const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
@@ -13,7 +18,8 @@ const FailedItems = () => {
         id: item.id,
         name: item.name,
         image_url: item.image_url,
-        description: item.description
+        description: item.description,
+        highest_bid: item.highest_bid
       }));
       setFailedItems(items);
     }).catch(error => {
@@ -46,7 +52,7 @@ const FailedItems = () => {
         successMessage = "Item removed successfully";
         break;
       case "edit":
-        alert("Edit functionality not yet implemented");
+        setError("Edit functionality not yet implemented");
         return;
       default:
         return;
@@ -61,17 +67,39 @@ const FailedItems = () => {
         await apiService.post(endpoint, { item_id: itemId });
       }
 
-      alert(successMessage);
+      setSuccessMessage(successMessage);
       if (actionType === "remove") {
         setFailedItems(failedItems.filter(item => item.id !== itemId));
       }
     } catch (error) {
       console.error(`Error performing ${actionType} action on item:`, error);
-      alert(`Failed to ${actionType} item`);
+      setError(`Failed to ${actionType} item`);
     }
   };
 
-  return <ItemsList title="Failed Items" items={failedItems} actions={actions} onAction={handleAction} />;
+  const handleCloseSnackbar = () => {
+    setError('');
+    setSuccessMessage('');
+  };
+
+
+  return (<div><ItemsList title="Failed Items" items={failedItems} actions={actions} onAction={handleAction} />
+    {/* Success Snackbar */}
+    <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+      <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
+        {successMessage}
+      </MuiAlert>
+    </Snackbar>
+
+    {/* Error Snackbar */}
+    <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+      <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
+        {error}
+      </MuiAlert>
+    </Snackbar>
+  </div>
+
+  );
 };
 
 export default FailedItems;

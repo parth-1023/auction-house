@@ -10,10 +10,14 @@ import CompletedItems from "./CompletedItems";
 import PersonIcon from "@mui/icons-material/Person";
 import apiService from "../../services/apiService";
 import { useRouter } from "next/navigation";
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
 
 const SellerDashboard = () => {
   const [currentTab, setCurrentTab] = useState("Active Items");
   const router = useRouter();
+  const [successMessage, setSuccessMessage] = useState('');
+  const [error, setError] = useState('');
 
   const renderTabContent = () => {
     switch (currentTab) {
@@ -47,11 +51,15 @@ const SellerDashboard = () => {
       }
     } catch (error) { // Specify the error type
       if (error.response) {
-        alert(`${error.response.data.msg}`);
+        setError(`${error.response.data.msg}`);
       } else {
-        console.error("Error closing account:", error);
+        setError("Error closing account: ${error}");
       }
     }
+  };
+  const handleCloseSnackbar = () => {
+    setError('');
+    setSuccessMessage('');
   };
 
   return (
@@ -100,6 +108,19 @@ const SellerDashboard = () => {
         />
       </div>
       {renderTabContent()}
+      {/* Success Snackbar */}
+      <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+        <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
+          {successMessage}
+        </MuiAlert>
+      </Snackbar>
+
+      {/* Error Snackbar */}
+      <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+        <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
+          {error}
+        </MuiAlert>
+      </Snackbar>
     </div>
   );
 };

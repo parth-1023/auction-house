@@ -23,9 +23,6 @@ export const deleteRequest = (endpoint: string) => {
     return fetch(baseURL + endpoint, { method: "DELETE", headers }).then((res) => res.json());
 };
 
-console.log("ggs");
-console.log(deleteRequest);
-
 export default {
     get,
     post,

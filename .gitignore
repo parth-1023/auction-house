@@ -2,3 +2,6 @@
 /.idea
 
 auction-house/backend/lambdaFunctions/*/node_modules
+
+*.zip
+*.json
