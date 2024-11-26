@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import axios from 'axios';
 
 import { ProfileModel } from './model';
-import BuyerDashboard from '../../../components/buyer/BuyerDashboard';
+import BuyerDashboard from '../../../components/buyer/buyerProfile';
 import ForbiddenErrorPage from '../../../components/buyer/ForbiddenErrorPage';
 import AddFunds from '../../../components/buyer/AddFunds';
 
