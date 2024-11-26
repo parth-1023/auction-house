@@ -140,7 +140,7 @@ const HomePage = () => {
                 setSearchTerm={setSearchTerm}
                 links={[{ href: '/pages/buyer/recentlysold', label: 'View Recently Sold' }]}
                 onNotificationClick={() => console.log('Notification Clicked')}
-                onSettingsClick={() => console.log('Settings Clicked')}
+                onSettingsClick={() => window.location.href = '/pages/buyerProfile'}
             />
 
             {/* Hero Section */}
