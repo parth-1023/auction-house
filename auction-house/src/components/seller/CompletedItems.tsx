@@ -12,6 +12,8 @@ const CompleteItems = () => {
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
+      console.log("Full API Response:", response); 
+      console.log("All Items from API:", response.data?.items); 
       console.log("Complete Items Data:", response.items.completed_items);
 
       const items = response.items.completed_items.map(item => ({
@@ -37,8 +39,8 @@ const CompleteItems = () => {
       try {
         console.log("Fulfilling order for item with id:", itemId);
 
-        await apiService.post('/seller/fulfillOrder', { item_id: itemId });
-        alert("Order fulfilled successfully");
+        await apiService.post('/seller/fulfill_item', { item_id: itemId });
+        alert("Order fulfilled successfully, Item moved to Archived items");
       } catch (error) {
         console.error("Error fulfilling order:", error);
         alert("Failed to fulfill order");
