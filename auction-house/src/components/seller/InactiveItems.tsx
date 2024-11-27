@@ -46,19 +46,19 @@ const InactiveItems = () => {
 
     switch (actionType) {
       case "publish":
-        endpoint = "/seller/publishItem";
+        endpoint = "seller/publishItem";
         successMsg = "Item published successfully";
         break;
       case "archive":
-        endpoint = "/seller/archiveItem";
+        endpoint = "seller/archiveItem";
         successMsg = "Item archived successfully";
         break;
       case "remove":
-        endpoint = `/seller/itemRemove/${itemId}`;
+        endpoint = `seller/itemRemove?item_id=${itemId}`;
         successMsg = "Item removed successfully";
         break;
       case "edit":
-        endpoint = "/seller/editItem";
+        endpoint = "seller/editItem";
         successMsg = "Item edited successfully";
         localStorage.setItem('item_body', JSON.stringify(inactiveItems.find(item => item.id === itemId)));
         router.push('/pages/editItem');
