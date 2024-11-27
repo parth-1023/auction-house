@@ -121,7 +121,7 @@ const HomePage = () => {
 
     // Handle item click
     const handleItemClick = (itemId: string) => {
-        router.push(`/pages/buyerviewitem?item_id=${itemId}`);
+        router.push(`/pages/customerviewitem?item_id=${itemId}`);
     };
 
     if (!isLoggedIn) return null; // Don't render anything until login status is checked
