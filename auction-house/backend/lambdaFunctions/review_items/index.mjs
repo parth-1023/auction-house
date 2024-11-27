@@ -45,7 +45,7 @@ export const baseHandler = async (event) => {
                 case 'inactive':
                     items.inactive_items.push(item);
                     break;
-                case 'completed':
+                case 'complete':
                     items.completed_items.push(item);
                     break;
                 case 'failed':
