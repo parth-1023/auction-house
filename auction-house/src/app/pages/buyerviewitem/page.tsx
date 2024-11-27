@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import axios from 'axios';
 import { useSearchParams } from 'next/navigation';
 import { ItemModel } from './itemModel';
@@ -28,7 +28,7 @@ const fetchItemData = async (itemId: string | null) => {
     }
 }
 
-export function ViewItem() {
+function ViewItemFun() {
     const [itemModel, setItemModel] = useState<ItemModel | null>(null);
     const [loading, setLoading] = useState(true);
     const [bidAmount, setBidAmount] = useState<number>(0);
@@ -340,4 +340,12 @@ export function ViewItem() {
     );
 };
 
-export default ViewItem;
+function ViewItem() {
+    return (
+        <Suspense>
+            <ViewItemFun></ViewItemFun>
+        </Suspense>
+    )
+}
+
+export default ViewItem
