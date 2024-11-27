@@ -3,6 +3,8 @@
 ## Overview
 This document provides an overview of the use cases that have been implemented in the project and how to evaluate them.
 
+# First Iteration: Use Cases Implemented
+
 ## Implemented Use Cases
 
 1. **Buyer Sign Up**
@@ -59,6 +61,63 @@ This document provides an overview of the use cases that have been implemented i
     - Description: Allows sellers to close their account.
     - How to test: On the seller page, there is a button at the top right to close the seller account. The seller can only close the account if there are no active items in their account.
     - URL: 
+
+
+# Second Iteration: Use Cases Implemented
+
+1. **Login Account** - *buyer*
+    - Description: Allows buyer user to sign In using the credentials.
+    - How to test:  
+        1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
+        2. After signing in, you will be directed to the active items page.
+    - URL: 
+
+2. **Search recently sold** - *buyer* 
+    - Description: Allows buyer user to search recently sold items.
+    - How to test:  
+        1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
+        2. After signing in, you will be directed to the active items page.
+        3. On the header, click the **View Recently Sold Items** button or link.
+        4. On the recently sold items page, use the **Search Items** bar to search for specific items.
+    - URL: 
+
+3. **Sort recently sold** - *buyer*
+    - Description: Allows buyer user to sort recently sold items.
+    - How to test:  
+        1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
+        2. After signing in, you will be directed to the active items page.
+        3. On the header, click the **View Recently Sold Items** button or link.
+        4. On the recently sold items page, use the **Sort By** button to sort by published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
+    - URL: 
+
+4. **Search Active Items** - *buyer* 
+    - Description: Allows buyer user to search Active items.
+    - How to test:  
+        1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
+        2. After signing in, you will be directed to the **active items** page.
+        4. On the Active items page, use the **Search Items** bar to search for specific items.
+    - URL: 
+
+5. **Sort Active Items** - *buyer*
+    - Description: Allows buyer user to sort recently sold items.
+    - How to test:  
+        1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
+        2. After signing in, you will be directed to the **active items** page.
+        4. On the Active items page, use the **Sort By** button to sort by published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
+    - URL: 
+
+6. **Search Active Items** - *customer* 
+    - Description: Allows customer user to search Active items.
+    - How to test:  
+        1. On the Active items page, use the **Search Items** bar to search for specific items.
+    - URL: 
+
+7. **Sort Active Items** - *customer*
+    - Description: Allows customer user to sort recently sold items.
+    - How to test:  
+        1. On the Active Items customer homepage/dashboard, use the **Sort By** button to sort by Item Name, published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
+    - URL: 
+
 
 ## Summary
 We have successfully implemented a total of 11 use cases as outlined above.
