@@ -27,5 +27,5 @@ export function handleAddFunds(amount: number, profileModel: ProfileModel) {
 }
 
 export function handleViewItem(itemId: number) {
-    window.location.href = `/pages/buyerviewitem?itemId=${itemId}`;
+    window.location.href = `/pages/buyerviewitem?item_id=${itemId}`;
 }
