@@ -30,7 +30,7 @@ const fetchProfileData = async () => {
     }
 };
 
-export function ProfilePage() {
+function ProfilePage() {
     const [profileModel, setProfileModel] = useState<ProfileModel | null>(null);
     const [loading, setLoading] = useState(true);
     const [showAddFunds, setShowAddFunds] = useState(false); // State for AddFunds visibility

@@ -3,10 +3,10 @@ export class ProfileModel {
     email: string;
     name: string;
     itemId: number;
-    activeBids: { [key: string]: any }[] = [];
-    pastPurchases: { [key: string]: any }[] = [];
+    activeBids: { item_id: number, name: string, description: string, your_bid: number, current_bid: number, image_url: string }[] = [];
+    pastPurchases: { item_id: number, name: string, your_bid: number, image_url: string }[] = [];
 
-    initialize(activeBidsWithItems: { [key: string]: any }[], pastPurchases: { [key: string]: any }[]) {
+    initialize(activeBidsWithItems: { item_id: number, name: string, description: string, max_bid: number, highest_bid: number, image_url: string }[], pastPurchases: { item_id: number, name: string, highest_bid: number, image_url: string }[]) {
         for (const bid of activeBidsWithItems) {
             const newBid = {
                 item_id: bid.item_id,
@@ -30,7 +30,7 @@ export class ProfileModel {
         }
     }
 
-    constructor(info: any) {
+    constructor(info: { buyer_info: { funds: number, email: string, name: string }, active_bids_with_items: { item_id: number, name: string, description: string, max_bid: number, highest_bid: number, image_url: string }[], past_purchases: { item_id: number, name: string, highest_bid: number, image_url: string }[] }) {
         this.funds = info.buyer_info.funds;
         this.email = info.buyer_info.email;
         this.name = info.buyer_info.name;
