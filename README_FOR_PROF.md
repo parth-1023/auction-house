@@ -70,7 +70,6 @@ This document provides an overview of the use cases that have been implemented i
     - How to test:  
         1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
         2. After signing in, you will be directed to the active items page.
-    - URL: 
 
 2. **Search recently sold** - *buyer* 
     - Description: Allows buyer user to search recently sold items.
@@ -79,7 +78,6 @@ This document provides an overview of the use cases that have been implemented i
         2. After signing in, you will be directed to the active items page.
         3. On the header, click the **View Recently Sold Items** button or link.
         4. On the recently sold items page, use the **Search Items** bar to search for specific items.
-    - URL: 
 
 3. **Sort recently sold** - *buyer*
     - Description: Allows buyer user to sort recently sold items.
@@ -88,7 +86,7 @@ This document provides an overview of the use cases that have been implemented i
         2. After signing in, you will be directed to the active items page.
         3. On the header, click the **View Recently Sold Items** button or link.
         4. On the recently sold items page, use the **Sort By** button to sort by published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
-    - URL: 
+    - What if there's no Item on the page: you might have to login to AWS rds using pgadmin/dbeaver and change the item table expiration date of **max 24 hours** which item is in *complete* state, since this use case only shows past 24 hours sold items.
 
 4. **Search Active Items** - *buyer* 
     - Description: Allows buyer user to search Active items.
@@ -96,7 +94,6 @@ This document provides an overview of the use cases that have been implemented i
         1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
         2. After signing in, you will be directed to the **active items** page.
         4. On the Active items page, use the **Search Items** bar to search for specific items.
-    - URL: 
 
 5. **Sort Active Items** - *buyer*
     - Description: Allows buyer user to sort recently sold items.
@@ -104,20 +101,27 @@ This document provides an overview of the use cases that have been implemented i
         1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
         2. After signing in, you will be directed to the **active items** page.
         4. On the Active items page, use the **Sort By** button to sort by published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
-    - URL: 
 
 6. **Search Active Items** - *customer* 
     - Description: Allows customer user to search Active items.
     - How to test:  
         1. On the Active items page, use the **Search Items** bar to search for specific items.
-    - URL: 
 
 7. **Sort Active Items** - *customer*
     - Description: Allows customer user to sort recently sold items.
     - How to test:  
         1. On the Active Items customer homepage/dashboard, use the **Sort By** button to sort by Item Name, published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
-    - URL: 
 
+8. **Seller Fulfill Item** - *seller*
+    - Description : Allows seller to fulfill and item once it is in completed state 
+    - How to test : For complete items, click the fulfill option. The item will move from complete tab to archive tab.
+
+9. **Buyer Place Bid** - *buyer*
+    - Description : Allows buyer to place bid
+    - How to test : 
+        1. When you are on view item card, a place bid button is visible. The user can enter the amount the the bid he wishes to bid and click the place bid button. 
+        2. We can see that bid is placed successfully and the buyer is added in the table showing all the buyer's bids list. 
+        3. Also the amount is deducted from the buyer funds which is visible on the top right corner.
 
 ## Summary
 We have successfully implemented a total of 11 use cases as outlined above.
