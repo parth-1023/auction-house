@@ -143,6 +143,20 @@ This document provides an overview of the use cases that have been implemented i
         2. You'll see a "Past Purchases" tab which will have all the required information of the items which the buyer has been a winner on. 
         3. The item card will have a GREEN border.
 
+13. **View Item** - *buyer*
+    - Description: Allows a buyer to review the item that he selected from active items page
+        1. When you are on the page: /pages/buyer -> which can be visited by signing in s a buyer
+        2. You'll see a list of active items, when you click on a item we are directed to this page
+        3. Here you are presented with expanded view of that item.
+        4. A buyer can also place a bid through the interface presented on this page.
+
+13. **View Item** - *customer*
+    - Description: Allows a customer to review the item that he selected from active items page
+        1. When you are on the homepage -> which can be visited by anyone
+        2. You'll see a list of active items, when you click on a item we are directed to this page
+        3. Here you are presented with expanded view of that item.
+        4. Here the customer can only see limited things if he wants to place a bid or see the bid history he has to sign up as a buyer.
+
 EXTRA. **Search Active Items** - *buyer - EXTRA FEATURE* 
     - Description: Allows buyer user to search Active items.
     - How to test:  
