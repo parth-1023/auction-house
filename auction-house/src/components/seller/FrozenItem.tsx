@@ -22,8 +22,8 @@ const FrozenItems = () => {
         highest_bid: item.highest_bid
       }));
       setFrozenItems(items);
-    }).catch(error => {
-      setError("Error fetching frozen items: ${error}");
+    }).catch((error) => {
+      setError(`Error fetching frozen items: ${error}`);
     });
   }, []);
 

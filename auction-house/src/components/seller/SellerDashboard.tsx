@@ -51,9 +51,9 @@ const SellerDashboard = () => {
       }
     } catch (error) { // Specify the error type
       if (error.response) {
-        alert(`${error.response.data.msg}`);
+        setError(`${error.response.data.msg}`);
       } else {
-        console.error("Error closing account:", error);
+        setError("Error closing account: ${error}");
       }
     }
   };
