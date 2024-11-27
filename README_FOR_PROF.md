@@ -150,7 +150,7 @@ This document provides an overview of the use cases that have been implemented i
         3. Here you are presented with expanded view of that item.
         4. A buyer can also place a bid through the interface presented on this page.
 
-13. **View Item** - *customer*
+14. **View Item** - *customer*
     - Description: Allows a customer to review the item that he selected from active items page
         1. When you are on the homepage -> which can be visited by anyone
         2. You'll see a list of active items, when you click on a item we are directed to this page
