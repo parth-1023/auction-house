@@ -9,20 +9,42 @@ export class ItemModel {
     publishedDate: string;
     imageUrl: string;
     seller: string;
-    bids: any[]; // Updated type for bids
+    bids: { buyer_id: number; date: string; amount: number }[]; // Inline type for bids
     availableFunds: number;
 
-    constructor(info: any) {
-            this.itemName = info.item_data.name;
-            this.description = info.item_data.description;
-            this.initialPrice = info.item_data.initial_price;
+    constructor(info: { 
+        success: boolean; 
+        available_funds: number; 
+        highest_bid: number; 
+        item_data: { 
+            id: number; 
+            name: string; 
+            image_url: string; 
+            description: string; 
+            initial_price: number; 
+            highest_bid: number; 
+            expiration_date: string; 
+            published_date: string; 
+            seller_id: number; 
+        }; 
+        bids_data: { buyer_id: number; date: string; amount: number }[]; 
+        seller_name: string; 
+    })
+    
+    
+    {
+            const item_data = info.item_data;
+            const bids_data = info.bids_data;
+        
+            this.itemName = item_data.name;
+            this.description = item_data.description;
+            this.initialPrice = item_data.initial_price;
             this.highestBid = info.highest_bid;
-            this.expirationDate = info.item_data.expiration_date;
-            this.publishedDate = info.item_data.published_date;
-            this.imageUrl = info.item_data.image_url;
-            // Todo: Seller is not sent in the response
+            this.expirationDate = item_data.expiration_date;
+            this.publishedDate = item_data.published_date;
+            this.imageUrl = item_data.image_url;
             this.seller = info.seller_name;
-            this.bids = info.bids_data;
+            this.bids = bids_data;
             this.availableFunds = info.available_funds;
         }
 }
