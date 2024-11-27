@@ -26,7 +26,7 @@ const HeroSection = ({ products }: { products: { image: string; name: string }[]
             {/* Image Info */}
             <div className="absolute bottom-8 left-8 text-white z-10">
                 <h2 className="text-3xl font-bold">{products[currentIndex]?.name}</h2>
-                <p className="mt-2 text-lg opacity-75">Check out the latest deals!</p>
+                <p className="mt-2 text-lg opacity-75">Check out Black Friday deals!</p>
             </div>
 
             {/* Navigation Dots */}

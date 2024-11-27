@@ -2,8 +2,6 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
-import Snackbar from '@mui/material/Snackbar';
-import MuiAlert from '@mui/material/Alert';
 
 const instance = axios.create({
     baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',

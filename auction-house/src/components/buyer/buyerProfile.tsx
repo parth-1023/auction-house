@@ -1,13 +1,31 @@
 'use client';
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import ItemTabs from "./ItemTabs";
 import ActiveBids from "./ActiveBids";
 import PastPurchases from "./PastPurchases";
 
+interface ActiveBidItem {
+    item_id: number;
+    name: string;
+    description: string;
+    your_bid: number;
+    current_bid: number;
+    image_url: string;
+}
 
-const BuyerDashboard = ({ activeBids, pastPurchases }) => {
+interface PastPurchaseItem {
+    item_id: number;
+    name: string;
+    your_bid: number;
+    image_url: string;
+}
 
+interface BuyerDashboardProps {
+    activeBids: ActiveBidItem[];
+    pastPurchases: PastPurchaseItem[];
+}
+
+const BuyerDashboard: React.FC<BuyerDashboardProps> = ({ activeBids, pastPurchases }) => {
     const [currentTab, setCurrentTab] = useState("Active Bids");
 
     const renderTabContent = () => {
@@ -23,7 +41,7 @@ const BuyerDashboard = ({ activeBids, pastPurchases }) => {
 
     return (
         <div className="p-8 bg-gray-100 min-h-screen">
-            <div className="flex justify-center space-x-4 pb-2 mb-8 ">
+            <div className="flex justify-center space-x-4 pb-2 mb-8">
                 <ItemTabs
                     categories={[
                         "Active Bids",

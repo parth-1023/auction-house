@@ -9,8 +9,8 @@ import ItemList from './ItemList';
 
 
 const RecentlySoldHomePage = () => {
-    const [items, setItems] = useState<any[]>([]);
-    const [filteredItems, setFilteredItems] = useState<any[]>([]);
+    const [items, setItems] = useState([]);
+    const [filteredItems, setFilteredItems] = useState([]);
     const [timeLeft, setTimeLeft] = useState<Record<string, string>>({});
     const [searchTerm, setSearchTerm] = useState("");
     const [isLoading, setIsLoading] = useState(true);
@@ -31,6 +31,19 @@ const RecentlySoldHomePage = () => {
             setIsLoading(false);
         }
     };
+
+    // Check for token on component load
+    useEffect(() => {
+        const token = localStorage.getItem('token');
+        if (token) {
+            setIsLoggedIn(true);
+            fetchItems();
+        } else {
+            setIsLoggedIn(false);
+            router.push('/');
+        }
+    }, []);
+
 
 
     // Filter items based on search term
@@ -88,17 +101,6 @@ const RecentlySoldHomePage = () => {
         router.push(`/pages/buyerviewitem?item_id=${item_id}`);
     };
 
-    // Check for token on component load
-    useEffect(() => {
-        const token = localStorage.getItem('token');
-        if (token) {
-            setIsLoggedIn(true);
-            fetchItems(); // Proceed to fetch items if logged in
-        } else {
-            setIsLoggedIn(false);
-            router.push('/'); // Redirect to sign-in/sign-up page
-        }
-    }, []);
 
     if (!isLoggedIn) return null; // Don't render anything until login status is checked
 
@@ -113,7 +115,7 @@ const RecentlySoldHomePage = () => {
                 setSearchTerm={setSearchTerm}
                 links={[{ href: '/pages/buyer', label: 'View Active Items' }]}
                 onNotificationClick={() => console.log('Notification Clicked')}
-                onSettingsClick={() => console.log('Settings Clicked')}
+                onSettingsClick={() => window.location.href = '/pages/buyerProfile'}
             />
 
             {/* Hero Section */}

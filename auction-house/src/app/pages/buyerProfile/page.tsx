@@ -17,7 +17,7 @@ const instance = axios.create({
 const fetchProfileData = async () => {
     try {
         const token = typeof window !== 'undefined' ? localStorage.getItem('token') : '';
-        let profileData = await instance.get("/buyer/profileInfo", {
+        const profileData = await instance.get("/buyer/profileInfo", {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -30,7 +30,7 @@ const fetchProfileData = async () => {
     }
 };
 
-export function ProfilePage() {
+function ProfilePage() {
     const [profileModel, setProfileModel] = useState<ProfileModel | null>(null);
     const [loading, setLoading] = useState(true);
     const [showAddFunds, setShowAddFunds] = useState(false); // State for AddFunds visibility

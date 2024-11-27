@@ -9,8 +9,8 @@ import HeroSection from './HeroSection';
 import ItemList from './ItemList';
 
 const HomePage = () => {
-    const [items, setItems] = useState<any[]>([]);
-    const [filteredItems, setFilteredItems] = useState<any[]>([]);
+    const [items, setItems] = useState([]);
+    const [filteredItems, setFilteredItems] = useState([]);
     const [timeLeft, setTimeLeft] = useState<Record<string, string>>({});
     const [searchTerm, setSearchTerm] = useState("");
     const [isLoading, setIsLoading] = useState(true);
@@ -50,6 +50,8 @@ const HomePage = () => {
             const data = await apiService.get('/buyer/activeItems');
             setItems(data.active_items);
             setFilteredItems(data.active_items);
+            console.log("XDDDDDDDDDDDDDDD");
+            console.log(data.active_items);
         } catch (err) {
             console.error(err);
         } finally {
@@ -157,7 +159,7 @@ const HomePage = () => {
                     onSort={sortItems}
                 />
                 <div className="flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-purple-500 p-2 rounded shadow-md">
-                    <p className="text-gray-700 font-semibold">Recently Sold Items:</p>
+                    <p className="text-gray-700 font-semibold">Active Items:</p>
                     <p className="text-black-500">{filteredItems.length} / {items.length}</p>
                 </div>
             </div>

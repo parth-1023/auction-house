@@ -8,14 +8,22 @@ import MuiAlert from '@mui/material/Alert';
 const ActiveItems = () => {
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
-  const [activeItems, setActiveItems] = useState<any[]>([]);
+  const [activeItems, setActiveItems] = useState([]);
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
       console.log("Active Items Data:", response.items.active_items);
 
 
-      const items = response.items.active_items.map((item: any) => ({
+      interface Item {
+        id: number;
+        name: string;
+        image_url: string;
+        description: string;
+        highest_bid: number;
+      }
+
+      const items = response.items.active_items.map((item: Item) => ({
         id: item.id,
         name: item.name,
         image_url: item.image_url,
@@ -41,7 +49,7 @@ const ActiveItems = () => {
         setSuccessMessage("Item unpublished successfully");
         setActiveItems(activeItems.filter(item => item.id !== itemId));
       } catch (error) {
-        setError("Cannot Unpublish Item, Active bids present");
+        setError(`Cannot Unpublish Item, Active bids present ${error}`);
       }
     }
   };
