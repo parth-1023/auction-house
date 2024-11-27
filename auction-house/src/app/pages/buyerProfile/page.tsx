@@ -17,7 +17,7 @@ const instance = axios.create({
 const fetchProfileData = async () => {
     try {
         const token = typeof window !== 'undefined' ? localStorage.getItem('token') : '';
-        let profileData = await instance.get("/buyer/profileInfo", {
+        const profileData = await instance.get("/buyer/profileInfo", {
             headers: {
                 Authorization: `Bearer ${token}`
             }

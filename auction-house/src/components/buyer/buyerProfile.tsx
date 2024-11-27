@@ -1,6 +1,5 @@
 'use client';
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import ItemTabs from "./ItemTabs";
 import ActiveBids from "./ActiveBids";
 import PastPurchases from "./PastPurchases";

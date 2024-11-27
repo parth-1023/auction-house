@@ -7,8 +7,8 @@ export class ProfileModel {
     pastPurchases: { [key: string]: any }[] = [];
 
     initialize(activeBidsWithItems: { [key: string]: any }[], pastPurchases: { [key: string]: any }[]) {
-        for (let bid of activeBidsWithItems) {
-            let newBid = {
+        for (const bid of activeBidsWithItems) {
+            const newBid = {
                 item_id: bid.item_id,
                 name: bid.name,
                 description: bid.description,
@@ -19,8 +19,8 @@ export class ProfileModel {
             this.activeBids.push(newBid);
         }
 
-        for (let purchase of pastPurchases) {
-            let newPurchase = {
+        for (const purchase of pastPurchases) {
+            const newPurchase = {
                 item_id: purchase.item_id,
                 name: purchase.name,
                 your_bid: purchase.highest_bid,
