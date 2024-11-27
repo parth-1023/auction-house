@@ -9,8 +9,8 @@ import HeroSection from './HeroSection';
 import ItemList from './ItemList';
 
 const HomePage = () => {
-    const [items, setItems] = useState<any[]>([]);
-    const [filteredItems, setFilteredItems] = useState<any[]>([]);
+    const [items, setItems] = useState([]);
+    const [filteredItems, setFilteredItems] = useState([]);
     const [timeLeft, setTimeLeft] = useState<Record<string, string>>({});
     const [searchTerm, setSearchTerm] = useState("");
     const [isLoading, setIsLoading] = useState(true);
