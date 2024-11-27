@@ -22,7 +22,7 @@ const SignUp: React.FC = () => {
         e.preventDefault();
         console.log('Signing up:', username, email, password, role);
         try {
-            const response = await instance.post("/signUp", {
+            await instance.post("/signUp", {
                 user_name: username,
                 email: email,
                 password: password,

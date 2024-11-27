@@ -1,7 +1,6 @@
 import React from 'react';
 import { handleAddFunds } from '../../app/pages/buyerProfile/controllers';
 import { ProfileModel } from '../../app/pages/buyerProfile/model';
-import { on } from 'events';
 
 interface AddFundsProps {
     onClose: () => void; // Prop for closing the modal
