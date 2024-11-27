@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation'; // Import the useRouter hook
 import NotificationsIcon from '@mui/icons-material/Notifications';
-import PersonIcon from '@mui/icons-material/Person';
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import LogoutIcon from '@mui/icons-material/Logout';
 import SettingsIcon from '@mui/icons-material/Settings';
 
@@ -89,7 +89,7 @@ const Header: React.FC<HeaderProps> = ({
                     className="text-2xl"
                     onClick={() => setShowDropdown(!showDropdown)}
                 >
-                    <PersonIcon className="text-black w-8 h-8" />
+                    <AccountCircleIcon className="text-black w-8 h-8" />
                 </button>
             </div>
 

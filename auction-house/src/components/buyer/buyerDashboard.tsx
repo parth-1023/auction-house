@@ -157,7 +157,7 @@ const HomePage = () => {
                     onSort={sortItems}
                 />
                 <div className="flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-purple-500 p-2 rounded shadow-md">
-                    <p className="text-gray-700 font-semibold">Recently Sold Items:</p>
+                    <p className="text-gray-700 font-semibold">Active Items:</p>
                     <p className="text-black-500">{filteredItems.length} / {items.length}</p>
                 </div>
             </div>
