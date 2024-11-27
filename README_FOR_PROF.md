@@ -88,42 +88,72 @@ This document provides an overview of the use cases that have been implemented i
         4. On the recently sold items page, use the **Sort By** button to sort by published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
     - What if there's no Item on the page: you might have to login to AWS rds using pgadmin/dbeaver and change the item table expiration date of **max 24 hours** which item is in *complete* state, since this use case only shows past 24 hours sold items.
 
-4. **Search Active Items** - *buyer* 
-    - Description: Allows buyer user to search Active items.
-    - How to test:  
-        1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
-        2. After signing in, you will be directed to the **active items** page.
-        4. On the Active items page, use the **Search Items** bar to search for specific items.
-
-5. **Sort Active Items** - *buyer*
-    - Description: Allows buyer user to sort recently sold items.
-    - How to test:  
-        1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
-        2. After signing in, you will be directed to the **active items** page.
-        4. On the Active items page, use the **Sort By** button to sort by published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
-
-6. **Search Active Items** - *customer* 
+4. **Search Items** - *customer* 
     - Description: Allows customer user to search Active items.
     - How to test:  
         1. On the Active items page, use the **Search Items** bar to search for specific items.
 
-7. **Sort Active Items** - *customer*
+5. **Sort Items** - *customer*
     - Description: Allows customer user to sort recently sold items.
     - How to test:  
         1. On the Active Items customer homepage/dashboard, use the **Sort By** button to sort by Item Name, published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
 
-8. **Seller Fulfill Item** - *seller*
+6. **Seller Fulfill Item** - *seller*
     - Description : Allows seller to fulfill and item once it is in completed state 
     - How to test : For complete items, click the fulfill option. The item will move from complete tab to archive tab.
 
-9. **Buyer Place Bid** - *buyer*
+7. **Buyer Place Bid** - *buyer*
     - Description : Allows buyer to place bid
     - How to test : 
         1. When you are on view item card, a place bid button is visible. The user can enter the amount the the bid he wishes to bid and click the place bid button. 
         2. We can see that bid is placed successfully and the buyer is added in the table showing all the buyer's bids list. 
         3. Also the amount is deducted from the buyer funds which is visible on the top right corner.
 
-## Summary
-We have successfully implemented a total of 11 use cases as outlined above.
+8. **Add Funds** - *buyer*
+    - Description: Allows buyer to add funds to their account
+    - How to test:
+        1. When you are on the page: /pages/buyerProfile -> which can be visited by clicking the profile icon from the homepage on the top right and clicking on "settings"
+        2. You'll see a green button on top-right of the screen called "Add Funds"
+        3. When you click the button another popUp will appear which will take in your input and add the corresponding funds to the buyer's account
+        4. You can check the updated balance on the screen
 
-For more details on each use case, please refer to the respective documentation sections.
+9. **Close Account** - *buyer*
+    - Description: Allows buyer to close their account. Cannot close if the buyer has any active bids
+    - How to test:
+        1. When you are on the page: /pages/buyerProfile -> which can be visited by clicking the profile icon from the homepage on the top right and clicking on "settings"
+        2. You'll see a red button on top-right of the screen called "Close Account". Click the button to close the buyer account
+
+10. **Remove Inactive Item** - *seller*
+    - Description: Allows seller to remove their inactive items
+    - How to test:
+        1. When you sign In as seller you'll be redirected to /pages/sellerPage. 
+        2. If you go to Inactive Items tab there will be an option to remove that item
+        3. click on the button to remove the item
+
+
+11. **Review Active Bids** - *buyer*
+    - Description: Allows buyer to review all the active bids they have made on different items
+        1. When you are on the page: /pages/buyerProfile -> which can be visited by clicking the profile icon from the homepage on the top right and clicking on "settings"
+        2. You'll see a "Active Bids" tab which will have all the required information of the items which the buyer has acitve bids on. 
+        3. The item card will have a GREEN border if that buyer is the highest bidder for that item
+
+12. **Review Past Purchases** - *buyer*
+    - Description: Allows buyer to review all the Past Purchases they have made on different items
+        1. When you are on the page: /pages/buyerProfile -> which can be visited by clicking the profile icon from the homepage on the top right and clicking on "settings"
+        2. You'll see a "Past Purchases" tab which will have all the required information of the items which the buyer has been a winner on. 
+        3. The item card will have a GREEN border.
+
+EXTRA. **Search Active Items** - *buyer - EXTRA FEATURE* 
+    - Description: Allows buyer user to search Active items.
+    - How to test:  
+        1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
+        2. After signing in, you will be directed to the **active items** page.
+        4. On the Active items page, use the **Search Items** bar to search for specific items.
+
+EXTRA. **Sort Active Items** - *buyer - EXTRA FEATURE* 
+    - Description: Allows buyer user to sort recently sold items.
+    - How to test:  
+        1. Sign in as a buyer from the customer homepage or base page by clicking the **Profile** button.
+        2. After signing in, you will be directed to the **active items** page.
+        4. On the Active items page, use the **Sort By** button to sort by published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
+

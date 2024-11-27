@@ -100,7 +100,7 @@ function ProfilePage() {
                                     setSuccessMessage('Account closed successfully');
                                     setTimeout(() => window.location.href = '/', 3000);
                                 } else {
-                                    setError('Error closing account');
+                                    setError('Bruv you already have active bids, you can\'t close your account now');
                                 }
                             }}
                             className="rounded-full bg-red-500 hover:bg-red-600 text-white px-6 py-2 flex items-center justify-center shadow-md transition-transform transform hover:scale-105 focus:ring-4 focus:ring-red-300 focus:outline-none">
