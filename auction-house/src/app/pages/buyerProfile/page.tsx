@@ -6,9 +6,13 @@ import { ProfileModel } from './model';
 import BuyerDashboard from '../../../components/buyer/buyerProfile';
 import ForbiddenErrorPage from '../../../components/buyer/ForbiddenErrorPage';
 import AddFunds from '../../../components/buyer/AddFunds';
+import { handleCloseAccount } from './controllers';
 
 import CircularProgress from '@mui/material/CircularProgress';
 import Box from '@mui/material/Box';
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert from '@mui/material/Alert';
+
 
 const instance = axios.create({
     baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',
@@ -33,7 +37,9 @@ const fetchProfileData = async () => {
 function ProfilePage() {
     const [profileModel, setProfileModel] = useState<ProfileModel | null>(null);
     const [loading, setLoading] = useState(true);
-    const [showAddFunds, setShowAddFunds] = useState(false); // State for AddFunds visibility
+    const [showAddFunds, setShowAddFunds] = useState(false);
+    const [error, setError] = useState('');
+    const [successMessage, setSuccessMessage] = useState('');
 
     useEffect(() => {
         fetchProfileData().then((data) => {
@@ -49,6 +55,14 @@ function ProfilePage() {
     const handleCloseAddFunds = () => {
         setShowAddFunds(false); // Close the modal
     };
+
+
+    const handleCloseSnackbar = () => {
+        setError('');
+        setSuccessMessage('');
+    };
+
+
 
     if (loading) {
         return (
@@ -78,6 +92,22 @@ function ProfilePage() {
                             Add Funds
                         </button>
                     </div>
+                    <div>
+                        <button
+                            onClick={async () => {
+                                const res = await handleCloseAccount();
+                                if (res) {
+                                    setSuccessMessage('Account closed successfully');
+                                    setTimeout(() => window.location.href = '/', 3000);
+                                } else {
+                                    setError('Error closing account');
+                                }
+                            }}
+                            className="rounded-full bg-red-500 hover:bg-red-600 text-white px-6 py-2 flex items-center justify-center shadow-md transition-transform transform hover:scale-105 focus:ring-4 focus:ring-red-300 focus:outline-none">
+                            Close Account
+                        </button>
+                    </div>
+
                 </div>
             </div>
             <hr style={{ margin: '20px 70px' }} />
@@ -92,6 +122,20 @@ function ProfilePage() {
                 </div>
             </div>
             <BuyerDashboard activeBids={profileModel.activeBids} pastPurchases={profileModel.pastPurchases} />
+
+            {/* Success Snackbar */}
+            <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+                <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
+                    {successMessage}
+                </MuiAlert>
+            </Snackbar>
+
+            {/* Error Snackbar */}
+            <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+                <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
+                    {error}
+                </MuiAlert>
+            </Snackbar>
         </div>
     );
 }
