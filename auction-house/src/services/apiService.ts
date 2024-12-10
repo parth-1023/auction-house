@@ -16,8 +16,8 @@ apiService.interceptors.request.use(
 );
 
 export const get = (url: string) => apiService.get(url).then((res) => res.data);
-export const post = (url: string, data: Record<string, any>) => apiService.post(url, data).then((res) => res.data);
-export const put = async (url: string, data: Record<string, any>) => {
+export const post = (url: string, data) => apiService.post(url, data).then((res) => res.data);
+export const put = async (url: string, data) => {
     try {
         const authToken = localStorage.getItem('token');
         const headers = authToken ? { Authorization: `Bearer ${authToken}` } : {};
