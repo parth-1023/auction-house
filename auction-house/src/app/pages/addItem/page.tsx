@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
+import { init } from 'next/dist/compiled/webpack/webpack';
 
 const instance = axios.create({
     baseURL: 'https://co25jjw190.execute-api.us-east-1.amazonaws.com/auctionHouse',
@@ -39,14 +40,40 @@ const AddItem: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        const isBuyNow = (document.getElementById('buyNowYes') as HTMLInputElement).checked;
+
+        let payload: {
+            item_name: string;
+            description: string;
+            initial_price: string;
+            image_url: string;
+            buy_now: number;
+            expiration_date?: string | undefined;
+        };
+
+        if (isBuyNow) {
+            payload = {
+                "item_name": name,
+                "description": desc,
+                "initial_price": initialPrice,
+                "image_url": imageUrl,
+                "buy_now": 1,
+                "expiration_date": null,
+            }
+        }
+        else {
+            payload = {
+                "item_name": name,
+                "description": desc,
+                "initial_price": initialPrice,
+                "image_url": imageUrl,
+                "buy_now": 0,
+                "expiration_date": expiryDate,
+            }
+        }
+
         const token = localStorage.getItem('token');
-        await instance.post("seller/addItem", {
-            "item_name": name,
-            "description": desc,
-            "initial_price": initialPrice,
-            "image_url": imageUrl,
-            "expiration_date": expiryDate,
-        }, {
+        await instance.post("seller/addItem", payload, {
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
@@ -82,7 +109,7 @@ const AddItem: React.FC = () => {
             </button>
             <div className="bg-white w-11/12 md:w-1/2 lg:w-1/3 rounded-lg shadow-lg p-6">
                 <h1 className="text-2xl font-bold text-gray-700 text-center mb-6">Add Item</h1>
-                <form onSubmit={handleSubmit} className="flex flex-col">
+                <form onSubmit={handleSubmit} className="flex flex-col space-y-4">
                     <label htmlFor="name" className="text-gray-600 font-medium mb-1">Item Name</label>
                     <input
                         type="text"
@@ -94,45 +121,81 @@ const AddItem: React.FC = () => {
                         className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <label htmlFor="desc">Description</label>
+                    <label htmlFor="desc" className="block text-gray-600 font-medium mb-2">Description</label>
                     <textarea
                         id="desc"
                         value={desc}
                         onChange={(e) => setDesc(e.target.value)}
                         placeholder="Description"
+                        className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
                         required
                     ></textarea>
 
-                    <label htmlFor="initialPrice">Initial Price</label>
+                    <label className="block text-gray-600 font-medium mb-2">Buy Now Option</label>
+                    <div className="flex items-center mb-4">
+                        <input
+                            type="radio"
+                            id="buyNowYes"
+                            name="buyNow"
+                            value="yes"
+                            className="mr-2"
+                            onChange={() => {
+                                setInitialPrice('0');
+                                document.getElementById('initialPriceLabel')!.innerText = 'Price';
+                                document.getElementById('expiryDateContainer')!.style.display = 'none';
+                                (document.getElementById('expiryDate') as HTMLInputElement).required = false;
+                            }}
+                        />
+                        <label htmlFor="buyNowYes" className="mr-4">Yes</label>
+                        <input
+                            type="radio"
+                            id="buyNowNo"
+                            name="buyNow"
+                            value="no"
+                            className="mr-2"
+                            onChange={() => {
+                                setInitialPrice('');
+                                document.getElementById('initialPriceLabel')!.innerText = 'Initial Price';
+                                document.getElementById('expiryDateContainer')!.style.display = 'block';
+                                (document.getElementById('expiryDate') as HTMLInputElement).required = true;
+                            }}
+                        />
+                        <label htmlFor="buyNowNo">No</label>
+                    </div>
+
+                    <label id="initialPriceLabel" htmlFor="initialPrice" className="block text-gray-600 font-medium mb-2">Initial Price</label>
                     <input
                         type="text"
                         id="initialPrice"
                         value={initialPrice}
                         onChange={(e) => setInitialPrice(e.target.value)}
                         placeholder="Initial Price"
+                        className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
                         required
                     />
 
-                    <label htmlFor="image">Upload Image</label>
+                    <label htmlFor="image" className="block text-gray-600 font-medium mb-2">Upload Image</label>
                     <input
                         type="file"
                         id="image"
                         accept="image/*"
                         onChange={handleImageUpload}
                         required
-                        className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
+                        className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
                     />
 
-                    <label htmlFor="expiryDate">Expiry Date</label>
-                    <input
-                        type="datetime-local"
-                        id="expiryDate"
-                        value={expiryDate}
-                        onChange={(e) => setExpiryDate(e.target.value)}
-                        min={getMinExpiryDate()}
-                        required
-                        className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
-                    />
+                    <div id="expiryDateContainer">
+                        <label htmlFor="expiryDate" className="block text-gray-600 font-medium mb-2">Expiry Date</label>
+                        <input
+                            type="datetime-local"
+                            id="expiryDate"
+                            value={expiryDate}
+                            onChange={(e) => setExpiryDate(e.target.value)}
+                            min={getMinExpiryDate()}
+                            required
+                            className="p-3 mb-4 border rounded-md focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
 
                     <button
                         type="submit"
