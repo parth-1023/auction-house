@@ -9,6 +9,7 @@ interface Item {
     published_date: string;
     description: string;
     expiration_date: string;
+    is_buy_now: number;
 }
 
 interface ItemListProps {

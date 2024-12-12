@@ -6,6 +6,7 @@ interface Item {
     published_date: string;
     description: string;
     expiration_date: string;
+    is_buy_now: number;
 }
 
 interface ItemCardProps {
@@ -26,13 +27,24 @@ const ItemCard: React.FC<ItemCardProps> = ({ item, onClick, timeLeft }) => (
             className="w-full h-48 object-cover mb-4 rounded"
         />
         <p className="font-medium">{item.name}</p>
-        <p className="text-gray-500">Highest bid: {item.max_price}</p>
+        {item.is_buy_now !== 0 && item.is_buy_now && (
+            <p className="text-gray-500">Price: {item.price}</p>
+        )}
+        {!item.is_buy_now && (
+            <p className="text-gray-500">Initial Price: {item.price}</p>
+        )}
         <p className="text-gray-500">
             Published on: {new Date(item.published_date).toLocaleDateString()}
         </p>
-        <p className="text-gray-500">
-            Time left: {timeLeft || "Calculating..."}
-        </p>
+
+        {item.is_buy_now !== 0 && item.is_buy_now && (
+            <p className="text-green-500">Buy Now Available</p>
+        )}
+        {!item.is_buy_now && (
+            <p className="text-gray-500">
+                {item.expiration_date ? `Time left: ${timeLeft || "Calculating..."}` : ''}
+            </p>
+        )}
     </div>
 );
 
