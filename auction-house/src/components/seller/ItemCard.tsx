@@ -1,8 +1,9 @@
 import React from 'react';
 
 const ItemCard = ({ item, actions, onAction }) => {
-  const { id, name, image_url, description, highest_bid } = item;
+  const { id, name, image_url, description, highest_bid, is_buy_now } = item;
 
+  console.log('ItemCard', item);
   return (
     <div className="flex items-center p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
       {/* Image */}
@@ -14,7 +15,14 @@ const ItemCard = ({ item, actions, onAction }) => {
       <div className="flex-grow">
         <h3 className="text-lg font-medium">{name}</h3>
         <p className="text-gray-500">{description}</p>
-        <p className="text-gray-500">Highest Bid: {highest_bid}</p>
+        {is_buy_now !== 0 && is_buy_now && (
+          <p className="text-green-500">Buy Now Available</p>
+        )}
+        {!is_buy_now && (
+          <p className="text-gray-700 font-semibold">
+            {highest_bid ? `Highest Bid: $${highest_bid}` : 'No bids yet'}
+          </p>
+        )}
       </div>
 
       {/* Render buttons only if actions are provided */}

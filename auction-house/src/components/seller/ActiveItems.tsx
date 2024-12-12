@@ -21,6 +21,7 @@ const ActiveItems = () => {
         image_url: string;
         description: string;
         highest_bid: number;
+        is_buy_now: boolean;
       }
 
       const items = response.items.active_items.map((item: Item) => ({
@@ -29,6 +30,7 @@ const ActiveItems = () => {
         image_url: item.image_url,
         description: item.description,
         highest_bid: item.highest_bid,
+        is_buy_now: item.is_buy_now,
       }));
       setActiveItems(items);
     }).catch(error => {

@@ -19,7 +19,8 @@ const FrozenItems = () => {
         name: item.name,
         image_url: item.image_url,
         description: item.description,
-        highest_bid: item.highest_bid
+        highest_bid: item.highest_bid,
+        is_buy_now: item.is_buy_now
       }));
       setFrozenItems(items);
     }).catch((error) => {

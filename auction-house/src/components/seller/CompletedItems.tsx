@@ -12,8 +12,8 @@ const CompleteItems = () => {
 
   useEffect(() => {
     apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Full API Response:", response); 
-      console.log("All Items from API:", response.data?.items); 
+      console.log("Full API Response:", response);
+      console.log("All Items from API:", response.data?.items);
       console.log("Complete Items Data:", response.items.completed_items);
 
       const items = response.items.completed_items.map(item => ({
@@ -21,7 +21,8 @@ const CompleteItems = () => {
         name: item.name,
         image_url: item.image_url,
         description: item.description,
-        highest_bid: item.highest_bid
+        highest_bid: item.highest_bid,
+        is_buy_now: item.is_buy_now
       }));
       setCompleteItems(items);
     }).catch(error => {

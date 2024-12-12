@@ -23,7 +23,8 @@ const InactiveItems = () => {
           description: item.description,
           initial_price: item.initial_price,
           expiration_date: item.expiration_date,
-          highest_bid: item.highest_bid
+          highest_bid: item.highest_bid,
+          is_buy_now: item.is_buy_now
         }));
         setInactiveItems(items);
       })
