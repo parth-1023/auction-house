@@ -116,7 +116,7 @@ const AuctionHouseReport = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 p-8">
-      <h1 className="text-4xl font-bold text-center mb-8 text-gray-800">Auction House Dashboard</h1>
+      <h1 className="text-4xl font-bold text-center mb-8 text-gray-800">Auction House Report</h1>
 
       {error && (
         <Snackbar
