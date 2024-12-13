@@ -4,7 +4,7 @@ import apiService from '../../../services/apiService';
 import Snackbar from '@mui/material/Snackbar';
 import MuiAlert from '@mui/material/Alert';
 import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';'jspdf-autotable';
+import autoTable from 'jspdf-autotable';
 import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -210,9 +210,9 @@ const ForensicReport = () => {
         </div>
       </div>
 
-      <Snackbar 
-        open={!!successMessage} 
-        autoHideDuration={6000} 
+      <Snackbar
+        open={!!successMessage}
+        autoHideDuration={6000}
         onClose={handleCloseSnackbar}
         anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
       >
@@ -221,9 +221,9 @@ const ForensicReport = () => {
         </MuiAlert>
       </Snackbar>
 
-      <Snackbar 
-        open={!!error} 
-        autoHideDuration={6000} 
+      <Snackbar
+        open={!!error}
+        autoHideDuration={6000}
         onClose={handleCloseSnackbar}
         anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
       >

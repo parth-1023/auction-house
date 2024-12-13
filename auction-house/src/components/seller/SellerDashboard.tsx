@@ -143,16 +143,11 @@ import MuiAlert from '@mui/material/Alert';
 
 const SellerDashboard = () => {
   const [currentTab, setCurrentTab] = useState('Active Items');
-  const [refreshKey, setRefreshKey] = useState(0);
+  const [refreshKey] = useState(0);
   const [successMessage, setSuccessMessage] = useState('');
   const [error, setError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
-
-  // Centralized Data Refresh
-  const refreshItems = () => {
-    setRefreshKey((prevKey) => prevKey + 1);
-  };
 
   // Tab Renderer
   const renderTabContent = () => {

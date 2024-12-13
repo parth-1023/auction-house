@@ -48,6 +48,7 @@ const FreezeItems = () => {
         setActiveItems(activeItems.filter(item => item.id !== itemId));
       } catch (error) {
         setError("Failed to freeze item");
+        console.error("Error freezing item:", error);
       }
     }
   };
@@ -59,16 +60,16 @@ const FreezeItems = () => {
 
   return (
     <div>
-      <ItemsList 
-        title="Items Available to Freeze" 
-        items={activeItems} 
-        actions={actions} 
-        onAction={handleAction} 
+      <ItemsList
+        title="Items Available to Freeze"
+        items={activeItems}
+        actions={actions}
+        onAction={handleAction}
       />
 
-      <Snackbar 
-        open={!!successMessage} 
-        autoHideDuration={6000} 
+      <Snackbar
+        open={!!successMessage}
+        autoHideDuration={6000}
         onClose={handleCloseSnackbar}
         anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
       >
@@ -77,9 +78,9 @@ const FreezeItems = () => {
         </MuiAlert>
       </Snackbar>
 
-      <Snackbar 
-        open={!!error} 
-        autoHideDuration={6000} 
+      <Snackbar
+        open={!!error}
+        autoHideDuration={6000}
         onClose={handleCloseSnackbar}
         anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
       >
