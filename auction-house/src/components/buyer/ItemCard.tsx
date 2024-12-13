@@ -28,10 +28,10 @@ const ItemCard: React.FC<ItemCardProps> = ({ item, onClick, timeLeft }) => (
         />
         <p className="font-medium">{item.name}</p>
         {item.is_buy_now !== 0 && item.is_buy_now && (
-            <p className="text-gray-500">Price: {item.price}</p>
+            <p className="text-gray-500">Price: {item.max_price}$</p>
         )}
         {!item.is_buy_now && (
-            <p className="text-gray-500">Initial Price: {item.price}</p>
+            <p className="text-gray-500">Initial Price: {item.max_price}$</p>
         )}
         <p className="text-gray-500">
             Published on: {new Date(item.published_date).toLocaleDateString()}

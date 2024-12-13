@@ -11,6 +11,8 @@ interface PastPurchasesProps {
         your_bid: number;
         image_url: string;
         item_id: number;
+        is_buy_now: boolean;
+        initial_price: number;
     }[];
 }
 
@@ -33,6 +35,8 @@ const PastPurchases: React.FC<PastPurchasesProps> = ({ purchases }) => {
                             currentBid={purchase.your_bid}
                             imageUrl={purchase.image_url}
                             itemId={purchase.item_id}
+                            is_buy_now={purchase.is_buy_now}
+                            initial_price={purchase.initial_price}
                         />
                     </SwiperSlide>
                 ))}

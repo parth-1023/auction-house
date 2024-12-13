@@ -138,7 +138,7 @@ function ViewItemFun() {
                     Authorization: `Bearer ${token}`
                 }
             });
-        
+
 
             console.log(response);
             setSuccessMessage("Successfully placed bid");
@@ -174,23 +174,7 @@ function ViewItemFun() {
                 );
             }
         } catch (error) {
-            // Log the full error object for more details
             setError(error.response.data.msg)
-            // console.error('Full error object:', error);
-        
-            // Log specific error details
-            // if (error.response) {
-            //     // The request was made and the server responded with a status code
-            //     console.error('Error response data:', error.response.data);
-            //     console.error('Error response status:', error.response.status);
-            //     console.error('Error response headers:', error.response.headers);
-            // } else if (error.request) {
-            //     // The request was made but no response was received
-            //     console.error('Error request:', error.request);
-            // } else {
-            //     // Something happened in setting up the request that triggered an Error
-            //     console.error('Error message:', error.message);
-            // }
         }
     };
 
@@ -201,7 +185,7 @@ function ViewItemFun() {
                 <h1>Item ID: {itemId}</h1>
             </div> */}
             <div>
-              <br></br>
+                <br></br>
             </div>
 
             {/* Main Content */}
@@ -246,31 +230,34 @@ function ViewItemFun() {
                     </div>
                     {/* Description */}
                     <div className="py-4 border-b border-gray-100">
-                        <h2 className="text-lg font-medium text-gray-900 mb-3">Description:</h2>
-                        <p className="text-gray-600">{itemModel?.description}</p>
+                        <h2 className="text-lg font-medium text-gray-900 mb-3">{itemModel.is_buy_now ? `` : `Description:`}</h2>
+                        <p className="text-gray-600">{itemModel.is_buy_now ? `` : `Description:${itemModel?.description}`}</p>
                     </div>
 
                     {/* Bid History */}
                     <div className="py-4 border-b border-gray-100">
                         <div className="overflow-y-auto max-h-32 rounded">
-                            <table className="w-auto mx-auto text-sm rounded-lg table-auto">
-                                <thead className="bg-gray-200 sticky top-0">
-                                    <tr className="text-left text-gray-700">
-                                        <th className="pb-2 px-2">User</th>
-                                        <th className="pb-2 px-2 text-center">Date</th>
-                                        <th className="pb-2 px-2 text-right">Value</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {itemModel?.bids.map((bid, index) => (
-                                        <tr key={index} className="border-t border-gray-300">
-                                            <td className="py-2 px-2 text-gray-900">{bid.buyer_id}</td>
-                                            <td className="py-2 px-2 text-gray-500">{bid.date}</td>
-                                            <td className="py-2 px-2 text-gray-900 text-right">{bid.amount}</td>
+                            {!itemModel.is_buy_now && (
+                                <table className="w-auto mx-auto text-sm rounded-lg table-auto">
+                                    <thead className="bg-gray-200 sticky top-0">
+                                        <tr className="text-left text-gray-700">
+                                            <th className="pb-2 px-2">User</th>
+                                            <th className="pb-2 px-2 text-center">Date</th>
+                                            <th className="pb-2 px-2 text-right">Value</th>
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                        {itemModel?.bids.map((bid, index) => (
+                                            <tr key={index} className="border-t border-gray-300">
+                                                <td className="py-2 px-2 text-gray-900">{bid.buyer_id}</td>
+                                                <td className="py-2 px-2 text-gray-500">{bid.date}</td>
+                                                <td className="py-2 px-2 text-gray-900 text-right">{bid.amount}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            )}
+
                         </div>
                     </div>
 
@@ -282,34 +269,38 @@ function ViewItemFun() {
                                 <div className="text-xl font-semibold text-gray-900">{itemModel?.initialPrice}</div>
                             </div>
                             <div>
-                                <div className="text-sm text-gray-500">Highest Bid ($)</div>
-                                <div className="text-xl font-semibold text-gray-900">{itemModel?.highestBid}</div>
+                                <div className="text-sm text-gray-500">{itemModel.is_buy_now ? `` : `$Highest Bid ($)`}</div>
+                                <div className="text-xl font-semibold text-gray-900">{itemModel.is_buy_now ? `` : `${itemModel?.highestBid}`}</div>
                             </div>
                             <div>
-                                <div className="text-sm text-gray-500">Time Left</div>
-                                <div className="text-xl font-semibold text-gray-900">{timeLeft}</div>
+                                <div className="text-sm text-gray-500">{itemModel.is_buy_now ? `` : `Time Left`}</div>
+                                <div className="text-xl font-semibold text-gray-900">{itemModel.is_buy_now ? `` : `${timeLeft}`}</div>
                             </div>
                         </div>
 
                         <div className="flex items-center gap-4">
-                            <div className="text-sm text-gray-500 w-24">Amount ($)</div>
+                            <div className="text-sm text-gray-500 w-24">{itemModel.is_buy_now ? `` : `$Amount ($)`}</div>
                             <div className="flex items-center gap-2 flex-1">
-                                <button
-                                    onClick={handleDecrement}
-                                    className="w-10 h-10 rounded-lg transition-colors bg-[#E3E5FA] hover:bg-gray-100 flex items-center justify-center text-gray-600">
-                                    -
-                                </button>
-                                <input
-                                    type="number"
-                                    value={bidAmount}
-                                    onChange={handleBidAmountChange}
-                                    className="flex-1 h-10 border border-gray-200 rounded-lg text-center"
-                                />
-                                <button
-                                    onClick={handleIncrement}
-                                    className="w-10 h-10 rounded-lg transition-colors bg-[#E3E5FA] hover:bg-gray-100 flex items-center justify-center text-gray-600">
-                                    +
-                                </button>
+                                {!itemModel?.is_buy_now && (
+                                    <>
+                                        <button
+                                            onClick={handleDecrement}
+                                            className="w-10 h-10 rounded-lg transition-colors bg-[#E3E5FA] hover:bg-gray-100 flex items-center justify-center text-gray-600">
+                                            -
+                                        </button>
+                                        <input
+                                            type="number"
+                                            value={bidAmount}
+                                            onChange={handleBidAmountChange}
+                                            className="flex-1 h-10 border border-gray-200 rounded-lg text-center"
+                                        />
+                                        <button
+                                            onClick={handleIncrement}
+                                            className="w-10 h-10 rounded-lg transition-colors bg-[#E3E5FA] hover:bg-gray-100 flex items-center justify-center text-gray-600">
+                                            +
+                                        </button>
+                                    </>
+                                )}
                             </div>
                         </div>
 
@@ -317,7 +308,7 @@ function ViewItemFun() {
                             <button
                                 onClick={handlePlaceBid}
                                 className="text-black py-2 px-6 rounded-lg font-medium transition-colors bg-[#828df9] hover:bg-[#E3E5FA]">
-                                Place Bid
+                                {itemModel.is_buy_now ? `Buy Now` : `Place Bid`}
                             </button>
                             {/* Success Snackbar */}
                             <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>

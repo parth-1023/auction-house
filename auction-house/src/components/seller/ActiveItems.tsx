@@ -22,6 +22,7 @@ const ActiveItems = () => {
         description: string;
         highest_bid: number;
         is_buy_now: boolean;
+        initial_price: number;
       }
 
       const items = response.items.active_items.map((item: Item) => ({
@@ -31,6 +32,7 @@ const ActiveItems = () => {
         description: item.description,
         highest_bid: item.highest_bid,
         is_buy_now: item.is_buy_now,
+        initial_price: item.initial_price
       }));
       setActiveItems(items);
     }).catch(error => {

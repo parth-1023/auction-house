@@ -1,7 +1,7 @@
 import React from 'react';
 
 const ItemCard = ({ item, actions, onAction }) => {
-  const { id, name, image_url, description, highest_bid, is_buy_now } = item;
+  const { id, name, image_url, description, highest_bid, is_buy_now, initial_price } = item;
 
   console.log('ItemCard', item);
   return (
@@ -20,7 +20,12 @@ const ItemCard = ({ item, actions, onAction }) => {
         )}
         {!is_buy_now && (
           <p className="text-gray-700 font-semibold">
-            {highest_bid ? `Highest Bid: $${highest_bid}` : 'No bids yet'}
+            {highest_bid ? `Highest Bid: ${highest_bid}$` : 'No bids yet'}
+          </p>
+        )}
+        {(
+          <p className="text-gray-700 font-semibold">
+            {is_buy_now ? `Price: ${initial_price}$` : `Initial Price: ${initial_price}$`}
           </p>
         )}
       </div>
