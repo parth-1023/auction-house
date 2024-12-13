@@ -1,7 +1,7 @@
 import React from 'react';
 
 const ItemCard = ({ item, actions, onAction }) => {
-  const { id, name, image_url, description, highest_bid } = item;
+  const { id, name, image_url, description, highest_bid, status } = item;
 
   return (
     <div className="flex items-center p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
@@ -30,6 +30,7 @@ const ItemCard = ({ item, actions, onAction }) => {
                     action.type === 'remove' ? 'bg-red-500 text-white hover:bg-red-600 focus:ring-red-500' :
                       'bg-blue-500 text-white hover:bg-blue-600 focus:ring-blue-500' // Default for any other action
                 } shadow-md hover:shadow-lg`}
+              style={{ display: status === 'reqfrozen' ? 'none' : 'block' }}
             >
               {action.text}
             </button>
