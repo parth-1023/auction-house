@@ -21,7 +21,7 @@ export const baseHandler = async (event) => {
     try {
         const result = await pool.query(
             'SELECT item_id, name, image_url, description, status FROM auction_house.items;');
-        
+
         const items = {
             active_items: [],
             inactive_items: [],
@@ -33,7 +33,7 @@ export const baseHandler = async (event) => {
 
         result.rows.forEach((row) => {
             const item = {
-                id: row.item_id,       
+                id: row.item_id,
                 name: row.name,
                 image_url: row.image_url,
                 description: row.description
@@ -52,6 +52,9 @@ export const baseHandler = async (event) => {
                     items.failed_items.push(item);
                     break;
                 case 'frozen':
+                    items.frozen_items.push(item);
+                    break;
+                case 'reqfrozen':
                     items.frozen_items.push(item);
                     break;
                 case 'archive':
@@ -79,7 +82,7 @@ export const baseHandler = async (event) => {
                 items,
             }),
         };
-        
+
     } catch (error) {
         console.error('Error querying database:', error);
         response = {
@@ -96,7 +99,7 @@ export const baseHandler = async (event) => {
             }),
         };
     }
-    
+
     return response;
 };
 
