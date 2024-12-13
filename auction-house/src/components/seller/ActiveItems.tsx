@@ -4,25 +4,28 @@ import apiService from '../../services/apiService';
 import Snackbar from '@mui/material/Snackbar';
 import MuiAlert from '@mui/material/Alert';
 
+interface ActiveItemsProps {
+  refreshKey: number;
+  searchQuery: string;
+}
 
-const ActiveItems = () => {
+interface Item {
+  id: number;
+  name: string;
+  image_url: string;
+  description: string;
+  highest_bid: number;
+}
+
+const ActiveItems: React.FC<ActiveItemsProps> = ({ refreshKey, searchQuery }) => {
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
-  const [activeItems, setActiveItems] = useState([]);
+  const [activeItems, setActiveItems] = useState<Item[]>([]);
 
-  useEffect(() => {
-    apiService.get('/seller/reviewItems').then((response) => {
-      console.log("Active Items Data:", response.items.active_items);
-
-
-      interface Item {
-        id: number;
-        name: string;
-        image_url: string;
-        description: string;
-        highest_bid: number;
-      }
-
+  // Fetch Active Items
+  const fetchActiveItems = async () => {
+    try {
+      const response = await apiService.get('/seller/reviewItems');
       const items = response.items.active_items.map((item: Item) => ({
         id: item.id,
         name: item.name,
@@ -30,52 +33,72 @@ const ActiveItems = () => {
         description: item.description,
         highest_bid: item.highest_bid,
       }));
-      setActiveItems(items);
-    }).catch(error => {
-      console.error("Error fetching active items:", error);
-    });
-  }, []);
 
-  const actions = [
-    { type: 'unpublish', text: 'Unpublish' },
-  ];
+      // Filter items based on the search query
+      const filteredItems = items.filter((item) =>
+        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
 
+      setActiveItems(filteredItems);
+    } catch (err) {
+      console.error("Error fetching active items:", err);
+      setError("Failed to fetch active items.");
+    }
+  };
+
+  // Effect to trigger fetch on refreshKey or searchQuery change
+  useEffect(() => {
+    fetchActiveItems();
+  }, [refreshKey, searchQuery]);
+
+  // Unpublish Action
   const handleAction = async (itemId: number, actionType: string) => {
     if (actionType === 'unpublish') {
       try {
-        console.log("Unpublishing item with id:", itemId);
-
         await apiService.post('/seller/unpublishItem', { item_id: itemId });
         setSuccessMessage("Item unpublished successfully");
         setActiveItems(activeItems.filter(item => item.id !== itemId));
-      } catch (error) {
-        setError(`Cannot Unpublish Item, Active bids present ${error}`);
+      } catch (err) {
+        console.error("Error unpublishing item:", err);
+        setError("Cannot unpublish item. Active bids present.");
       }
     }
   };
 
+  // Snackbar Close Handler
   const handleCloseSnackbar = () => {
     setError('');
     setSuccessMessage('');
   };
 
-  return (<div>
-    <ItemsList title="Active Items" items={activeItems} actions={actions} onAction={handleAction} />
+  return (
+    <div>
+      <ItemsList title="Active Items" items={activeItems} actions={[{ type: 'unpublish', text: 'Unpublish' }]} onAction={handleAction} />
 
-    {/* Success Snackbar */}
-    <Snackbar open={!!successMessage} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
-      <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
-        {successMessage}
-      </MuiAlert>
-    </Snackbar>
+      {/* Success Snackbar */}
+      <Snackbar
+        open={!!successMessage}
+        autoHideDuration={6000}
+        onClose={handleCloseSnackbar}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      >
+        <MuiAlert onClose={handleCloseSnackbar} severity="success" sx={{ width: '100%' }}>
+          {successMessage}
+        </MuiAlert>
+      </Snackbar>
 
-    {/* Error Snackbar */}
-    <Snackbar open={!!error} autoHideDuration={6000} onClose={handleCloseSnackbar} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
-      <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
-        {error}
-      </MuiAlert>
-    </Snackbar>
-  </div>
+      {/* Error Snackbar */}
+      <Snackbar
+        open={!!error}
+        autoHideDuration={6000}
+        onClose={handleCloseSnackbar}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      >
+        <MuiAlert onClose={handleCloseSnackbar} severity="error" sx={{ width: '100%' }}>
+          {error}
+        </MuiAlert>
+      </Snackbar>
+    </div>
   );
 };
 
