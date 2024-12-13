@@ -1,7 +1,7 @@
 import React from 'react';
 
 const ItemCard = ({ item, actions, onAction }) => {
-  const { id, name, image_url, description, highest_bid, is_buy_now, initial_price } = item;
+  const { id, name, image_url, description, highest_bid, status, is_buy_now, initial_price } = item;
 
   console.log('ItemCard', item);
   return (
@@ -43,6 +43,7 @@ const ItemCard = ({ item, actions, onAction }) => {
                     action.type === 'remove' ? 'bg-red-500 text-white hover:bg-red-600 focus:ring-red-500' :
                       'bg-blue-500 text-white hover:bg-blue-600 focus:ring-blue-500' // Default for any other action
                 } shadow-md hover:shadow-lg`}
+              style={{ display: status === 'reqfrozen' ? 'none' : 'block' }}
             >
               {action.text}
             </button>
