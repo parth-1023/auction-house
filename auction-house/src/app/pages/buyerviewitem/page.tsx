@@ -126,6 +126,32 @@ function ViewItemFun() {
         setBidAmount(newBidAmount);
     };
 
+    const handleBuyNow = async () => {
+        try {
+            const token = localStorage.getItem('token')
+
+            const res = await instance.post('/buyer/buyNow', {
+                "item_id": itemId
+            }, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            })
+            if (res.status === 200) {
+                setSuccessMessage('Successfully Purchased');
+            }
+            setInterval(() => {
+                window.location.href = '/pages/buyer';
+            }, 3000); // Update every 3 seconds
+        }
+        catch (error) {
+
+            if (error.status === 400) {
+                setError(error.response.data.msg);
+            }
+        }
+    }
+
     const handlePlaceBid = async () => {
         try {
             const token = typeof window !== 'undefined' ? localStorage.getItem('token') : '';
@@ -306,7 +332,7 @@ function ViewItemFun() {
 
                         <div className="flex justify-center">
                             <button
-                                onClick={handlePlaceBid}
+                                onClick={itemModel.is_buy_now ? handleBuyNow : handlePlaceBid}
                                 className="text-black py-2 px-6 rounded-lg font-medium transition-colors bg-[#828df9] hover:bg-[#E3E5FA]">
                                 {itemModel.is_buy_now ? `Buy Now` : `Place Bid`}
                             </button>

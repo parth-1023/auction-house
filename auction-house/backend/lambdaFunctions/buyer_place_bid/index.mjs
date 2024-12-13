@@ -40,7 +40,7 @@ export const baseHandler = async (event) => {
     try {
         // Fetch buyer details
         const buyerResult = await pool.query(
-            `SELECT buyer_id, funds 
+            `SELECT buyer_id 
              FROM auction_house.buyers 
              WHERE email = $1`,
             [buyerEmail]
