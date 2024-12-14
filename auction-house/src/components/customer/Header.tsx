@@ -23,7 +23,7 @@ const Header: React.FC<HeaderProps> = ({
     searchTerm,
     setSearchTerm,
     links = [],
-    onNotificationClick,
+    //onNotificationClick,
     onSettingsClick,
 }) => {
     const [showDropdown, setShowDropdown] = useState(false);
@@ -34,6 +34,9 @@ const Header: React.FC<HeaderProps> = ({
         localStorage.setItem('token', ''); // Clear the token
         router.push('/pages/signUp'); // Redirect to the base page
     };
+    const onNotificationClick = () => {
+        router.push("/pages/admin"); // Replace with your actual route
+      };
 
     return (
         <header className="relative flex justify-between items-center p-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-md">
