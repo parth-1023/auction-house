@@ -3,6 +3,10 @@
 ## Overview
 This document provides an overview of the use cases that have been implemented in the project and how to evaluate them.
 
+# URL - https://prod.d2jvzxiq9gvlqo.amplifyapp.com/
+# Admin URL- https://prod.d2jvzxiq9gvlqo.amplifyapp.com/pages/adminPage
+
+
 # First Iteration: Use Cases Implemented
 
 ## Implemented Use Cases
@@ -198,3 +202,37 @@ EXTRA. **Sort Active Items** - *buyer - EXTRA FEATURE*
         1. Log in as an admin and navigate to the Auction Report .
         2. Click the Generate Auction Report button to fetch the latest report.
 
+4. **Request Unfreeze Item** - *seller*
+    - Description: Allows a seller to request unfreeze for an item.
+    - How to test:
+        1. Login as a seller and navigate to Frozen Items tab to view a frozen item.
+        2. Click on the request unfreeze button. Later, it will update the item description as the item is requested to unfreeze.
+
+5. **Add Buy Now** - *seller, buyer*
+    - Description: Allows a buyer to buy an item directly.Also, Allows a seller to add an item with either directly buy now auction item.
+    - How to test:
+        *Seller*:
+            1. Once you login as a seller, click on the add item button. 
+            2. Seller will have a buy now option in add item form.
+            3. Seller can also edit, remove, publish,etc for the buy now item.
+        *Buyer*:
+            1. Login as a buyer and once you click on an item 
+            2. A buyer can directly buy a "Buy Now" item
+
+6. **Freeze Items** - *admin*
+    - Description: Allows a admin to freeze an Item
+    - How to test:
+        1. Once you navigate to [admin URL](https://prod.d2jvzxiq9gvlqo.amplifyapp.com/pages/adminPage).
+        2. You will have an option to freeze items in freeze item tab.
+
+7. **UnFreeze Items** - *admin*
+    - Description: Allows a admin to freeze an Item
+    - How to test:
+        1. Once you navigate to [admin URL](https://prod.d2jvzxiq9gvlqo.amplifyapp.com/pages/adminPage).
+        2. You will have an option to unfreeze items in unfreeze item tab.
+
+8. **Generate a Forensic Report** - *admin*
+    - Description: Generates a comprehensive report of top sellers and buyers with respect to most sold items.
+    - How to test:
+        1. Log in as an admin and navigate to the Forensic Report .
+        2. Click the Generate Forensic Report button to fetch the latest report.
