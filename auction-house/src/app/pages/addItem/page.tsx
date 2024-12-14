@@ -72,19 +72,24 @@ const AddItem: React.FC = () => {
         }
 
         const token = localStorage.getItem('token');
-        await instance.post("seller/addItem", payload, {
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            }
-        });
-        alert("Item added successfully!");
-        setName('');
-        setDesc('');
-        setInitialPrice('');
-        setExpiryDate('');
-        setImageUrl('');
-        router.push('/pages/sellerPage');
+        try {
+            await instance.post("seller/addItem", payload, {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            alert("Item added successfully!");
+            setName('');
+            setDesc('');
+            setInitialPrice('');
+            setExpiryDate('');
+            setImageUrl('');
+            router.push('/pages/sellerPage');
+        } catch (error) {
+            console.log(error)
+            alert(`Error adding item: ${error.response.data.msg}`);
+        }
     };
 
     const getMinExpiryDate = () => {
