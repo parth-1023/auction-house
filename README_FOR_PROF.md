@@ -3,6 +3,10 @@
 ## Overview
 This document provides an overview of the use cases that have been implemented in the project and how to evaluate them.
 
+# URL - https://prod.d2jvzxiq9gvlqo.amplifyapp.com/
+# Admin URL- https://prod.d2jvzxiq9gvlqo.amplifyapp.com/pages/adminPage
+
+
 # First Iteration: Use Cases Implemented
 
 ## Implemented Use Cases
@@ -96,7 +100,7 @@ This document provides an overview of the use cases that have been implemented i
         1. On the Active Items customer homepage/dashboard, use the **Sort By** button to sort by Item Name, published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
 
 5. **Seller Fulfill Item** - *seller*
-    - Description : Allows seller to fulfill and item once it is in completed state 
+    - Description : Allows seller to fulfill and item once it is in completed state. Also the bidder who didn't win get their funds again in thier account and winner is declared.
     - How to test : For complete items, click the fulfill option. The item will move from complete tab to archive tab.
 
 6. **Buyer Place Bid** - *buyer*
@@ -173,3 +177,62 @@ EXTRA. **Sort Active Items** - *buyer - EXTRA FEATURE*
         2. After signing in, you will be directed to the **active items** page.
         4. On the Active items page, use the **Sort By** button to sort by published date, expiration date, highest bid. Also, you might not see the expiration date so you will have to identify using time left.
 
+# Final Iteration
+
+**URL**:https://prod.d2jvzxiq9gvlqo.amplifyapp.com
+
+1. **Freeze Item** - *admin*
+    - Description: Allows a admin to freeze an item, making it unavailable for further bids or purchases temporarily.
+    - How to test:  
+        1. Log in as a admin and navigate to the Freeze Items tab.
+        2. Select the item you wish to freeze and click the Freeze button.
+        3. The item will be frozen and it will be visible on the seller's frozen item tab.
+        4. Seller and request unfreeze item from there
+
+2. **Unfreeze Item** - *admin*
+    - Description: Allows a admin to unfreeze an item, making it available again for further bids or purchases .
+    - How to test:  
+        1. Log in as a admin and navigate to the unfreeze Items tab.
+        2. Select the item you wish to unfreeze and click the Unfreeze button.
+        3. The item will be unfreezed and it will be visible on the seller's tab depending on the state.
+
+3. **Generate auction report** - *admin*
+     - Description: Generates a comprehensive report of completed auctions which includs commission calculations for auction items.
+     - How to test:
+        1. Log in as an admin and navigate to the Auction Report .
+        2. Click the Generate Auction Report button to fetch the latest report.
+
+4. **Request Unfreeze Item** - *seller*
+    - Description: Allows a seller to request unfreeze for an item.
+    - How to test:
+        1. Login as a seller and navigate to Frozen Items tab to view a frozen item.
+        2. Click on the request unfreeze button. Later, it will update the item description as the item is requested to unfreeze.
+
+5. **Add Buy Now** - *seller, buyer*
+    - Description: Allows a buyer to buy an item directly.Also, Allows a seller to add an item with either directly buy now auction item.
+    - How to test:
+        *Seller*:
+            1. Once you login as a seller, click on the add item button. 
+            2. Seller will have a buy now option in add item form.
+            3. Seller can also edit, remove, publish,etc for the buy now item.
+        *Buyer*:
+            1. Login as a buyer and once you click on an item 
+            2. A buyer can directly buy a "Buy Now" item
+
+6. **Freeze Items** - *admin*
+    - Description: Allows a admin to freeze an Item
+    - How to test:
+        1. Once you navigate to [admin URL](https://prod.d2jvzxiq9gvlqo.amplifyapp.com/pages/adminPage).
+        2. You will have an option to freeze items in freeze item tab.
+
+7. **UnFreeze Items** - *admin*
+    - Description: Allows a admin to freeze an Item
+    - How to test:
+        1. Once you navigate to [admin URL](https://prod.d2jvzxiq9gvlqo.amplifyapp.com/pages/adminPage).
+        2. You will have an option to unfreeze items in unfreeze item tab.
+
+8. **Generate a Forensic Report** - *admin*
+    - Description: Generates a comprehensive report of top sellers and buyers with respect to most sold items.
+    - How to test:
+        1. Log in as an admin and navigate to the Forensic Report .
+        2. Click the Generate Forensic Report button to fetch the latest report.
