@@ -35,7 +35,7 @@ const Header: React.FC<HeaderProps> = ({
         router.push('/pages/signUp'); // Redirect to the base page
     };
     const onNotificationClick = () => {
-        router.push("/pages/admin"); // Replace with your actual route
+        router.push("/"); // Replace with your actual route
       };
 
     return (
