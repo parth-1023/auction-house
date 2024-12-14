@@ -3,10 +3,10 @@ export class ProfileModel {
     email: string;
     name: string;
     itemId: number;
-    activeBids: { item_id: number, name: string, description: string, your_bid: number, current_bid: number, image_url: string }[] = [];
+    activeBids: { item_id: number, name: string, description: string, your_bid: number, current_bid: number, image_url: string, is_buy_now: boolean, initial_price: number }[] = [];
     pastPurchases: { item_id: number, name: string, your_bid: number, image_url: string, is_buy_now: boolean, initial_price: number }[] = [];
 
-    initialize(activeBidsWithItems: { item_id: number, name: string, description: string, max_bid: number, highest_bid: number, image_url: string }[], pastPurchases: { item_id: number, name: string, highest_bid: number, image_url: string, is_buy_now: boolean, initial_price: number }[]) {
+    initialize(activeBidsWithItems: { item_id: number, name: string, description: string, max_bid: number, highest_bid: number, image_url: string, is_buy_now: boolean, initial_price: number }[], pastPurchases: { item_id: number, name: string, highest_bid: number, image_url: string, is_buy_now: boolean, initial_price: number }[]) {
         for (const bid of activeBidsWithItems) {
             const newBid = {
                 item_id: bid.item_id,
@@ -15,6 +15,8 @@ export class ProfileModel {
                 your_bid: bid.max_bid,
                 current_bid: bid.highest_bid,
                 image_url: bid.image_url,
+                is_buy_now: bid.is_buy_now,
+                initial_price: bid.initial_price
             }
             this.activeBids.push(newBid);
         }
@@ -32,7 +34,7 @@ export class ProfileModel {
         }
     }
 
-    constructor(info: { buyer_info: { funds: number, email: string, name: string }, active_bids_with_items: { item_id: number, name: string, description: string, max_bid: number, highest_bid: number, image_url: string }[], past_purchases: { item_id: number, name: string, highest_bid: number, image_url: string, is_buy_now: boolean, initial_price: number }[] }) {
+    constructor(info: { buyer_info: { funds: number, email: string, name: string }, active_bids_with_items: { item_id: number, name: string, description: string, max_bid: number, highest_bid: number, image_url: string, is_buy_now: boolean, initial_price: number }[], past_purchases: { item_id: number, name: string, highest_bid: number, image_url: string, is_buy_now: boolean, initial_price: number }[] }) {
         this.funds = info.buyer_info.funds;
         this.email = info.buyer_info.email;
         this.name = info.buyer_info.name;

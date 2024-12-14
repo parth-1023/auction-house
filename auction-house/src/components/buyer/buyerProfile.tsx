@@ -11,6 +11,8 @@ interface ActiveBidItem {
     your_bid: number;
     current_bid: number;
     image_url: string;
+    is_buy_now: boolean;
+    initial_price: number;
 }
 
 interface PastPurchaseItem {
