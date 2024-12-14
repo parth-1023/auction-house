@@ -78,25 +78,30 @@ const EditItem: React.FC = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         const token = localStorage.getItem('token');
-        await instance.put(
-            'seller/editItem',
-            {
-                item_id: itemBody.id,
-                item_name: name,
-                description: desc,
-                initial_price: initialPrice,
-                image_url: imageUrl,
-                expiration_date: expiryDate,
-            },
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                    Authorization: `Bearer ${token}`,
+        try {
+            await instance.put(
+                'seller/editItem',
+                {
+                    item_id: itemBody.id,
+                    item_name: name,
+                    description: desc,
+                    initial_price: initialPrice,
+                    image_url: imageUrl,
+                    expiration_date: expiryDate,
+                },
+                {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`,
+                    }
                 }
-            }
-        );
-        setSuccessMessage('Item Edited successfully!');
-        router.push('/pages/sellerPage');
+            );
+            setSuccessMessage('Item Edited successfully!');
+            router.push('/pages/sellerPage');
+        } catch (error) {
+            console.log('Error editing item:', error);
+            setError(`${error.response.data.msg}`);
+        }
     };
 
     const getMinExpiryDate = () => {
