@@ -50,7 +50,9 @@ const AuctionHouseReport = () => {
       })
       .catch((err) => {
         console.error('Error fetching auction house report:', err);
-        setError('An error occurred while fetching the auction house report');
+        setError(
+          err.response?.data?.message || 'An error occurred while fetching the auction house report'
+        );
       });
   }, []);
 
@@ -147,61 +149,75 @@ const AuctionHouseReport = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-8">
         <div className="bg-white rounded-lg shadow p-6">
           <h2 className="text-xl font-bold mb-4">Daily Commission Report</h2>
-          <Line
-            options={createOptions('Daily Commission Report')}
-            data={{
-              labels: dailyData.dates,
-              datasets: [
-                {
-                  label: 'Commission Earned ($)',
-                  data: dailyData.commissions,
-                  borderColor: '#3b82f6',
-                  backgroundColor: 'rgba(59, 130, 246, 0.2)',
-                },
-              ],
-            }}
-          />
+          {dailyData.dates.length > 0 ? (
+            <Line
+              options={createOptions('Daily Commission Report')}
+              data={{
+                labels: dailyData.dates,
+                datasets: [
+                  {
+                    label: 'Commission Earned ($)',
+                    data: dailyData.commissions,
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                  },
+                ],
+              }}
+            />
+          ) : (
+            <p className="text-gray-500">No data available for daily report</p>
+          )}
         </div>
 
         <div className="bg-white rounded-lg shadow p-6">
           <h2 className="text-xl font-bold mb-4">Monthly Commission Report</h2>
-          <Bar
-            options={createOptions('Monthly Commission Report')}
-            data={{
-              labels: monthlyData.months,
-              datasets: [
-                {
-                  label: 'Commission Earned ($)',
-                  data: monthlyData.commissions,
-                  borderColor: '#10b981',
-                  backgroundColor: 'rgba(16, 185, 129, 0.2)',
-                },
-              ],
-            }}
-          />
+          {monthlyData.months.length > 0 ? (
+            <Bar
+              options={createOptions('Monthly Commission Report')}
+              data={{
+                labels: monthlyData.months,
+                datasets: [
+                  {
+                    label: 'Commission Earned ($)',
+                    data: monthlyData.commissions,
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                  },
+                ],
+              }}
+            />
+          ) : (
+            <p className="text-gray-500">No data available for monthly report</p>
+          )}
         </div>
 
         <div className="bg-white rounded-lg shadow p-6">
           <h2 className="text-xl font-bold mb-4">Yearly Commission Report</h2>
-          <Bar
-            options={createOptions('Yearly Commission Report')}
-            data={{
-              labels: yearlyData.years,
-              datasets: [
-                {
-                  label: 'Commission Earned ($)',
-                  data: yearlyData.commissions,
-                  borderColor: '#f59e0b',
-                  backgroundColor: 'rgba(245, 158, 11, 0.2)',
-                },
-              ],
-            }}
-          />
+          {yearlyData.years.length > 0 ? (
+            <Bar
+              options={createOptions('Yearly Commission Report')}
+              data={{
+                labels: yearlyData.years,
+                datasets: [
+                  {
+                    label: 'Commission Earned ($)',
+                    data: yearlyData.commissions,
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.2)',
+                  },
+                ],
+              }}
+            />
+          ) : (
+            <p className="text-gray-500">No data available for yearly report</p>
+          )}
         </div>
 
         <div className="bg-white rounded-lg shadow p-6 flex flex-col justify-center items-center">
           <h2 className="text-xl font-bold mb-4">All-Time Total Commission</h2>
-          <p className="text-5xl font-bold text-gray-800">${allTimeData.toFixed(2)}</p>
+          <p className="text-5xl font-bold text-gray-800">
+            ${allTimeData.toFixed(2)}
+          </p>
         </div>
       </div>
     </div>
