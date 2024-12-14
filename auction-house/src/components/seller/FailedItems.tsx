@@ -3,7 +3,6 @@ import ItemsList from './ItemsList';
 import apiService from '../../services/apiService';
 import Snackbar from '@mui/material/Snackbar';
 import MuiAlert from '@mui/material/Alert';
-import { init } from 'next/dist/compiled/webpack/webpack';
 
 
 const FailedItems = () => {

@@ -1,5 +1,3 @@
-import { init } from "next/dist/compiled/webpack/webpack";
-
 export class ProfileModel {
     funds: number;
     email: string;

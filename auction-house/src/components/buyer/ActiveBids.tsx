@@ -34,6 +34,8 @@ const ActiveBids: React.FC<ActiveBidsProps> = ({ bids }) => {
                             currentBid={bid.current_bid}
                             imageUrl={bid.image_url}
                             itemId={bid.item_id}
+                            is_buy_now={false} // or appropriate value
+                            initial_price={0} // or appropriate value
                         />
                     </SwiperSlide>
                 ))}
