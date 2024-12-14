@@ -19,8 +19,44 @@ const pool = new Pool(dbConfig);
 export const baseHandler = async (event) => {
     let response = {}
     try {
+        const sellerResult = await pool.query(
+            "SELECT seller_id FROM auction_house.sellers WHERE email = $1",
+            [event.userEmail]
+        );
+
+        if (sellerResult.rows.length === 0) {
+            return {
+                statusCode: 404,
+                headers: {
+                    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
+                },
+                body: JSON.stringify({
+                    msg: 'Seller not found'
+                }),
+            };
+        }
+
+        const sellerId = parseInt(sellerResult.rows[0].seller_id, 10);
+
         const result = await pool.query(
-            'SELECT item_id, name, image_url, description, status FROM auction_house.items;');
+            `
+            SELECT 
+                item_id,
+                name,
+                image_url,
+                description,
+                status,
+                initial_price,
+                highest_bid,
+                expiration_date,
+                is_buy_now
+            FROM 
+                auction_house.items 
+            WHERE seller_id=$1
+        `
+            , [sellerId]);
 
         const items = {
             active_items: [],
@@ -36,7 +72,12 @@ export const baseHandler = async (event) => {
                 id: row.item_id,
                 name: row.name,
                 image_url: row.image_url,
-                description: row.description
+                description: row.description,
+                initial_price: row.initial_price,
+                highest_bid: row.highest_bid,
+                expiration_date: row.expiration_date,
+                is_buy_now: row.is_buy_now,
+                status: row.status
             };
             switch (row.status) {
                 case 'active':
@@ -74,11 +115,6 @@ export const baseHandler = async (event) => {
             },
             body: JSON.stringify({
                 success: true,
-                headers: {
-                    "Access-Control-Allow-Headers": "Content-Type",
-                    "Access-Control-Allow-Origin": "*",
-                    "Access-Control-Allow-Methods": "OPTIONS,POST,GET"
-                },
                 items,
             }),
         };

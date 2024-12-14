@@ -16,6 +16,7 @@ const EditItem: React.FC = () => {
     const [initialPrice, setInitialPrice] = useState<string>('');
     const [expiryDate, setExpiryDate] = useState<string>('');
     const [imageUrl, setImageUrl] = useState<string>('');
+    const [isBuyNow, setIsBuyNow] = useState<boolean>(false);
     const [error, setError] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
     interface ItemBody {
@@ -25,6 +26,7 @@ const EditItem: React.FC = () => {
         initial_price: string;
         expiration_date: string;
         image_url?: string;
+        is_buy_now?: boolean;
     }
 
     const [itemBody, setItemBody] = useState<ItemBody>({
@@ -33,6 +35,7 @@ const EditItem: React.FC = () => {
         description: '',
         initial_price: '',
         expiration_date: '',
+        is_buy_now: false,
     });
 
     useEffect(() => {
@@ -44,6 +47,7 @@ const EditItem: React.FC = () => {
             setDesc(parsedItemBody.description || '');
             setInitialPrice(parsedItemBody.initial_price || '');
             setExpiryDate(parsedItemBody.expiration_date || '');
+            setIsBuyNow(parsedItemBody.is_buy_now || false);
         }
     }, []);
 
@@ -170,19 +174,21 @@ const EditItem: React.FC = () => {
                         />
                     </div>
 
-                    <div>
-                        <label htmlFor="expiryDate" className="block text-gray-600 font-medium mb-2">
-                            Expiry Date
-                        </label>
-                        <input
-                            type="datetime-local"
-                            id="expiryDate"
-                            value={expiryDate.slice(0, 16)}
-                            onChange={(e) => setExpiryDate(e.target.value)}
-                            min={getMinExpiryDate()}
-                            className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
-                        />
-                    </div>
+                    {!isBuyNow && (
+                        <div>
+                            <label htmlFor="expiryDate" className="block text-gray-600 font-medium mb-2">
+                                Expiry Date
+                            </label>
+                            <input
+                                type="datetime-local"
+                                id="expiryDate"
+                                value={expiryDate.slice(0, 16)}
+                                onChange={(e) => setExpiryDate(e.target.value)}
+                                min={getMinExpiryDate()}
+                                className="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500"
+                            />
+                        </div>
+                    )}
 
                     <button
                         type="submit"

@@ -13,6 +13,7 @@ interface Item {
   initial_price: number;
   expiration_date: string;
   highest_bid: number;
+  is_buy_now: boolean;
 }
 
 interface FailedItemsProps {
@@ -37,9 +38,9 @@ const FailedItems: React.FC<FailedItemsProps> = ({ refreshKey, searchQuery }) =>
         name: item.name,
         image_url: item.image_url,
         description: item.description,
-        initial_price: item.initial_price,
-        expiration_date: item.expiration_date,
         highest_bid: item.highest_bid,
+        is_buy_now: item.is_buy_now,
+        initial_price: item.initial_price,
       }));
 
       // Apply search filter

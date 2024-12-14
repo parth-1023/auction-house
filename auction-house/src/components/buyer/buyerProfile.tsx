@@ -18,6 +18,8 @@ interface PastPurchaseItem {
     name: string;
     your_bid: number;
     image_url: string;
+    is_buy_now: boolean;
+    initial_price: number;
 }
 
 interface BuyerDashboardProps {

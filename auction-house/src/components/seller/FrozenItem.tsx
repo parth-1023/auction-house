@@ -11,6 +11,8 @@ interface Item {
   description: string;
   highest_bid: number;
   status: string;
+  is_buy_now: boolean;
+  initial_price: number;
 }
 
 interface FrozenItemsProps {
@@ -37,6 +39,8 @@ const FrozenItems: React.FC<FrozenItemsProps> = ({ refreshKey, searchQuery }) =>
           item.status === 'reqfrozen' ? 'Item is requested to unfreeze' : item.description,
         highest_bid: item.highest_bid,
         status: item.status,
+        is_buy_now: item.is_buy_now,
+        initial_price: item.initial_price
       }));
 
       // Apply search filter

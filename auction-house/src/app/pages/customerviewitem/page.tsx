@@ -81,7 +81,7 @@ function ViewItemCustomer() {
                 <h1>Item ID: {itemId}</h1>
             </div> */}
             <div>
-              <br></br>
+                <br></br>
             </div>
 
             {/* Main Content */}
@@ -127,9 +127,19 @@ function ViewItemCustomer() {
                         <p className="text-gray-600">{itemModel?.description}</p>
                     </div>
                     <div>
-                        <div className="text-sm text-gray-500">Time Left</div>
-                        <div className="text-xl font-semibold text-gray-900">{timeLeft}</div>
+                        <div className="text-sm text-gray-500">{itemModel.is_buy_now ? `` : `Time Left`}</div>
+                        <div className="text-xl font-semibold text-gray-900">{itemModel.is_buy_now ? `` : `${timeLeft}`}</div>
                     </div>
+                    {itemModel.is_buy_now && (
+                        <div className="mt-4 flex justify-center">
+                            <button className="w-1/2 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-300"
+                                onClick={() => {
+                                    window.location.href = `/pages/signIn`;
+                                }}>
+                                Sign in to Buy Now
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

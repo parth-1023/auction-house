@@ -13,6 +13,7 @@ interface Item {
   initial_price: number;
   expiration_date: string;
   highest_bid: number;
+  is_buy_now: number;
 }
 
 interface InactiveItemsProps {
@@ -38,6 +39,7 @@ const InactiveItems: React.FC<InactiveItemsProps> = ({ refreshKey, searchQuery }
         initial_price: item.initial_price,
         expiration_date: item.expiration_date,
         highest_bid: item.highest_bid,
+        is_buy_now: item.is_buy_now,
       }));
 
       // Filter items based on searchQuery

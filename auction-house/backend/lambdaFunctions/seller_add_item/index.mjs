@@ -5,6 +5,7 @@ import sellerAuthMiddleware from './sellerMiddleware.mjs';
 
 const { Pool } = pg
 
+// Database configuration using environment variables
 const dbConfig = {
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
@@ -23,6 +24,13 @@ const baseHandler = async (event) => {
     const image_url = JSON.parse(event.body).image_url
     const initial_price = JSON.parse(event.body).initial_price
     const expiration_date = JSON.parse(event.body).expiration_date
+    const is_buy_now = JSON.parse(event.body).buy_now
+
+    let highest_bid;
+
+    if (!is_buy_now) {
+        highest_bid = 0;
+    }
 
     const email = event.userEmail
 
@@ -51,13 +59,14 @@ const baseHandler = async (event) => {
                     status, 
                     winner, 
                     expiration_date, 
-                    seller_id
+                    seller_id,
+                    is_buy_now
                 ) 
             VALUES 
                 (
-                    $1, $2, $3, $4, $5, 0, 'inactive', NULL, $6, $7
+                    $1, $2, $3, $4, $5, $9, 'inactive', NULL, $6, $7, $8
                 )`,
-            [item_name, description, initial_price, image_url, current_date, expiration_date, seller_id]
+            [item_name, description, initial_price, image_url, current_date, expiration_date, seller_id, is_buy_now, highest_bid]
 
         )
     } catch (error) {
@@ -66,7 +75,7 @@ const baseHandler = async (event) => {
             body: JSON.stringify(
                 {
                     "success": false,
-                    "msg": "Internal Server Error"
+                    "msg": error
                 }
             )
         }

@@ -10,6 +10,8 @@ interface Item {
   image_url: string;
   description: string;
   highest_bid: number;
+  is_buy_now: boolean;
+  initial_price: number;
 }
 
 interface ArchiveItemsProps {
@@ -34,6 +36,8 @@ const ArchiveItems: React.FC<ArchiveItemsProps> = ({ refreshKey, searchQuery }) 
         image_url: item.image_url,
         description: item.description,
         highest_bid: item.highest_bid,
+        is_buy_now: item.is_buy_now,
+        initial_price: item.initial_price,
       }));
 
       // Apply search filter
