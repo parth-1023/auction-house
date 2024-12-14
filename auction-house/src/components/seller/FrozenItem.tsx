@@ -11,6 +11,8 @@ interface Item {
   description: string;
   highest_bid: number;
   status: string;
+  is_buy_now: boolean;
+  initial_price: number;
 }
 
 interface FrozenItemsProps {

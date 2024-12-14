@@ -12,6 +12,8 @@ interface ActiveBidsProps {
         current_bid: number;
         image_url: string;
         item_id: number;
+        is_buy_now: boolean;
+        initial_price: number;
     }[];
 }
 

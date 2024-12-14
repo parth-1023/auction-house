@@ -10,6 +10,8 @@ interface Item {
   image_url: string;
   description: string;
   highest_bid: number;
+  is_buy_now: boolean;
+  initial_price: number;
 }
 
 interface ArchiveItemsProps {

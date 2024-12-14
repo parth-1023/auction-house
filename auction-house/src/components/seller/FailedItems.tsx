@@ -13,6 +13,7 @@ interface Item {
   initial_price: number;
   expiration_date: string;
   highest_bid: number;
+  is_buy_now: boolean;
 }
 
 interface FailedItemsProps {
